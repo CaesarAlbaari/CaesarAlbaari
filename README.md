@@ -24,7 +24,7 @@
 ```yaml
 name:      Caesar Albaari Azatin
 alias:     KungKingKang
-base:      Jakarta, Indonesia 🇮🇩
+base:      Jakarta, Indonesia
 education: Teknik Informatika — Institut Teknologi PLN
 
 missions:
@@ -78,10 +78,7 @@ motto:       "Pe kabar sihat ke"
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=CaesarAlbaari&show_icons=true&hide_border=true&bg_color=0d1117&title_color=c9a227&icon_color=e53935&text_color=c9d1d9&rank_icon=github&count_private=true&include_all_commits=true" alt="stats"/>
-<img height="170" src="https://streak-stats.demolab.com?user=CaesarAlbaari&hide_border=true&background=0d1117&ring=e53935&fire=c9a227&currStreakLabel=c9a227&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="streak"/>
-
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=CaesarAlbaari&bg_color=0d1117&color=c9d1d9&line=e53935&point=c9a227&area=true&area_color=5c0a0a&hide_border=true&title_color=c9a227" alt="activity graph"/>
+<img width="100%" src="https://streak-stats.demolab.com?user=CaesarAlbaari&hide_border=true&background=0d1117&ring=e53935&fire=c9a227&currStreakLabel=c9a227&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="streak"/>
 
 </div>
 
