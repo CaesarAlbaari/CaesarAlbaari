@@ -68,6 +68,7 @@ motto:       "Pe kabar sihat ke"
 |:-:|---|---|:-:|
 | 📄 | **diLPPin** — sistem dokumen LPP | Frontend Developer | 🟢 Ongoing |
 | 📊 | **Anaplan DMS** — PLN Icon Plus | Model support, user manual, QA | 🟢 Ongoing |
+| 🐈 | **[Neko Mirage](https://github.com/CaesarAlbaari/CaesarAlbaari/tree/main/games/neko-mirage)** — JRPG 3D, enam kucing dan perebutan air di gurun neon | Game design & frontend | 🎮 Playable |
 | 🧟 | **Last Isles** — survival zombie vertikal | Solo dev | 🛠️ In dev |
 | 🚀 | **OVERCLOCK: Armada Nusantara** — idle game | Solo dev | 🛠️ In dev |
 | ⚔️ | **HOPESS** — JRPG pixel 2D, tahun 2324 | Solo dev | 🧪 Prototype |
