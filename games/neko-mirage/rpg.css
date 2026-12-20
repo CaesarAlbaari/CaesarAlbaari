@@ -53,3 +53,51 @@ dialog .line{padding:12px;background:#231d39;border-radius:12px;font-size:14px;l
 #scene label{font-size:11px}.glass{font-size:11px;padding:8px}
 }
 @media(min-width:901px){.squad{display:grid;gap:10px}}
+body,main{padding:0;margin:0;max-width:none;overflow:hidden;background:#140e24}
+article{height:100dvh;gap:0}
+#game.field{display:block}
+#arena{height:100%;min-height:0;border:0;border-radius:0;position:relative}
+#world{background-size:cover;background-position:50% 35%}
+#arena:before{background:linear-gradient(#17102a9c,transparent 22%,transparent 75%,#120f245e)}
+#travel{position:absolute;inset:0;pointer-events:none;z-index:4}
+#travel button,#stick{pointer-events:auto;touch-action:none;user-select:none}
+.location{position:absolute;left:3%;top:4%;max-width:70%;text-shadow:0 2px 6px #2c102e}
+.location h1{font-size:clamp(22px,3vw,40px);margin:5px 0 11px}
+.location label{background:#201735de;color:#ffd171;border-radius:6px;padding:5px 8px;font-size:11px}
+#mission,#corner button{background:#171532db;color:white;border:1px solid #fff4;font-size:14px;box-shadow:0 3px 10px #12042333}
+#mission{color:#ffe2a4;max-width:100%;text-align:left;padding:9px 12px}
+#corner{position:absolute;top:4%;right:3%;display:flex;gap:6px}
+#stick{position:absolute;left:6%;bottom:8%;height:clamp(96px,17vmin,152px);width:auto;aspect-ratio:1;box-shadow:inset 0 0 24px #fff3;background:#1b112775}
+#thumb{background:linear-gradient(135deg,#fff,#ddd5ff90);box-shadow:0 2px 10px #21112d99}
+#use,#sprint{position:absolute;right:5%;bottom:9%;border-radius:100%;width:clamp(82px,13vmin,114px);aspect-ratio:1;color:#ffedc8;background:#251b41d9;border:2px solid #ffdf98;box-shadow:0 0 0 5px #210f2350,inset 0 0 14px #edb5474a;font-size:16px}
+#use.ready{background:linear-gradient(#ffe098,#ffb248);color:#311323;box-shadow:0 0 26px #ffd96b}
+#sprint{right:calc(6% + clamp(90px,14vmin,130px));width:clamp(55px,9vmin,72px);font-size:14px;color:#affff9;border-color:#9cfaf6}
+#tutorial{position:absolute;bottom:2.6%;width:100%;text-align:center;font-weight:700;color:white;text-shadow:0 1px 4px black;font-size:13px}
+.jrpg #travel,.field #scene,.field #team{display:none}
+#game.jrpg{background:#130c20;grid-template-columns:minmax(0,1fr) 355px}
+#game.jrpg #arena{height:100%;min-height:0;max-height:none}
+#team{overflow:auto;border-radius:0}
+#scene .banner{background:#150f26f2}
+#scene .battle{background:#171227f5}
+dialog{overscroll-behavior:contain}
+#map{width:100%;border-radius:14px;background:#2a1a39;position:relative;aspect-ratio:1.35;overflow:hidden;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:10% 10%}
+#map span{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:bold;text-align:center;white-space:nowrap;text-shadow:0 1px 3px black}
+#map span i{font-style:normal;display:block;font-size:17px}
+@media(max-width:900px) and (orientation:portrait){
+#game.jrpg{display:flex;flex-direction:column;overflow:auto}
+#game.jrpg #arena{min-height:455px;flex:1 0 58%}
+#team{flex:none}
+#scene{padding:10px}
+#scene .story{padding:10px}
+#scene .battle p{margin:3px 0 6px}
+#corner{flex-direction:column}
+#mission,#corner button{font-size:12px;padding:9px}
+#tutorial{font-size:11px;padding:0 7px}
+}
+@media(max-height:560px) and (orientation:landscape){
+#game.jrpg{grid-template-columns:minmax(0,1fr) 215px}
+#scene{padding:6px}#scene .banner,#scene .battle{padding:6px;font-size:12px}
+#scene .banner small,#scene .battle p{font-size:11px;margin:2px}
+#scene .moves button{padding:5px}#team .squad{display:block}#team .unit{display:flex;text-align:left}
+#tutorial{font-size:10px}
+}

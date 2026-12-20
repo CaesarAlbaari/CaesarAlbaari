@@ -25,21 +25,16 @@ const furs=['#fff4e4','#ffa94e','#e4daff','#484764','#ffcd91','#676094'],cloaks=
 function palette(i){let k=unit(i).skin;return {white:furs[i],ivory:furs[i],navy:['#282148','#18555e','#61245b'][k],blue:['#415982','#1d9f9d','#ab4780'][k],red:[cloaks[i],'#70fff3','#ffca44'][k],gold:['#ffc343','#aedfff','#fff490'][k],aqua:['#63ffff','#c7ff74','#ff86fd'][k]}}
 function modal(t,body){box.innerHTML='<div class=row><h2>'+t+'</h2>'+btn('✕','box.close()','glass')+'</div><div class=stack>'+body+'</div>';if(!box.open)box.showModal();box.scrollTop=0}
 box.onclose=()=>{preview=-1}
-function commit(){save();render()}
+function commit(){save()}
 function row(i,combat=false){
 let a=unit(i),t=combat?F.life[i]:a.xp,m=combat?battleMax(i):needed(i)
 return btn(pic(i)+'<div class=space><b>'+nameOf(i)+'</b> <span>Lv. '+a.lv+'</span><small>'+cats[i][1]+'</small>'+bar(t,m)+'<small>'+(combat?'HP ':'XP ')+t+' / '+m+(combat&&F.guard[i]?' ◆'+F.guard[i]:'')+'</small></div>',combat?'info('+i+')':'profile('+i+')','unit '+(combat?(t<=0?'ko':actor()===i?'turn':''):''))
 }
 function home(){
-box.close();preview=-1;F=null;lock=false;inRPG=true;boss=0;dead=0;hold=false;keys={};slash=0;py=0;run=0;hit=0;quake=0;cam=0;side=false;px=pz=0;ex=3;ez=-1;warning=false;particles=[];sparks=[];rings=[]
-$('game').className='jrpg';let i=current(),a=chapters[i],end=R.done===6
-$('world').style.filter='hue-rotate('+[0,320,245,15,280,345][i]+'deg)'
-$('scene').innerHTML='<div class="row top"><div><label>'+(end?'EPILOG':'BAB '+pad(i+1)+' / 06')+'</label><h1>'+a[0]+'</h1></div>'+btn(R.eco?'◈ Hemat':'◈ Halus','eco()','glass')+'</div><div class=story><label>'+(end?'HUJAN PERTAMA':a[1].toUpperCase())+'</label><p>'+(end?ending():a[3])+'</p>'+btn(end?'Tantang Menara • Lantai '+(R.record+1):'Lanjutkan cerita  →',end?'start(2,R.record)':'dialogue(0)','gold')+'</div>'
-$('team').innerHTML='<div class=row><h2>Regu pengelana</h2><small class=mint>'+owned()+' / 6 direkrut</small></div><div class=squad>'+R.team.map(i=>row(i)).join('')+'</div><div class=row><b>Markas Lv. '+(R.fort+1)+'</b><small>✦ '+R.stars+' lencana</small></div><div class=tools>'+btn('♜ Formasi','roster()')+btn('◇ Peta & kisah','atlas()')+btn('✦ Markas','camp()')+btn('⚔ Patroli bebas','patrol()')+'</div>'
-commit()
+box.close();preview=-1;F=null;lock=false;resetMotion();dead=0;slash=0;py=0;run=0;hit=0;quake=0;warning=false;particles=[];sparks=[];rings=[]
+$('game').className='field';restoreField();commit()
 }
-function eco(){R.eco=!R.eco;home()}
-function patrol(){box.close();inRPG=false;$('game').className='';mode(!!s.side);resetHunt();auto=true;render()}
+function eco(){R.eco=!R.eco;save();party()}
 function ending(){let n=R.choices.reduce((a,b)=>a+b,0)
 return R.choices[5]===0?(n<=2?'Enam desa berbagi kendali air. Nara menjadi kurir lagi. Surat pertamanya berisi penolakan dari desa terkecil, dan untuk pertama kalinya mereka boleh menolak.':'Menara desa menyala, tetapi tak ada yang percaya pada peta kerajaan. Bram menjaga sumur seorang diri sampai Lumi datang membawa enam kursi.'):(n>=3?'Nama para tahanan kembali ke arsip. Suara ayah Nara lenyap setelah menyebut namanya sekali lagi. Setiap tahun anak-anak membacakan nama para korban di tepi laut.':'Rakyat menerima ingatan yang hilang, tetapi desa-desa memutus sambungan istana. Di dua tepi laut lahir dua kerajaan dengan cerita berbeda tentang Nara.')}
 function dialogue(k){
@@ -48,7 +43,7 @@ let echo=i?['Pintu air yang kau buka menarik pengungsi ke pasar.','Peta terbuka 
 if(i&&R.choices[i-1])echo=['Daftar yang kau rebut masih berbau asap.','Arsip itu menyebut nama ibu Lumi.','Ramalan terakhir telah menghapus nama Lumi dari ingatan ibunya.','Veyr bersaksi dari persembunyian.','Kunci yang kau simpan cocok dengan lubang di takhta.'][i-1]
 modal('Bab '+(i+1)+' · '+a[1],(k===0&&echo?'<small>'+echo+'</small>':'')+(k<2?'<div class=row>'+pic(Math.max(0,id))+'<b>'+speaker+'</b></div><p>“'+a[k?7:5]+'”</p>'+btn('Lanjut →','dialogue('+(k+1)+')','gold'):'<p>Keputusanmu akan dicatat setelah menang melawan '+a[2]+'.</p>'+btn(a[8]+'<small>Ikatan desa · +14 HP tiap anggota</small>','start(0,'+i+',0)','choice')+btn(a[9]+'<small>Rahasia istana · Mulai dengan 5 daya</small>','start(0,'+i+',1)','choice')))
 }
-function atlas(){modal('Jalur hujan',chapters.map((a,i)=>btn(pad(i+1)+' · '+a[0]+'<small>'+(i<R.done?'✓ '+a[8+R.choices[i]]:i===R.done?a[1]:'Terkunci')+'</small>',i===R.done?'dialogue(0)':'journal('+i+')','choice '+(i===R.done?'mark':''),i>R.done)).join('')+(R.done===6?btn('Epilog · '+ending(),'atlas()','choice'):'')+btn('Latihan regu • Lv. '+(1+current()),'start(3,current())'))}
+function atlas(){modal('Jalur hujan',chapters.map((a,i)=>btn(pad(i+1)+' · '+a[0]+'<small>'+(i<R.done?'✓ '+a[8+R.choices[i]]:i===R.done?a[1]:'Terkunci')+'</small>',i===R.done?'guide()':'journal('+i+')','choice '+(i===R.done?'mark':''),i>R.done)).join('')+(R.done===6?btn('Epilog · '+ending(),'atlas()','choice'):'')+btn('Kembali','party()'))}
 function journal(i){let a=chapters[i];modal(a[1],'<p>'+a[3]+'</p><p>'+a[4]+' — '+a[5]+'</p><p>'+a[6]+' — '+a[7]+'</p><b>'+a[8+R.choices[i]]+'</b><p>'+a[10]+'</p>'+btn('Kembali ke peta','atlas()'))}
 function roster(slot=-1){
 modal('Formasi 3 anggota','<small>'+(slot<0?'Pilih anggota aktif yang ingin diganti.':'Pilih pengganti untuk '+nameOf(R.team[slot])+'.')+'</small>'+cats.map((a,i)=>btn(pic(i)+'<div><b>'+a[0]+' · '+a[1]+'</b><small>'+(i>=owned()?'Rekrut setelah bab '+(i-2):'Lv. '+unit(i).lv+(R.team.includes(i)?' • Aktif':' • Cadangan'))+'</small></div>',slot<0?(R.team.includes(i)?'roster('+R.team.indexOf(i)+')':'profile('+i+')'):'swap('+slot+','+i+')','unit '+(R.team[slot]===i?'mark':''),i>=owned())).join('')+btn('Selesai','home()','gold'))}
@@ -61,14 +56,14 @@ preview=i;let a=unit(i),q=cats[i],price=60*a.lv
 modal(q[0]+' · '+q[1],'<div class=row>'+pic(i,true)+'<div class=space><b>Lv. '+a.lv+' · '+powerOf(i)+' ATK · '+maxLife(i)+' HP</b>'+bar(a.xp,needed(i))+'<small>'+a.xp+' / '+needed(i)+' XP</small></div></div><small>'+q[7]+'</small><div class=line><b>'+q[2]+'</b> · '+q[5]+'</div>'+btn('+35 XP  ·  '+price+' koin','train('+i+')','',s.cash<price)+(a.lv>=3?'<small>Spesialisasi Lv. 3 · Bebas diganti</small><div class=row>'+[1,2].map(j=>btn(j===1?'+5 ATK':'+32 HP','unit('+i+').path='+j+';profile('+i+')',a.path===j?'mark':'')).join('')+'</div>':'<small>Lv. 3 membuka spesialisasi serangan atau ketahanan.</small>')+'<b>Skin 3D</b><div class=row>'+['Asli','Oasis','Surya'].map((t,j)=>btn(t,'dress('+i+','+j+')',a.skin===j?'mark':'',j===1&&a.lv<2||j===2&&!a.master)).join('')+'</div><small>Oasis terbuka di Lv. 2. Taklukkan ujian pribadi untuk Surya dan +3 ATK.</small><div class=line>'+q[6]+'</div>'+btn(a.master?'✓ Ujian selesai':'Ujian solo · Lv. 2','start(1,'+i+')','gold',a.master||a.lv<2)+btn('Kembali','home()'))
 commit();refreshUnits()}
 function dress(i,j){unit(i).skin=j;tone(610);profile(i)}
-function refreshUnits(){if(!F&&inRPG)document.querySelector('.squad').innerHTML=R.team.map(i=>row(i)).join('')}
+function refreshUnits(){}
 function camp(){let price=R.fort+1
-modal('Markas · Lv. '+price,'<p>Setiap peningkatan menambah 5 HP untuk tiap kucing dan 2 koin per detik sebelum pengali. Koin tetap terkumpul hingga 8 jam saat pergi.</p><small>✦ '+R.stars+' lencana · Menangkan bab atau ujian untuk mendapatkannya.</small>'+btn(R.fort===4?'Markas maksimal':'Bangun · '+price+' lencana','upgradeCamp()','gold',R.stars<price||R.fort>=4)+btn('Latihan regu · XP & koin','start(3,current())')+btn('Arsenal & tambang → Patroli','patrol()'))}
+modal('Markas · Lv. '+price,'<p>Setiap peningkatan menambah 5 HP untuk tiap kucing dan memperkuat regu untuk bab berikutnya.</p><small>✦ '+R.stars+' lencana · Menangkan bab atau ujian untuk mendapatkannya.</small>'+btn(R.fort===4?'Markas maksimal':'Bangun · '+price+' lencana','upgradeCamp()','gold',R.stars<price||R.fort>=4)+btn('Kembali','party()'))}
 function upgradeCamp(){R.stars-=++R.fort;home();camp()}
 function start(kind,id,choice=0){
-box.close();preview=-1;let solo=kind===1,team=solo?[id]:[...R.team],stage=kind===2?id+6:id
+resetMotion();box.close();preview=-1;$('game').className='jrpg';run=py=0;side=false;let solo=kind===1,team=solo?[id]:[...R.team],stage=kind===2?id+6:id
 let cap=solo?Math.max([96,82,80,98,124,101][id],powerOf(id)*3):kind===3?86+stage*26:105+stage*51
-F={kind,id,choice,team,stage,cap,hp:cap,life:{},guard:{},turn:0,round:1,energy:kind===0&&choice?5:2,armor:solo?(id===0?1:2):Math.min(4,1+stage),task:0,undo:false,log:solo?cats[id][6]:'Pecahkan perisai dengan serangan biasa. Daya dipakai bersama.',title:solo?'Bayang '+nameOf(id):kind===2?'Penjaga lantai '+(id+1):kind===3?'Drone latihan':chapters[id][2]}
+F={kind,id,choice,team,stage,cap,hp:cap,life:{},guard:{},turn:0,round:1,energy:kind===0&&choice?5:2,armor:solo?(id===0?1:2):Math.min(4,1+stage),task:0,undo:false,log:solo?cats[id][6]:'Pecahkan perisai dengan serangan biasa. Daya dipakai bersama.',title:solo?'Bayang '+nameOf(id):kind===2?'Penjaga lantai '+(id+1):kind===3?'Patroli istana':chapters[id][2]}
 team.forEach(i=>{F.life[i]=maxLife(i)+(kind===0&&!choice?14:0);F.guard[i]=0})
 lock=false;flash=pose=0;fightUI()
 }
@@ -129,6 +124,7 @@ let f=F,trial=f.kind===1,id=f.id,story=f.kind===0,fail=trial&&f.task<(id===4?2:1
 if(!ok||fail){home();modal(ok?'Syarat belum terpenuhi':'Regu mundur','<p>'+(trial?cats[id][6]:'Coba Bertahan saat Gelombang, lalu pulihkan regu dengan Embun. Kamu juga bisa melatih tiap anggota di markas.')+'</p>'+btn('Coba lagi','start('+f.kind+','+id+','+f.choice+')','gold')+btn('Atur regu','home()'));return}
 let reward=story?75+id*8:trial?55:f.kind===2?115:42,coins=story?160+id*50:65,old=f.team.map(i=>unit(i).lv),recruit=''
 for(let i of f.team)xp(i,reward)
+if(f.kind===3)W.victory=true;
 if(story){
 R.done++;R.choices.push(f.choice);R.stars++;s.gem+=2
 if(id<3){let j=id+3;unit(j).lv=R.done+1;recruit='<div class="row line">'+pic(j)+'<div><b>'+nameOf(j)+' bergabung!</b><br>'+cats[j][1]+' · Lv. '+unit(j).lv+'</div></div>'}
@@ -136,7 +132,7 @@ if(id<3){let j=id+3;unit(j).lv=R.done+1;recruit='<div class="row line">'+pic(j)+
 if(trial){unit(id).master=true;R.stars++}
 if(f.kind===2){R.record++;s.gem+=2}
 earn(coins);tone(980,.5);home()
-modal(story?'Bab '+(id+1)+' selesai':trial?'Ujian ditaklukkan':'Menang!',(story?'<p>'+chapters[id][10]+'</p>':'')+recruit+'<b class=mint>+'+reward+' XP per anggota · +'+coins+' koin</b><small>'+f.team.map((j,k)=>nameOf(j)+' Lv. '+old[k]+' → '+unit(j).lv).join(' · ')+'</small>'+(trial?'<b>Skin Surya, +3 ATK dan 1 lencana terbuka.</b>':story?'<b>+1 lencana · +2 kristal</b>':'')+btn(story&&id===5?'Baca epilog':'Ke markas','home()','gold')+(recruit?btn('Ganti formasi','roster()'):''))
+modal(story?'Bab '+(id+1)+' selesai':trial?'Ujian ditaklukkan':'Menang!',(story?'<p>'+chapters[id][10]+'</p>':'')+recruit+'<b class=mint>+'+reward+' XP per anggota · +'+coins+' koin</b><small>'+f.team.map((j,k)=>nameOf(j)+' Lv. '+old[k]+' → '+unit(j).lv).join(' · ')+'</small>'+(trial?'<b>Skin Surya, +3 ATK dan 1 lencana terbuka.</b>':story?'<b>+1 lencana · +2 kristal</b>':'')+btn(story&&id===5?'Baca epilog':'Kembali ke dunia',story&&id===5?'epilogue()':'home()','gold')+(recruit?btn('Ganti formasi','roster()'):''))
 }
 function showStage(dt){
 stageClock+=dt;pose=Math.max(0,pose-dt);flash=Math.max(0,flash-dt);quake=Math.max(0,quake-dt)
