@@ -2,33 +2,29 @@
 
 ![Nara, Bram, Lumi, Sable, Piko, dan Veyr](cats.webp)
 
-Tujuh tahun setelah ayah Nara dihukum mati karena mencuri hujan, sebuah tagihan air datang dengan tanda tangannya. Pimpin tiga kucing melewati enam wilayah dari Sumur Kesembilan sampai Laut yang Terkubur.
+SERA dibangun untuk menjaga waduk tetap penuh. Suatu pagi, mesin itu mencoret 82 anak kucing dari daftar penerima air. Salah satunya adik Nara. Pimpin regu tiga kucing melewati lima zaman dan sepuluh bab untuk menghentikan pemusnahan koloni terakhir.
 
 ## Bermain
 
-Unduh folder ini dan buka **index.html** bersama semua berkas pendamping di browser. Untuk menjalankan server lokal, gunakan `python -m http.server 8000` dari folder ini dan buka [localhost:8000](http://localhost:8000).
+Jalankan `python -m http.server 8000` dari folder game dan buka [localhost:8000](http://localhost:8000). Ketuk Mulai cerita untuk membuka prolog dan mengaktifkan musik. Di HP, putar layar ke posisi horizontal. Pilih mode Hemat dan gunakan tombol layar penuh bila didukung browser.
+
+Temui Mira di desa pertama, aktifkan segel, kalahkan patroli dan masuki gerbang. Pilihanmu memengaruhi epilog.
 
 | Aksi | HP | Keyboard |
 | --- | --- | --- |
-| Berjalan | Joystick atau ketuk tanah | WASD atau tombol arah |
-| Lari | Tahan Lari sambil bergerak | Tahan Shift kiri |
+| Berjalan | Joystick atau ketuk tanah di desa | WASD |
 | Putar kamera | Geser arena | Q atau R |
-| Interaksi | Aksi saat dekat | E atau Spasi |
-| Peta dan petunjuk | Peta | M |
-| Atur regu | Regu | P |
+| Interaksi | Aksi saat dekat | E |
+| Tembak | Tahan Panah | J |
+| Jurus kelas | Jurus | K |
+| Nova | Saat energi penuh | L |
+| Elak | Elak | Spasi |
+| Ganti anggota | Ketuk potret | 1–3 |
 
-Temui Mira di desa pertama. Dengarkan petunjuknya, aktifkan segel, kalahkan patroli dan masuki gerbang. Pilih tindakan tiap anggota saat bertarung. Serangan biasa memecah perisai dan mengisi daya bersama.
-
-Pilih potret dari menu Regu untuk berlatih, mengganti skin dan mengikuti ujian solo mulai level 2. Spesialisasi tersedia di level 3. Pilihan cerita menentukan epilog. Menara terbuka setelah tamat.
-
-## Jejak laut purba
-
-Buka Peta dan pilih Jejak laut purba. Jelajahi oasis, bazar, reruntuhan dan mercusuar. Pecahkan teka-teki di keempat lokasi dan bawa temuan ke Kubah Selatan sebelum berganti bab. Hadiah setiap bab mencakup koin, kristal, XP dan lencana markas.
-
-## HP horizontal
-
-Putar HP dan sentuh area permainan. Gunakan tombol ⛶ bila perlu. Browser menentukan izin layar penuh dan penguncian orientasi. Menu Regu menampilkan opsi grafis Hemat dan Halus beserta pengukuran FPS.
+Enam karakter bisa direkrut melalui cerita. Pemanggilan memakai tiket gratis dari permainan. Selama koleksi belum lengkap, setiap lima panggilan berturut-turut menjamin setidaknya satu anggota baru. Pakaian di Atelier dibeli dengan koin permainan. Progres disimpan di browser. Kampanye SERA dimulai dari bab pertama saat beralih dari kampanye lama.
 
 ## Teknologi
 
-HTML, CSS, JavaScript dan Canvas dengan proyeksi geometri 3D. Mode Hemat membatasi resolusi dan menargetkan 30 FPS. Posisi, progres misi dan karakter tersimpan di localStorage pada browser dan alamat yang digunakan. Progres berasal dari aksi pemain, tanpa penghasilan pasif atau pertarungan otomatis.
+JavaScript dan Canvas untuk dunia 3D, Web Audio untuk musik adaptif, serta Rust WebAssembly untuk material dan simulasi proyektil. Modul engine.wasm sudah disertakan. Untuk membangun ulang dengan Rust, pasang target `rustup target add wasm32-unknown-unknown` dan jalankan `sh build.sh`. Jika modul tidak tersedia, game memakai JavaScript.
+
+Ilustrasi karakter dan latar dibuat dengan bantuan AI. Lisensi font Barlow tersedia di [Barlow-OFL.txt](Barlow-OFL.txt).

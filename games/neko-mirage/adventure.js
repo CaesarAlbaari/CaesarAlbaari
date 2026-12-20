@@ -7,8 +7,8 @@ const ink='#211837',white='#fff4e4',ivory='#fffafa',rose='#fd5980',gold='#ffc343
 function bind(el,down,move,up){let id=null;el.onpointerdown=e=>{e.preventDefault();id=e.pointerId;el.setPointerCapture(id);down(e)};el.onpointermove=e=>{if(id===e.pointerId)move(e)};el.onlostpointercapture=e=>{if(id===e.pointerId){id=null;up(e)}};el.onpointerup=el.onpointercancel=e=>{if(id===e.pointerId){id=null;up(e)}}}
 function spray(x,y,z,col,n=20){for(let i=0;i<n;i++)sparks.push([x,y,z,rand()*8-4,rand()*6,rand()*8-4,col,.25+rand()*.55])}
 function project(x,y,z){
-let dx=x-px,dz=z-pz,X=ca*dx-sa*dz,Z=sa*dx+ca*dz
-let cosT=F?.954:.835,sinT=F?.30:.55,D=zoom-Z*cosT-y*sinT, k=side?scale:scale*zoom/Math.max(.05,D)
+let dx=x-(F?0:px),dz=z-(F?0:pz),X=ca*dx-sa*dz,Z=sa*dx+ca*dz
+let cosT=F?.80:inspectCat>=0?.954:.835,sinT=F?.60:inspectCat>=0?.30:.55,D=zoom-Z*cosT-y*sinT, k=side?scale:scale*zoom/Math.max(.05,D)
 return [sw+X*k,viewY+(Z*sinT-y*cosT)*k,side?-Z-y*.08:D]}
 function poly(ps,col,bias=0){
 let vs=[],depth=0,l=w,r=0,u=h,b=0
@@ -32,64 +32,126 @@ if(top)poly(hi,col,-.01);if(F||y+v*S>3)poly(lo,shade(col,.5),.01)}
 return {pt,b:solid,line:(a,b,d,col)=>line(pt(...a),pt(...b),d*S,col)}}
 function line(a,b,d,col,bias=-.03){let i=project(...a),j=project(...b);if(!side&&Math.min(i[2],j[2])<.6)return;faces.push([(i[2]+j[2])/2+bias,col,[i,j],d*scale*(side?1:zoom/i[2])])}
 function ground(x,z,r,col){let [X,Y,D]=project(x,.02,z),R=r*scale*(side?1:zoom/D);if(!side&&D<1)return;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(X,Y,R,R*.25,0,0,pi*2);ctx.fill()}
-const coats=['#fff3df','#ffad57','#d7d1e6','#454157','#f7d498','#686b86']
-const stripes=['#e1bda0','#ae4b24','#827897','#241e36','#853f24','#34314c']
-const iris=['#12d4cb','#7cbe34','#9a59da','#8cfad2','#3eabf8','#ffc32a']
+const coats=['#fdf3e5','#eaa05c','#d2ced5','#494751','#f5dbac','#646879']
+const stripes=['#d5b79c','#974d23','#716a78','#24232d','#944821','#353748']
+const iris=['#40cbb7','#a1c657','#88bada','#d5be55','#3fa9da','#f6bc41']
+let inspectCat=-1,inspectAngle=0,turning=false
 function hero(x=px,z=pz,n=R.team[0],a=face,S=1,attack=0){
-let player=x===px&&z===pz,walking=F?0:(player||R.team.includes(n)&&dist(x-px,z-pz)<5?run:0)
-let t=clock,phase=walk+(player?0:n*1.8),bounce=walking*.055*cos(phase*2)+.017*sin(t*3+n),jump=.23*sin(attack*9)
-let fur=coats[n],dark=stripes[n],light=n===3||n===5?'#d6c7c0':'#fff6e9',p=palette(n),detail=F||player||(!R.eco&&dist(x-px,z-pz)<5)
-ground(x,z,.84*S,'#501a3d55')
+let portrait=inspectCat>=0,player=x===px&&z===pz,walking=portrait?0:(player||R.team.includes(n)&&dist(x-px,z-pz)<5?run:0)
+let t=clock,phase=walk+(player?0:n*1.8),bounce=-walking*.046*cos(phase*2)+.016*sin(t*3+n),jump=.25*sin(attack*9)
+let cloth=clothes(n),fur=coats[n],dark=stripes[n],light=n===3||n===5?'#b6b3ae':'#fff8eb',p=palette(n),detail=portrait||player||F&&S>.85
+ground(x,z,.61*S,'#4b203f66')
 let {pt,line:L}=model(x,jump,z,a,S)
-function body(u,v,q,X,Y,Z,color,quality=detail?8:6){
-let sections=quality>=8?5:3,prior
+function body(u,v,q,X,Y,Z,color,quality=detail?9:6){
+if(color[0]==='#'){
+let P=pt(u,v,q),fuzz=color===fur||color===light
+orb(P,X*S,Y*S,Z*S,color,fuzz);return}
+if(portrait&&quality>6)quality+=5
+let sections=quality>=11?8:quality>=8?5:3,prior
 for(let k=0;k<=sections;k++){
 let lat=pi*(k/sections-.5),r=cos(lat),row=[],y=v+Y*sin(lat)
 for(let j=0;j<quality;j++){let theta=2*pi*j/quality
 row.push(pt(u+X*r*cos(theta),y,q+Z*r*sin(theta)))}
 if(prior)for(let j=0;j<quality;j++){let l=(j+1)%quality,theta=(j+.5)*2*pi/quality
-let f=.84+.16*sin(lat-.25)+.08*cos(theta+a+1.5)
-poly([prior[j],prior[l],row[l],row[j]],shade(color,Math.round(f*10)/10))}
+let f=.91+.14*sin(lat-.25)+.095*cos(theta+a+1.5)
+poly([prior[j],prior[l],row[l],row[j]],shade(color,Math.round(f*20)/20))}
 prior=row
 }}
-function limb(P,Q,d,col){L(P,Q,d,col)}
-let tail=[0,.91+bounce,-.61]
-for(let k=1;k<=12;k++){let f=k/12,v=[.22*f*sin(3*t-3*f)+.31*f*f,.91+bounce+1.08*sin(1.95*f)-walking*.63*f,-.61-1.12*f+.58*f*f*f-walking*.38*f]
-limb(tail,v,.184-.065*f,k>=11?light:(k===9||k===6?dark:fur));tail=v}
-for(let j of [-1,1])for(let front of [-1,1]){
-let stride=phase+(j===1?pi:0)+(front===1?pi*.78:0),lift=walking*.23*Math.max(0,sin(stride)),reach=walking*.36*cos(stride)
-let u=j*.197,v=front*.49,q=v+reach+(front>0?attack*1.7:0),ankle=[u,.18+lift,q-.046],knee=[u,.45+lift*.35,v+reach*.5-front*.12]
-limb([u,.83+bounce,v],knee,front>0?.205:.29,fur);limb(knee,ankle,.164,fur)
-limb(ankle,[u,.106+lift,q+.105],.18,light)
-if(detail)body(u,.102+lift,q+.08,.114,.102,.164,light,5)}
-body(0,.814+bounce,-.13,.373,.421,.812,fur)
-body(0,.836+bounce,.396,.366,.43,.4,fur)
-body(0,.79+bounce,.632,.264,.33,.217,light,6)
-for(let j of [-1,1])for(let k=0;k<3;k++){
-let q=-.47+k*.26
-limb([j*.075,1.224+bounce-.19*q*q,q],[j*.33,1.012+bounce-.15*q*q,q-.067],.056,dark)}
-let H=1.37+bounce+.038*sin(t*2+n),look=walking?.035*sin(phase):.24*sin(1.23*t+n)
-let neck=model(x+.61*S*sin(a),jump+H*S,z+.61*S*cos(a),a+look,S)
-pt=neck.pt;L=neck.line
-body(0,-.305,0,.357,.106,.348,p.red,8)
-L([0,-.308,.326],[0,-.434,.334],.117,p.gold)
-body(0,0,.066,.495,.46,.444,fur,detail?10:7)
+function tuft(u,v,q,size,col,j=1){
+poly([pt(u-j*size*.55,v,q),pt(u+j*.56*size,v+.04,q-.014),pt(u+j*size*.68,v-size*1.27,q+.01)],col,-.022)}
+function hairs(y,z,X,Y,Z,count){
+if(!portrait&&!detail)return
+for(let k=0;k<count;k++){
+let phi=k*2.39996,b=(k+.5)/count*1.88-.94,r=Math.sqrt(1-b*b),u=r*cos(phi),q=r*sin(phi)
+if(q*cos(a-cam)+u*sin(cam-a)+.42*b<.05)continue
+let col=k%5===1?shade(fur,.88):shade(fur,.96)
+L([u*X,y+b*Y,z+q*Z],[u*(X+.018),y+b*Y-.026-.018*(k%3),z+q*(Z+.012)],portrait?.005:.012,col,-.029)
+}}
+let tail=[0,.86+bounce,-.18]
+for(let k=1;k<=16;k++){
+let f=k/16,v=[(.76+.15*sin(t*2))*f+.22*f*sin(3*t-4*f),.86+bounce-.53*sin(f*pi*.98)+.44*f*f-walking*.23*f,-.18-1.21*f+.57*f*f*f-walking*.52*f]
+L(tail,v,.183-.068*f,k>14?light:(k%4===2||k===13?dark:fur));tail=v}
 for(let j of [-1,1]){
-let tip=pt(j*.44,.68+.035*sin(t*4+j),-.08),base=pt(j*.08,.295,.175),edge=pt(j*.467,.155,.117),back=pt(j*.296,.15,-.29)
+let phaseJ=phase+(j===1?pi:0),swing=walking*cos(phaseJ),lift=walking*.24*Math.max(0,sin(phaseJ)),u=j*.204
+let ankle=[u,.24+lift,swing*.39-.056],heel=[u,.414+lift*.64,swing*.29-.144],knee=[u,.595+lift*.63,.124+swing*.25]
+L([u,.904+bounce,0],knee,.31,fur);L(knee,heel,.238,fur);L(heel,ankle,.17,fur)
+L(ankle,[u,.117+lift,.049+swing*.39],.193,light)
+body(u,.10+lift,.098+swing*.39,.149,.111,.207,light,6)
+if(detail)for(let k=-1;k<=1;k++)L([u+k*.072,.101+lift,.18+swing*.39],[u+k*.072,.082+lift,.267+swing*.39-.026*Math.abs(k)],.076,light)
+}
+let lean=walking*.128+attack*.41
+body(0,.909+bounce,-.028,.396,.399,.346,cloth[1])
+body(0,1.31+bounce,lean,.411,.454,.367,cloth[1])
+body(0,1.12+bounce,lean,.428,.098,.399,cloth[3])
+L([-.23,1.58+bounce,lean+.32],[.22,1.1+bounce,lean+.39],.073,cloth[2])
+L([-.23,1.58+bounce,lean-.32],[.22,1.1+bounce,lean-.39],.073,cloth[2])
+for(let j of [-1,1])body(j*.36,1.49+bounce,lean,.158,.184,.207,cloth[2])
+
+for(let j of [-1,1]){
+let strike=j>0?attack*2.9:attack*.81,arm=-walking*.31*j*cos(phase)
+let shoulder=[j*.316,1.53+bounce,lean],elbow=[j*.422,1.245+bounce+strike*.27,lean-.02+arm*.6],paw=[j*(.393+strike*.13),1.006+bounce+strike*.55+.042*sin(t*3+j),lean+.151+arm+strike*.65]
+if(F){paw=j<0?[-.44,1.36+bounce,.9]:[.01,1.36+bounce,.5-attack*1.28];elbow=j<0?[-.51,1.32+bounce,.48]:[.39,1.38+bounce,.17-attack]}
+L(shoulder,elbow,.224,cloth[1]);L(elbow,paw,.183,cloth[2])
+body(...paw,.124,.156,.139,light,6)
+if(detail)for(let k=-1;k<=1;k++)L([paw[0]+k*.06,paw[1]-.051,paw[2]+.048],[paw[0]+k*.06,paw[1]-.108,paw[2]+.085],.052,light)
+}
+if(F||portrait||player){
+let side=F?.56:-.49,pull=F?attack*1.28:0,high=F?1.36:1.23
+let prev=null
+for(let l=-8;l<=8;l++){
+let q=l/8,r=[-.44+q*.23,high+q*.89+bounce,side+.34*(1-q*q)]
+if(prev)L(prev,r,Math.abs(l)>5?.045:.067,Math.abs(l)>5?cloth[3]:p.aqua)
+if(Math.abs(l)===8)L(r,[.01,high+bounce,side-.06-pull],.013,'#fff3cc')
+prev=r}
+if(F)L([0,high,side-.06-pull],[-.44,high,1.61],.029,p.aqua)}
+body(0,1.664+bounce,lean,.355,.103,.344,p.red,9)
+L([0,1.651+bounce,lean+.327],[0,1.516+bounce,lean+.37],.074,p.gold)
+body(0,1.509+bounce,lean+.39,.067,.082,.04,p.aqua,6)
+let H=2.046+bounce+.019*sin(t*2+n),look=walking?.045*sin(phase):.206*sin(1.21*t+n)
+let neck=model(x+(.061+lean)*S*sin(a),jump+H*S,z+(.061+lean)*S*cos(a),a+look,S)
+pt=neck.pt;L=neck.line
+body(0,0,.031,.526,.451,.457,fur,detail?12:8)
+body(0,-.245,.246,.327,.169,.26,light,detail?9:6)
+hairs(0,.031,.532,.459,.461,portrait?760:55)
+for(let j of [-1,1]){
+let twitch=.025*sin(t*2.4+j)+.046*Math.max(0,sin(t*4+j))**15
+let tip=pt(j*(.447+twitch),.669+twitch,-.079),base=pt(j*.092,.289,.173),edge=pt(j*.486,.131,.125),back=pt(j*.279,.158,-.305)
 poly([tip,edge,back],dark);poly([tip,back,base],fur);poly([base,edge,back],fur)
 poly([tip,base,edge],fur,-.03)
-poly([pt(j*.416,.587,-.015),pt(j*.164,.313,.186),pt(j*.42,.244,.154)],'#ef969c',-.072)
-let blink=(t+n*.62)%4.6<.12?.017:.119
-body(j*.211,.047,.458,.103,blink,.045,ink,6)
-if(blink>.1){
-body(j*.209,.041,.491,.08,.093,.027,iris[n],6)
-L([j*.203,-.011,.518],[j*.203,.113,.518],.043,ink)
-L([j*.18,.081,.53],[j*.18,.094,.53],.031,'#ffffff')}
-body(j*.09,-.105,.479,.134,.107,.082,light,6)
-L([j*.14,.382,.269],[j*.095,.25,.418],.048,dark)
-for(let k=0;k<2;k++)L([j*.17,-.105,.54],[j*.61,-.17+k*.115,.5],.011,light)}
-poly([pt(-.068,-.041,.573),pt(.068,-.041,.573),pt(0,-.106,.572)],'#ac5064',-.065)
-if(attack>0){let prev;for(let k=0;k<13;k++){let u=k/8-.75,q=[sin(u)*1.34,-1.15+attack*3+.51*k/12,cos(u)*1.51];if(prev)L(prev,q,.043+.004*k,p.aqua);prev=q}}
+poly([pt(j*(.425+twitch),.581+twitch,-.007),pt(j*.176,.317,.199),pt(j*.428,.216,.161)],'#db8786',-.072)
+for(let k=0;k<4;k++)tuft(j*(.253+.039*k),.31+.018*k,.18,.052,light,j)
+for(let k=0;k<4;k++)tuft(j*(.444-k*.023),.076-.089*k,.227,.124,k%2?light:fur,j)
+for(let k=0;k<3;k++){
+L([j*.478,.06-k*.092,.191],[j*.366,.01-k*.087,.346],.027,dark)
+L([j*.429,.055-k*.087,-.18],[j*.21,.114-k*.1,-.365],.052,dark)}
+let blink=(t+n*.62)%4.9<.11?.008:.102
+body(j*.211,.037,.441,.127,blink,.041,'#2f2427',detail?9:6)
+if(blink>.09){
+body(j*.208,.032,.468,.101,.088,.036,iris[n],detail?9:6)
+L([j*.201,-.014,.512],[j*.201,.092,.512],.047,ink)
+L([j*.178,.074,.529],[j*.178,.089,.529],.028,'#ffffff')}
+body(j*.106,-.147,.467,.149,.114,.117,light,detail?9:6)
+L([j*.175,.389,.257],[j*.124,.226,.412],.031,dark)
+L([j*.04,.442,.136],[j*.045,.302,.368],.043,dark)
+L([0,-.191,.57],[j*.083,-.21,.568],.013,'#734145')
+for(let k=0;k<3;k++){
+L([j*.144,-.123-k*.026,.573],[j*(.708-k*.025),-.114-k*.089,.511],.009,'#fffbed')
+if(detail)L([j*.121,-.131-k*.02,.582],[j*.122,-.13-k*.02,.582],.014,'#644448')}}
+poly([pt(-.078,-.079,.591),pt(.078,-.079,.591),pt(0,-.146,.613)],'#bf7475',-.065)
+L([0,-.139,.596],[0,-.191,.571],.013,'#734145')
+if(attack>0)for(let j=-1;j<=1;j++){let prev;for(let k=0;k<12;k++){let u=k/7-.75,q=[sin(u)*1.28,-1.33+attack*3+.48*k/12+j*.13,cos(u)*1.62];if(prev)L(prev,q,.034,p.aqua);prev=q}}
+}
+function catView(i){
+box.close();inspectCat=i;inspectAngle=0;turning=false;resetMotion()
+$('travel').style.display='none';$('showcase').hidden=false;$('catName').textContent=nameOf(i)+' · '+cats[i][1]
+}
+function closeView(){
+let i=inspectCat;inspectCat=-1;$('travel').style.display='';$('showcase').hidden=true;restoreField();profile(i)}
+function portraitScene(dt){
+if(!turning)inspectAngle+=dt*.32
+px=pz=0;cam=0;ca=1;sa=0;zoom=13;sw=w*.5;viewY=h*.838;scale=Math.min(w/3.1,h/3.72)
+let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1d1733bf');g.addColorStop(.7,'#5b314eb0');g.addColorStop(1,'#161225');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+ring(0,0,1.18,'#ffd784');hero(0,0,inspectCat,inspectAngle,1,0)
 }
 function monster(){
 if(dead>0)return
@@ -120,6 +182,7 @@ clearTimeout(fallback);cancelAnimationFrame(raf)
 if(!document.hidden){lastFrameSample=frame=performance.now();frames=0;scheduleFrame()}
 })
 function draw(ms){
+if(menuOpen()){frame=ms;lastFrameSample=ms;frames=0;fallback=setTimeout(()=>draw(performance.now()),160);return}
 if(document.hidden||ms-frame<(box.open?220:R.eco?31:15)){scheduleFrame();return}
 let began=performance.now()
 if(!box.open){frames++;if(ms-lastFrameSample>1200){fps=Math.round(frames*1000/(ms-lastFrameSample));lastFrameSample=ms;frames=0}}
@@ -129,18 +192,19 @@ w=c.clientWidth;h=c.clientHeight
 let ratio=Math.min(R.eco?1:1.4,devicePixelRatio||1,(R.eco?1000*pixelBudget:1600*pixelBudget)/Math.max(w,h))
 if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0)}
 ctx.clearRect(0,0,w,h);faces=[]
-if(F)showStage(dt);else field(dt)
+if(inspectCat>=0)portraitScene(dt);else if(F)showStage(dt);else field(dt)
 faces.sort((a,b)=>b[0]-a[0])
 ctx.lineJoin=ctx.lineCap='round'
-for(let [D,col,ps,d] of faces){
+for(let [D,col,ps,d,sprite] of faces){
+if(sprite){ctx.drawImage(...sprite);continue}
 ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1])
 if(!d){ctx.closePath();ctx.fillStyle=col;ctx.fill()}
 if(d||!R.eco){ctx.lineWidth=d||.53;ctx.strokeStyle=col;ctx.stroke()}}
-if(!F)labels()
+if(F)shotEffects();else if(inspectCat<0)labels()
 for(let p of sparks){p[7]-=dt;p[4]-=10*dt;for(let j=0;j<3;j++)p[j]+=p[j+3]*dt;let [x,y,D]=project(...p);if(!side&&D<1)continue;ctx.fillStyle=p[6];ctx.fillRect(x,y,7*p[7],7*p[7])}sparks=sparks.filter(p=>p[7]>0)
 for(let i=0;i<38;i++){let x=(i*173+ms*.024)%w,y=h-(i*83+ms*.013*(1+i%3))%h;ctx.fillStyle='#ffdf82';ctx.globalAlpha=.46+.4*sin(i+clock*4);ctx.fillRect(x,y,3,2)}
 for(let o of particles){ctx.globalAlpha=Math.min(1,o.l*2);o.x+=o.vx*dt*60;o.y+=o.vy*dt*60;o.l-=dt*1.42;if(o.str){ctx.font='900 21px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.strokeText(o.str,o.x,o.y);ctx.fillStyle='#ffefa5';ctx.fillText(o.str,o.x,o.y)}else{ctx.fillStyle=o.color;ctx.fillRect(o.x,o.y,5,5);o.vy+=dt*12}}
 particles=particles.filter(o=>o.l>0);ctx.globalAlpha=1
 if(!box.open){cpuCost=cpuCost*.85+(performance.now()-began)*.15;workload+=performance.now()-began
-if(++perfCount===24){let budget=R.eco?29:16;pixelBudget=clamp(pixelBudget+(workload/45>budget?-.1:workload/45<budget*.6?.05:0),.72,1);workload=perfCount=0}}
+if(++perfCount===24){let budget=R.eco?29:16;pixelBudget=clamp(pixelBudget+(workload/24>budget?-.1:workload/24<budget*.6?.05:0),.72,1);workload=perfCount=0}}
 scheduleFrame()}

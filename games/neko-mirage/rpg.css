@@ -127,3 +127,6 @@ html:fullscreen{width:100vw;height:100vh;background:#120b21}
 dialog{max-height:95dvh}
 }
 @media(orientation:portrait){#corner{flex-direction:column}#expand{order:-1}}
+#showcase{position:absolute;inset:0;z-index:6;pointer-events:none;padding:4vmin 5vmin;text-shadow:0 2px 4px #151323}
+#showcase button{pointer-events:auto;position:absolute;right:5vmin;top:4vmin;font-size:13px}
+#showcase small{position:absolute;left:0;bottom:3%;width:100%;text-align:center;color:#ffebcc}

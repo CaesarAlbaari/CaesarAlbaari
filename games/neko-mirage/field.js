@@ -1,5 +1,5 @@
 let W,objects=[],buildings=[],touch=null,near=null,trail=[],tags=[],timer=0,running=false,started=false,angles=0
-const distance=o=>dist(px-o.x,pz-o.z),region=()=>current(),colors=['#ffbf4a','#79fcff','#f28cff'],glyph=['Surya','Bulan','Bintang']
+const distance=o=>dist(px-o.x,pz-o.z),region=()=>chapter()%6,colors=['#ffbf4a','#79fcff','#f28cff'],glyph=['Surya','Bulan','Bintang']
 const routes=[
 [-2,5,-7,1,6,1,0,-5,0,-12,'01'],
 [3,6,8,0,-7,-3,-2,2,-6,-12,'210'],
@@ -15,23 +15,23 @@ function restoreField(){
 if(!R.world||R.world.chapter!==R.done)R.world={chapter:R.done,x:0,z:10,face:pi,cam:0,met:false,opened:false,code:'',victory:false}
 if(W!==R.world)track='';W=R.world;px=W.x;pz=W.z;cam=W.cam;face=W.face;trail=[];near=null
 let i=region(),a=routes[i],point=(type,name,x,z)=>({type,name,x,z})
-objects=[point('npc',people[i],a[0],a[1]),point('gate',R.done===6?'Menara':'Gerbang',a[8],a[9]),point('chest','Peti',i%2?-8:8,7),point('mob','Patroli',a[8],-8)]
-if(R.done<6)for(let k=0;k<a[10].length;k++)objects.push(point('r'+k,glyph[k],a[2+k*2],a[3+k*2]))
+objects=[point('npc',people[i],a[0],a[1]),point('gate',R.done===10?'Menara':'Gerbang',a[8],a[9]),point('chest','Peti',i%2?-8:8,7),point('mob','Patroli',a[8],-8)]
+if(R.done<10)for(let k=0;k<a[10].length;k++)objects.push(point('r'+k,glyph[k],a[2+k*2],a[3+k*2]))
 buildings=[]
 for(let j of [-1,1])for(let k=0;k<6;k++)buildings.push([j*(11.8+sin(k*7+i)*.7),10-k*4.8,2.8+(k+i)%3])
 for(let j of [-1,1])buildings.push([j*5,12.8,2.5],[j*5,5.5,2.25])
 outskirts();buildings=buildings.filter(([x,z])=>objects.every(o=>dist(x-o.x,z-o.z)>3.25))
-$('world').style.filter='hue-rotate('+[0,317,255,22,280,347][i]+'deg)'
-$('chapter').textContent=R.done===6?'EPILOG · NEKO MIRAGE':'NEKO MIRAGE  /  BAB '+pad(i+1)
+$('world').style.backgroundImage='url(era'+age()+'.webp)';$('world').style.filter='none'
+$('chapter').textContent=R.done===10?'EPILOG · NEKO MIRAGE':'ZAMAN '+(age()+1)+'  /  BAB '+pad(chapter()+1)
 $('place').textContent=title(i)
 $('tutorial').textContent=matchMedia('(pointer: coarse)').matches?'Gerakkan joystick · Geser layar untuk memutar kamera':'WASD untuk bergerak · Geser kamera · E untuk aksi · Shift untuk lari'
 hud()
 }
 function sequence(){return routes[region()][10]}
-function solved(){return R.done===6||W.code===sequence()}
+function solved(){return R.done===10||W.code===sequence()}
 function activeObjects(){return objects.filter(o=>!(W.opened&&o.type==='chest'||W.victory&&o.type==='mob'))}
 function objective(){
-if(track)return objects.find(o=>o.type===track);if(R.done===6)return objects[1]
+if(track)return objects.find(o=>o.type===track);if(R.done===10)return objects[1]
 if(!W.met)return objects[0]
 if(!solved())return objects[4+Number(sequence()[W.code.length])]
 return W.victory?objects[1]:objects[3]}
@@ -45,13 +45,14 @@ near=activeObjects().filter(o=>distance(o)<(o.type==="air"?5.5:2.35)).sort((a,b)
 $('use').className=near?'ready':''
 caption('use',near?({npc:'Bicara',gate:'Masuk',mob:'Lawan',chest:'Buka'}[near.type]||(near.type[0]==='r'&&near.type.length===2?'Sentuh':'Periksa')):'Aksi')
 }
-function party(){
-resetMotion();modal('Regu pengelana','<div class=row><b style="color:#ffcf66">'+Math.floor(s.cash).toLocaleString('id-ID')+' koin</b><small>'+s.gem+' kristal · '+owned()+'/6 kucing</small></div>'+R.team.map(i=>row(i)).join('')+'<div class=tools>'+btn('Formasi','roster()')+btn('Markas','camp()')+btn('Jurnal','atlas()')+btn('Peta','guide()')+btn('Grafis · '+(R.eco?'Hemat':'Halus')+(fps?' · '+fps+' FPS / '+cpuCost.toFixed(1)+' ms':''),'eco()')+btn('Suara · '+(s.audio?'On':'Off'),'s.audio=!s.audio;save();party()')+'</div><small>Ketuk potret untuk ganti skin dan mengikuti ujian. Anggota pertama menjadi pemimpin saat menjelajah.</small>'+btn('Lanjut berjalan','box.close()','gold'))
+function party(){openMenu()}
+function units(){
+resetMotion();modal('Regu pengelana','<div class=row><b style="color:#ffcf66">'+Math.floor(s.cash).toLocaleString('id-ID')+' koin</b><small>'+s.gem+' kristal · '+owned()+'/6 kucing</small></div>'+R.team.map(i=>row(i)).join('')+'<div class=tools>'+btn('Formasi','roster()')+btn('Markas','camp()')+btn('Jurnal','atlas()')+btn('Peta','guide()')+btn('Grafis · '+(R.eco?'Hemat':'Halus')+(fps?' · '+fps+' FPS / '+cpuCost.toFixed(1)+' ms':''),'eco()')+btn('Panggil','summon()')+'</div><small>Ketuk potret untuk ganti skin dan mengikuti ujian. Anggota pertama menjadi pemimpin saat menjelajah.</small>'+btn('Lanjut berjalan','box.close()','gold'))
 }
 function guide(){
 resetMotion()
 const pin=(o,sym,col)=>'<span style="left:'+(50+o.x*1.28)+'%;top:'+(50+o.z*1.39)+'%;color:'+col+'"><i>'+sym+'</i>'+(o.name==='Kamu'?'':o.name)+'</span>'
-modal(title(region()),btn('Jejak laut purba · '+W.found.length+'/4','expedition()','gold')+'<div id=map>'+activeObjects().filter(o=>o.type!=='mob'||solved()).map(o=>pin(o,/^r[0-2]$/.test(o.type)?'◆':o.type==='gate'?'⛩':o.type==='mob'?'⚔':'●',/^r[0-2]$/.test(o.type)?colors[+o.type[1]]:'#fff1cb')).join('')+pin({name:'Kamu',x:px,z:pz},'▲','#62ffb7')+'</div><b>'+chapters[region()][1]+'</b><span>'+(R.done===6?ending():!W.met?'Bicaralah dengan '+people[region()]+'.':!solved()?clues[region()]+' ('+W.code.length+' / '+sequence().length+')':!W.victory?'Kalahkan patroli di depan gerbang.':'Lewati gerbang untuk menghadapi penjaga.')+'</span><small>▲ menunjukkan posisimu. Utara di atas. Ketuk tanah untuk berjalan. Dekati objek lalu tekan Aksi atau E.</small>'+btn('Hadap utara','cam=W.cam=0;save();box.close()')+btn('Kembali','box.close()','gold'))
+modal(title(region()),btn('Jejak laut purba · '+W.found.length+'/4','expedition()','gold')+'<div id=map>'+activeObjects().filter(o=>o.type!=='mob'||solved()).map(o=>pin(o,/^r[0-2]$/.test(o.type)?'◆':o.type==='gate'?'⛩':o.type==='mob'?'⚔':'●',/^r[0-2]$/.test(o.type)?colors[+o.type[1]]:'#fff1cb')).join('')+pin({name:'Kamu',x:px,z:pz},'▲','#62ffb7')+'</div><b>'+chapters[chapter()][1]+'</b><span>'+(R.done===10?ending():!W.met?'Bicaralah dengan '+people[region()]+'.':!solved()?clues[region()]+' ('+W.code.length+' / '+sequence().length+')':!W.victory?'Kalahkan patroli di depan gerbang.':'Lewati gerbang untuk menghadapi penjaga.')+'</span><small>▲ menunjukkan posisimu. Utara di atas. Ketuk tanah untuk berjalan. Dekati objek lalu tekan Aksi atau E.</small>'+btn('Hadap utara','cam=W.cam=0;save();box.close()')+btn('Kembali','box.close()','gold'))
 }
 function epilogue(){modal('Hujan pertama','<p>'+ending()+'</p>'+btn('Jelajahi laut','box.close()','gold'))}
 function useObject(){
@@ -62,13 +63,13 @@ let i=region(),t=o.type
 face=W.face=Math.atan2(o.x-px,o.z-pz)
 if(o.type==="air"&&distance(o)<5.5||distance(o)<2.35){if(inspect(o))return}
 if(t==='npc'){
-if(R.done===6)return epilogue()
-modal(people[i],'<p>'+chapters[i][3]+'</p><div class=line>“'+clues[i]+'”</div><small>Datangi setiap segel dan sentuh sesuai urutan. Peta menyimpan petunjuk ini.</small>'+btn('Terima petunjuk','W.met=true;save();box.close();hud()','gold'))
+if(R.done===10)return epilogue()
+modal(people[i],'<p>'+chapters[chapter()][3]+'</p><div class=line>“'+clues[i]+'”</div><small>Datangi setiap segel dan sentuh sesuai urutan. Peta menyimpan petunjuk ini.</small>'+btn('Terima petunjuk','W.met=true;save();box.close();hud()','gold'))
 }else if(t==='chest'){
 W.opened=true;earn(90+20*i);s.gem++;R.team.forEach(j=>xp(j,15));tone(920,.35);spray(o.x,1,o.z,gold,28);say(treasures[i]+' · +'+(90+20*i)+' koin · +15 XP · +1 kristal')
-}else if(t==='mob'){if(!solved())return say('Segel melindungi patroli. Periksa peta.');start(3,i)}
+}else if(t==='mob'){if(!solved())return say('Segel melindungi patroli. Periksa peta.');start(3,chapter())}
 else if(t==='gate'){
-if(R.done===6)return start(2,R.record)
+if(R.done===10)return start(2,R.record)
 if(!solved())return say('Gerbang masih tersegel')
 if(!W.victory)return say('Kalahkan patroli di depan gerbang')
 dialogue(0)
@@ -83,16 +84,16 @@ function joy(e){let r=$('stick').getBoundingClientRect(),x=e.clientX-r.left-r.wi
 bind($('stick'),joy,joy,()=>{ax=az=0;$('thumb').style.transform=''})
 bind($('sprint'),()=>running=true,()=>{},()=>running=false)
 let mx,my,drag=0
-bind(c,e=>{mx=e.clientX;my=e.clientY;drag=0},e=>{if(F)return;let dx=e.clientX-mx;drag+=Math.abs(dx)+Math.abs(e.clientY-my);mx=e.clientX;my=e.clientY;if(drag>5)cam=W.cam=cam+dx*.007},e=>{
-if(F||drag>6||box.open)return
+bind(c,e=>{mx=e.clientX;my=e.clientY;drag=0},e=>{if(F)return;let dx=e.clientX-mx;drag+=Math.abs(dx)+Math.abs(e.clientY-my);mx=e.clientX;my=e.clientY;if(inspectCat>=0){turning=true;inspectAngle+=dx*.012;return}if(drag>5)cam=W.cam=cam+dx*.007},e=>{
+if(inspectCat>=0||F||drag>6||box.open)return
 let r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
 let pick=tags.find(v=>dist(v[0]-x,v[1]-y)<32)
 if(pick){touch=[pick[2].x,pick[2].z,1.52];if(distance(pick[2])<2.35)useObject();return}
 let b=(y-viewY)/scale,Z=clamp(b*zoom/Math.max(.2,.55*zoom+.835*b),-13,6),X=(x-sw)*(zoom-Z*.835)/scale/zoom
 touch=[px+X*ca+Z*sa,pz-X*sa+Z*ca,.16]})
-onkeydown=e=>{if(F||box.open)return;if(e.repeat&&['KeyE','Space','KeyM','KeyP'].includes(e.code))return;keys[e.code]=1;if(['KeyE','Space'].includes(e.code)){e.preventDefault();useObject()}if(e.code==='KeyM')guide();if(e.code==='KeyP')party()}
+onkeydown=e=>{if(menuOpen())return;if(inspectCat>=0){if(e.code==="Escape")closeView();return}if(box.open)return;if(F){fightKey(e);return}if(e.repeat&&['KeyE','Space','KeyM','KeyP'].includes(e.code))return;keys[e.code]=1;if(['KeyE','Space'].includes(e.code)){e.preventDefault();useObject()}if(e.code==='KeyM')guide();if(e.code==='KeyP')party()}
 onkeyup=e=>keys[e.code]=0
-onblur=resetMotion
+onblur=()=>{shooting=false;resetMotion();if(F&&!box.open)pauseCombat()}
 function clearPath(x,z){
 if(Math.abs(x)>33||z< -27||z>29)return false
 if(!solved()&&z< -6.65&&Math.abs(x)<10.6)return false
@@ -101,7 +102,7 @@ if(Math.abs(x-23)<5.36&&Math.abs(z-6)<1.04)return false
 if(buildings.some(([u,v])=>Math.abs(x-u)<1.82&&Math.abs(z-v)<1.63))return false
 return activeObjects().every(o=>o.type==='mob'||dist(x-o.x,z-o.z)>(o.type==='gate'?.9:1.06))}
 function explore(dt){
-if(box.open){run=0;return}
+if(box.open||menuOpen()){run=0;return}
 if(keys.KeyQ||keys.KeyR)cam=W.cam=cam+((keys.KeyR||0)-(keys.KeyQ||0))*dt*2
 ca=cos(cam);sa=sin(cam)
 let x=ax+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),z=az+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
@@ -118,7 +119,7 @@ if(clearPath(px+dx,pz))px+=dx
 if(clearPath(px,pz+dz))pz+=dz
 let moved=dist(px-X,pz-Z)
 if(!moved){touch=null;if(pz< -6.3&&!solved()&&timer<=0){say('Aktifkan segel untuk menurunkan penghalang');timer=3}}
-else{run=1;walk+=moved*3.1;W.x=px;W.z=pz
+else{run=1;walk+=moved*3.65;W.x=px;W.z=pz
 if(!trail.length||dist(px-trail[0][0],pz-trail[0][1])>.18){trail.unshift([px,pz,face]);if(trail.length>22)trail.pop()}
 if(!started){started=true;$('tutorial').textContent=''}
 if(rand()<.3)sparks.push([px,.05,pz,0,1.6,0,'#ffcc88',.33])
@@ -235,5 +236,5 @@ if(y<50||y>h-65)continue
 let txt=(a?'◆  ':'')+o.name+(/^r[0-2]$/.test(o.type)&&W.code.includes(o.type[1])?' ✓':'')
 let r=ctx.measureText(txt).width/2+11;ctx.fillStyle='#150e27e8';ctx.beginPath();ctx.roundRect(x-r,y-14,r*2,27,10);ctx.fill();ctx.fillStyle=col;ctx.fillText(txt,x,y+4)
 }}
-home();lastFrameSample=performance.now();scheduleFrame()
+home();openMenu();lastFrameSample=performance.now();scheduleFrame()
 setInterval(save,3000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{resetMotion();save()})
