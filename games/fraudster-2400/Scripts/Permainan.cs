@@ -25,7 +25,11 @@ namespace Fraudster
         IEnumerator Judul()
         {
             Layar_ = "judul"; Kapal.I.Tampilkan(-999, 0); yield return Panduan.Pembuka(); Suara.Musik("judul"); Kapal.I.Tampilkan(-999, 0); var g = Ui.Grup("judul"); var jauh = Ui.Gbr_(Gbr.Satu("dek/judul_jauh"), g, 0, 0, 10000); jauh.transform.localScale = new Vector3(1.06f, 1.06f, 1); var kpl = Ui.Gbr_(Gbr.Satu("dek/judul_kapal"), g, 0, 0, 10002); var lg = Ui.Gbr_(Gbr.Satu("dek/judul_logo"), g, 0, -90, 10010); Ui.Gbr_(Gbr.Poligon(480, 60, new[] { new Vector2(0, 18), new Vector2(480, 0), new Vector2(480, 60), new Vector2(0, 60) }, Warna.Tinta, Warna.Tinta, 0), g, 0, 214, 10011);
-            var sub = Ui.Tulis(g, "KIAMAT BOLEH. NGUTANG JANGAN.", 154, 258, Warna.Abu2, 10020); bool ada = Simpanan.AdaSimpanan; var o = new List<string> { "MULAI" }; if (ada) o.Insert(0, "LANJUT"); o.Add("OPSI"); o.Add("KELUAR"); int s = 0, lalu = -1; float t = 0; var b = new List<Transform>(); var bg = new List<SpriteRenderer>(); var tx = new List<Teks>(); float lb = 96, x0 = 240 - o.Count * lb / 2; for (int i = 0; i < o.Count; i++) { var q = Ui.Grup("o", g, x0 + i * lb, 300); b.Add(q); bg.Add(Ui.Gbr_(null, q, 0, 0, 10015)); tx.Add(Ui.Tulis(q, o[i], 44 - o[i].Length * 3, 7, Warna.Krem, 10020)); }
+            var sub = Ui.Tulis(g, "KIAMAT BOLEH. NGUTANG JANGAN.", 154, 258, Warna.Abu2, 10020); bool ada = Simpanan.AdaSimpanan; var o = new List<string> { "MULAI" }; if (ada) o.Insert(0, "LANJUT"); o.Add("OPSI");
+#if !UNITY_WEBGL && !WEBGL
+            o.Add("KELUAR");
+#endif
+            int s = 0, lalu = -1; float t = 0; var b = new List<Transform>(); var bg = new List<SpriteRenderer>(); var tx = new List<Teks>(); float lb = 96, x0 = 240 - o.Count * lb / 2; for (int i = 0; i < o.Count; i++) { var q = Ui.Grup("o", g, x0 + i * lb, 300); b.Add(q); bg.Add(Ui.Gbr_(null, q, 0, 0, 10015)); tx.Add(Ui.Tulis(q, o[i], 44 - o[i].Length * 3, 7, Warna.Krem, 10020)); }
             if (Layar.I.Tertutup) StartCoroutine(Layar.I.Buka()); 
             while (true)
             {
