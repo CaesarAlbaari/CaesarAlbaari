@@ -161,27 +161,27 @@ namespace Fraudster
             J("lampu", "LAMPU 5000 WATT", 30, Sasaran.Semua, true, Tipe.Cahaya, 1.8f, 1, "Listrik satu blok gue pinjem.", "Cahaya ke semua, buka kelemahan.", true);
 
             M("drone", "Drone Vesper", "drone", 670, 3, 20, 13, 88, "Setrum,Tembak", 1, 16, 9, "drone", "Tilang Elektronik",
-                "Maaf Kak. Percakapan ini direkam demi kualitas penculikan.", "Mohon jangan bergerak. Bergerak kena biaya admin.");
+                "Maaf ya Kak. Obrolan ini direkam, biar nyuliknya makin bagus.", "Jangan gerak ya Kak. Gerak kena biaya admin.");
             M("drone_awal", "Drone Layanan", "drone", 900, 2, 20, 9, 80, "Tebas,Tembak", 1, 24, 9, "drone", "Tilang Elektronik",
-                "Maaf Kak. Percakapan ini direkam demi kualitas penculikan.", "Bohong Kakak barusan kami kasih bintang empat.");
+                "Maaf ya Kak. Obrolan ini direkam, biar nyuliknya makin bagus.", "Bohong Kakak barusan kita kasih bintang empat.");
             M("gema", "Gema Rongsok", "gema", 1020, 4, 35, 8, 112, "Hantam,Cahaya", 1, 22, 13, "gema", "Nostalgia Kompor",
                 "Kompor udah gue matiin belum ya...", "Punya lu gue salin. Gue ubah dikit.");
             M("satpam", "Satpam Grubb", "satpam", 900, 3, 45, 14, 96, "Hantam,Setrum", 1, 20, 14, "satpam", "Parkirnya, Bos",
                 "Parkirnya, Bos.", "Nyawa lu gak laku. Bautnya boleh.");
             M("pendeta", "Jemaat Poni Miring", "pendeta", 1100, 4, 30, 10, 80, "Tebas,Cahaya", 1, 22, 13, "pendeta", "Seminar Kilat",
-                "Kamu pasti bisa! Biaya seminar nyusul.", "Sudahkah Anda tersenyum hari ini? Wajib soalnya.");
+                "Kamu pasti bisa! Biaya seminar nyusul.", "Udah senyum belum hari ini? Wajib soalnya.");
             M("kipas", "Kipas Dendam", "kipas", 980, 4, 28, 16, 104, "Hantam,Setrum", 1, 24, 14, "kipas", "Masuk Angin",
                 "Nomor tiga. Lu minta nomor TIGA?", "Dulu gue cuma muter. Sekarang gue muter pake niat.");
             M("toilet", "Toilet Bintang Lima", "toilet", 1250, 5, 34, 11, 110, "Cahaya,Tebas", 1, 28, 18, "toilet", "Siram Paksa",
-                "Beri kami bintang 5 sebelum keluar.", "Ulasan Anda akan kami siram.");
+                "Kasih bintang 5 dulu baru boleh keluar.", "Review lu gue siram ya.");
             M("pendeta_besar", "Pendeta Besar", "pendeta_besar", 2300, 5, 30, 10, 104, "Tebas,Cahaya", 2, 90, 60, "pendeta_besar", "Pukulan Motivasi",
                 "Seminar 6 jam. Snack satu. Berbagi.", "Tepuk tangan dulu buat diri kalian yang bentar lagi tiada!");
             M("minibus", "Minibus Mecha", "minibus", 3100, 6, 45, 9, 128, "Setrum,Hantam", 2, 130, 90, "minibus", "Seruduk Trotoar",
                 "SATU LAGI! SATU LAGI BERANGKAT!", "GESER DIKIT, MASIH MUAT TUJUH.");
             M("komandan", "Komandan Sisa", "komandan", 4200, 7, 48, 13, 138, "Setrum,Cahaya", 2, 180, 120, "komandan", "Sabetan Kipas Kardus",
-                "Terakhir ya.", "Ini baru yang terakhir.", "Yang tadi salah hitung.");
+                "Terakhir ya.", "Ini baru yang terakhir.", "Yang tadi salah ngitung.");
             M("vesper1", "Lord Vesper", "vesper_bos", 4800, 7, 45, 14, 140, "Tebas,Tembak", 2, 0, 0, "vesper", "Pelukan Tagihan",
-                "Halo Kak! Jiwanya antrean nomor 4.812. Mohon jangan mati dulu ya.", "Tenang, abis diunggah cicilannya lunas.");
+                "Halo Kak! Jiwanya antrean nomor 4.812. Jangan mati dulu ya.", "Tenang, abis diunggah cicilannya lunas.");
             M("vesper2", "Vesper (Mode Penagih)", "vesper_retak", 5600, 8, 50, 16, 152, "Hantam,Cahaya", 2, 0, 0, "vesper2", "Debt Collector",
                 "Kakak... belum... BAYAR.", "Data perasaan Kakak aman. Cuma dibagi ke 14 mitra.");
 

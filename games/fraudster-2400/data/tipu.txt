@@ -7,19 +7,19 @@ butuh 4
 detail Senyumnya kaku, matanya ke pintu terus
 detail Papan nama miring, buru-buru dipasang
 detail Takut dilaporin orang pusat
-kata penting/buru: Maaf, Kakak ini siapa ya? Kok gak pake tanda pengenal?
-> penting: Pengawas pusat. Tanda pengenal itu buat orang yang perlu dikenal.
-> buru: Tim audit. Lima menit lagi laporan saya masuk. Nama kamu siapa?
+kata penting/buru: Maaf, Kakak ini siapa ya? Kok gak pake ID card?
+> penting: Pengawas pusat. ID card itu buat orang yang perlu dikenal.
+> buru: Tim audit. Lima menit lagi laporan gue masuk. Nama kamu siapa?
 kata diam/penting: Pengawas? Kok gak ada pemberitahuan? Biasanya ada suratnya.
 > diam: (nulis sesuatu. Kertasnya kosong.)
-> penting: Kalau dikasih tau namanya kunjungan, bukan pengawasan.
-kata buru/penting: Paket itu ditahan karena isinya mencurigakan. Ada niat baiknya.
-> buru: Makanya sekarang. Niat baik kalau kelamaan bisa nular.
-> penting: Itu alasan saya ke sini. Kamu nahan barang bukti DUA minggu?
-kata sedih/akrab: Saya senyum terus kok, Pak. Tolong. Saya punya cicilan.
-> sedih: Saya juga punya. Makanya kita saling bantu ya, sekali ini.
-> akrab: Tenang. Kita sama-sama pegawai. Paketnya aja, sisanya gak saya tulis.
-menang S-siap, Pak Pengawas. Ini paketnya. Senyum saya aman kan?
+> penting: Kalo dikasih tau namanya kunjungan, bukan pengawasan.
+kata buru/penting: Paket itu ditahan karna isinya mencurigakan. Ada niat baiknya.
+> buru: Makanya sekarang. Niat baik kalo kelamaan bisa nular.
+> penting: Itu alasan gue ke sini. Kamu nahan barang bukti DUA minggu?
+kata sedih/akrab: Aku senyum terus kok, Pak. Tolong. Aku punya cicilan.
+> sedih: Gue juga punya. Makanya kita saling bantu ya, sekali ini.
+> akrab: Tenang. Kita sama-sama pegawai. Paketnya aja, sisanya gak gue tulis.
+menang S-siap, Pak Pengawas. Ini paketnya. Senyum aku aman kan?
 kalah Kok sepatunya sepatu tukang cukur? SATPAM!
 
 == penjaga
@@ -29,20 +29,20 @@ butuh 4
 detail Bosen banget. Tekukan teka-teki silangnya udah penuh
 detail Sarung tangannya kegedean
 detail Bangga sama angka nol
-kata akrab/jujur: Nah, silakan. Sarung tangan saya di sini. Di tangan saya. Gimana caranya?
+kata akrab/jujur: Nah, monggo. Sarung tangan gue di sini. Di tangan gue. Gimana caranya?
 > akrab: Pak, gak usah buru-buru lah. Teka-teki silangnya nomor berapa yang susah?
-> jujur: Saya mau nyolong itu. Tapi ngobrol dulu yuk.
+> jujur: Gue mau nyolong itu. Tapi ngobrol dulu yuk.
 kata diam/akrab: Nomor tujuh mendatar. "Orang yang mengambil barang orang lain." Lima huruf.
 > diam: (natap sarung tangannya. Terus natap dia.)
 > akrab: "TEMEN", Pak. Pas lima huruf.
 kata sedih/akrab: Jarang ada yang ngajak ngobrol malem-malem begini.
-> sedih: Saya juga gak bisa tidur. Sini, tangan Bapak dingin gak?
-> akrab: Besok saya bawain kopi. Salaman dulu dong.
-kata buru/diam: Eh, kok kamu megang tangan saya?
+> sedih: Gue juga gak bisa tidur. Sini, tangan Bapak dingin nggak?
+> akrab: Besok gue bawain kopi. Salaman dulu dong.
+kata buru/diam: Eh, kok kamu megang tangan gue?
 > buru: PAK, DI BELAKANG BAPAK! ...Oh, bukan apa-apa.
 > diam: (udah selesai dari tadi)
-menang Hahaha. Lah. Lah? Tangan saya kok adem?
-kalah Saya liat. Tapi usahanya bagus.
+menang Hahaha. Lah. Lah? Tangan gue kok adem?
+kalah gue liat. Tapi usahanya bagus.
 
 == lelang
 nama JURU LELANG
@@ -50,21 +50,21 @@ gbr tokoh/grubb_b
 butuh 5
 detail Kupingnya gerak tiap denger angka
 detail Pernah lu tipu minggu lalu
-detail Orang Grubb malu kalau nawar rendah
+detail Orang Grubb malu kalo nawar rendah
 detail Suka banget istilah hukum yang dia gak ngerti
-kata penting/buru: KAMU lagi! Kotak USB-nya kosong! Balikin duit saya!
-> penting: Kosong karena isinya masih milik saya. Baca pasal empat. Kamu gak baca pasal empat?
-> buru: Itu yang mau saya beresin. Cepet, sebelum notarisnya pulang.
+kata penting/buru: KAMU lagi! Kotak USB-nya kosong! Balikin duit gue!
+> penting: Kosong soalnya isinya masih punya gue. Baca pasal empat. Kamu gak baca pasal empat?
+> buru: Itu yang mau gue beresin. Cepet, sebelum notarisnya pulang.
 kata penting/diam: Pasal empat? Ada pasal empat?
 > penting: Barang yang cacat diganti barang setara. Yang setara di sini cuma orang gede itu.
 > diam: (geleng-geleng pelan, kasihan)
-kata akrab/sedih: Tapi dia harganya 40! Rugi dong saya!
+kata akrab/sedih: Tapi dia harganya 40! Rugi dong gue!
 > akrab: Lu suka dia kan? Orang yang disukain gak dijual. Dititipin.
 > sedih: Bayangin dia di rumah orang. Gak ada yang nawar dia naik. Seumur hidup.
 kata buru/penting: Dititipin... ke siapa?
-> buru: Ke saya. Gratis. Tapi cuma sampai hitungan tiga. Dua.
-> penting: Ke pemilik sahnya. Yaitu saya. Yang jual ke kamu. Lewat kotak itu.
-menang Jadi saya dapet... tanda terima! Tanda terima ASLI! Saya menang!
+> buru: Ke gue. Gratis. Tapi cuma sampai hitungan tiga. Dua.
+> penting: Ke pemilik sahnya. Yaitu gue. Yang jual ke kamu. Lewat kotak itu.
+menang Jadi gue dapet... tanda terima! Tanda terima ASLI! Gue menang!
 kalah Tunggu. Pasal empat itu tulisan tangan. Tintanya masih BASAH.
 
 == sisa
@@ -78,15 +78,15 @@ kata akrab/penting: Tukang servis? Siapa yang manggil?
 > akrab: Yang kepanasan. Berarti kalian semua kan?
 > penting: Kontrak servis tahunan. Kalian aja yang lupa bayar.
 kata sedih/diam: Kami gak butuh mesin. Mesin yang ngancurin hidup kami.
-> sedih: Bapak saya juga dulu diganti mesin. Makanya saya benerin mereka. Biar mereka tau siapa yang megang obengnya.
+> sedih: Bapak gue juga dulu diganti mesin. Makanya gue benerin mereka. Biar mereka tau siapa yang megang obengnya.
 > diam: (ngelap keringet. Dia ikut ngelap keringet.)
 kata buru/akrab: Kipas nomor tiga lagi diinterogasi. Dia belum ngaku.
 > buru: NOMOR TIGA? Waduh. Itu bisa meledak kapan aja. Minggir.
-> akrab: Kipas kalau diteriakin emang tambah muter. Sini, gue ajak ngobrol.
-kata jujur/akrab: Bawa alat gak? Tukang servis masa cuma bawa gunting.
+> akrab: Kipas kalo diteriakin emang tambah muter. Sini, gue ajak ngobrol.
+kata jujur/akrab: Bawa alat nggak? Tukang servis masa cuma bawa gunting.
 > jujur: Cuma gunting. Jujur, gue modal ngomong doang.
 > akrab: Yang penting tangannya, Bang. Bukan alatnya.
-menang Ya udah masuk. Kalau bisa bikin dia nengok ke gue juga ya. Dia nengoknya ke Joko terus.
+menang Ya udah masuk. Kalo bisa bikin dia nengok ke gue juga ya. Dia nengoknya ke Joko terus.
 kalah Tukang servis beneran gak manggil kipas "Mbak".
 
 == gerbang
@@ -98,17 +98,17 @@ detail Pegang formulir kematian, belum pernah dipake
 detail Percaya semua yang ditulis di formulir
 kata diam/sedih: Kakak... udah meninggal? Kok berdiri?
 > diam: (gak napas. Tujuh detik.)
-> sedih: Saya juga baru tau. Kaget. Belum sempet nelpon siapa-siapa.
-kata sedih/akrab: Meninggalnya karena apa?
-> sedih: Nunggu. Pelan-pelan. Gak ada yang nyadar, saya juga nggak.
+> sedih: Gue juga baru tau. Kaget. Belum sempet nelpon siapa-siapa.
+kata sedih/akrab: Meninggalnya karna apa?
+> sedih: Nunggu. Pelan-pelan. Gak ada yang nyadar, gue juga kagak.
 > akrab: Kesandung kucing. Jangan bilang siapa-siapa, malu.
-kata penting/buru: Harusnya ada surat keterangannya, Kak.
-> penting: Yang ngeluarin surat keterangan siapa? Kamu. Yang meninggal siapa? Saya. Siapa yang telat?
-> buru: Suratnya nyusul, badannya duluan. Bentar lagi saya bau.
+kata penting/buru: Harusnya ada suratnya, Kak.
+> penting: Yang ngeluarin suratnya siapa? Kamu. Yang meninggal siapa? Gue. Siapa yang telat?
+> buru: Suratnya nyusul, badannya duluan. Bentar lagi gue bau.
 kata akrab/diam: Terus tiga orang di belakang Kakak itu siapa?
-> akrab: Yang nganter. Masa saya sendirian? Kasihan kan?
+> akrab: Yang nganter. Masa gue sendirian? Kasihan kan?
 > diam: (nengok ke belakang. "Kamu bisa liat mereka?")
-menang M-monggo. Turut berduka. Formulirnya saya isiin.
+menang M-monggo. Turut berduka. Formulirnya aku isiin.
 kalah Itu perutnya bunyi. Orang meninggal gak laper, Kak.
 
 == vesper
@@ -117,19 +117,19 @@ gbr tokoh/vesper
 butuh 6
 detail Hafal semua kartu lu. Semuanya
 detail Kecuali satu, yang gak pernah ada di rekaman
-detail Dia gak mau menang. Dia mau selesai
-kata jujur: Kakak ke sini buat nolong saya, atau buat nipu saya?
+detail Dia gak pengen menang. Dia pengen udahan
+kata jujur: Kakak ke sini buat nolong aku, atau buat nipu aku?
 > jujur: Awalnya nipu. Sekarang gue gak tau. Itu jawaban aslinya.
 > akrab: Halo temen lama! (Dia udah pernah denger. 212 kali.)
 > diam: ... (Rekaman jam ke-88. Dia ikut diem bareng lu.)
-kata jujur: Kalau tagihannya gak dibayar, berarti saya gagal. Betul?
+kata jujur: Kalo tagihannya gak dibayar, berarti aku gagal dong?
 > jujur: Iya. Gagal. Gue gagal mulu. Besoknya masih ada besok.
 > sedih: Ibu gue sakit... (Rekaman jam ke-14.)
 > penting: Lu tau gue siapa? (Dia tau. Itu masalahnya.)
 kata jujur: Waktu Kakak balikin duit orang. Rasanya gimana?
 > jujur: Bego. Rugi. Tidurnya nyenyak.
 > buru: Lima detik lagi... (Dia ngitung bareng. Empat. Tiga.)
-kata jujur: Berhenti itu sakit gak?
+kata jujur: Berhenti itu sakit nggak?
 > jujur: Sakit. Terus sepi. Terus lu denger suara lain yang dari tadi ketutupan suara lu.
 > sedih: (Air mata kiri keluar sendiri. Dia ngasih tisu.)
 menang Oh. Jadi begitu bunyinya.

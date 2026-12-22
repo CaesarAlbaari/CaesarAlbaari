@@ -25,28 +25,33 @@ namespace Fraudster
 
         static IEnumerator Miring(Transform g, bool masuk) { yield return Gerak.Jalan(0.16f, t => { float e = masuk ? 1 - Gerak.KeluarKubik(t) : Gerak.MasukKubik(t); if (g != null) { g.localPosition = Ui.P(-500 * e, 60 * e); g.localRotation = Quaternion.Euler(0, 0, 8 * e); } }, true); }
 
-        public static IEnumerator Buka()
+        // tombol X di sudut kanan atas buat yang main pake mouse atau sentuhan
+        public static Transform PasangSilang(int urut = 28900) { Tombol.Silang++; var g = Ui.Grup("silang"); Ui.Gbr_(Gbr.Satu("ui/silang"), g, 454, 5, urut); return g; }
+        public static void CopotSilang(Transform g) { Tombol.Silang = Mathf.Max(0, Tombol.Silang - 1); if (g != null) Object.Destroy(g.gameObject); }
+
+        // langsung: 0 = daftar menu, 1 = halaman misi
+        public static IEnumerator Buka(int langsung = 0)
         {
-            Terbuka = true; Naskah.Jalan_ = true; Time.timeScale = 0; Suara.Efek("menu"); int s = 0; string[] o = { "HERO", "SUIT", "ITEM", "PETA", "OPSI", "SIMPAN", "JUDUL" }; string[] ket = { "Liat stat, ganti yang jalan.", "Bagian suit dan petunjuknya.", "Isi tas dan koleksi sampah.", "Peta kapal, bisa langsung pindah.", "Suara, teks, sensor.", "Catat posisi sekarang.", "Balik ke layar judul." }; bool keluar = false, judul = false;
-            var l = BuatLatar(Simpanan.D.pemimpin, true); yield return Miring(l.g, true);
+            Terbuka = true; Naskah.Jalan_ = true; Time.timeScale = 0; Suara.Efek("menu"); int s = 0; string[] o = { "MISI", "HERO", "SUIT", "TAS", "PETA", "PANDUAN", "OPSI", "SIMPAN", "JUDUL" }; string[] ket = { "Lagi disuruh ngapain sih?", "Liat stat, ganti yang jalan.", "Bagian suit sama petunjuknya.", "Isi tas sama koleksi sampah.", "Peta kapal. Bisa langsung pindah.", "Cara tarung, nipu, sama tombol.", "Suara, teks, penunjuk, sensor.", "Simpen permainan lu sekarang.", "Balik ke layar judul." }; bool keluar = false, judul = false; const int Y0 = 56, JR = 19; var sil = PasangSilang();
+            var l = BuatLatar(Simpanan.D.pemimpin, true); if (langsung == 1) { l.pot.gameObject.SetActive(false); } yield return Miring(l.g, true); if (langsung == 1) { yield return HalMisi(l); keluar = true; }
             while (!keluar)
             {
-                var g = Ui.Grup("isi", l.g); Teks.Ancaman(g, "MENU", 14, 12, 25020, 4, Warna.Krem, (Color)AturanGame.I.Hero(l.id).warna, Warna.Emas); var b = new List<Transform>(); var bg = new List<SpriteRenderer>(); var tx = new List<Teks>(); for (int i = 0; i < o.Length; i++) { var q = Ui.Grup("o", g, -160, 70 + i * 22); b.Add(q); bg.Add(Ui.Gbr_(null, q, 0, 0, 25010 + i)); tx.Add(Ui.Tulis(q, o[i], 16, 4, Warna.Krem, 25020 + i, 2)); } var kt = Ui.Tulis(g, "", 22, 234, Warna.Krem, 25030); var d = Simpanan.D; Ui.Tulis(g, "{k}" + d.kredit + "{/} KREDIT   LV {k}" + d.level + "{/}   " + (int)(d.waktu / 3600) + "j " + (int)(d.waktu / 60 % 60) + "m   SUIT {k}" + Suit.Total + "{/}/16", 22, 252, Warna.Abu2, 25030);
+                var g = Ui.Grup("isi", l.g); Teks.Ancaman(g, "MENU", 14, 12, 25020, 4, Warna.Krem, (Color)AturanGame.I.Hero(l.id).warna, Warna.Emas); var b = new List<Transform>(); var bg = new List<SpriteRenderer>(); var tx = new List<Teks>(); for (int i = 0; i < o.Length; i++) { var q = Ui.Grup("o", g, -160, Y0 + i * JR); b.Add(q); bg.Add(Ui.Gbr_(null, q, 0, 0, 25010 + i)); tx.Add(Ui.Tulis(q, o[i], 16, 4, Warna.Krem, 25020 + i, 2)); } var kt = Ui.Tulis(g, "", 22, 234, Warna.Krem, 25030); var d = Simpanan.D; Ui.Tulis(g, "{k}" + d.kredit + "{/} KREDIT   LV {k}" + d.level + "{/}   " + (int)(d.waktu / 3600) + "j " + (int)(d.waktu / 60 % 60) + "m   SUIT {k}" + Suit.Total + "{/}/16", 22, 252, Warna.Abu2, 25030);
                 int lalu = -1; float t = 0; bool pilih = false; yield return null;
                 while (true)
                 {
-                    t += Time.unscaledDeltaTime; Hidup(l); if (Tombol.Bawah) { s = (s + 1) % o.Length; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + o.Length - 1) % o.Length; Suara.Efek("geser"); } bool klik = false; for (int i = 0; i < o.Length; i++) if (Tombol.Di(6, 70 + i * 22, 150, 21)) { if (s != i) { s = i; Suara.Efek("geser"); } klik = Tombol.Klik; }
+                    t += Time.unscaledDeltaTime; Hidup(l); if (Tombol.Bawah) { s = (s + 1) % o.Length; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + o.Length - 1) % o.Length; Suara.Efek("geser"); } bool klik = false; for (int i = 0; i < o.Length; i++) if (Tombol.Di(6, Y0 + i * JR, 170, JR)) { if (s != i) { s = i; Suara.Efek("geser"); } klik = Tombol.Klik; }
                     if (s != lalu) { lalu = s; for (int i = 0; i < o.Length; i++) { bool p = i == s; int w = o[i].Length * 12 + 26; bg[i].sprite = p ? Gbr.Poligon(w + 14, 24, new[] { new Vector2(6, 2), new Vector2(w * 0.6f, 0), new Vector2(w + 14, 4), new Vector2(w + 4, 22), new Vector2(w * 0.4f, 20), new Vector2(0, 24) }, Warna.Merah, Warna.Krem, 1) : null; tx[i].Isi(o[i], p ? Warna.Krem : Warna.Abu2); } kt.Isi(ket[s], Warna.Krem); }
-                    for (int i = 0; i < b.Count; i++) { float m = Gerak.KeluarKubik((t - i * 0.03f) / 0.16f); var ke = Ui.P(-160 + (166 + i * 6 + (i == s ? 10 : 0)) * m, 68 + i * 22); b[i].localPosition = m < 1 ? ke : Vector3.Lerp(b[i].localPosition, ke, 0.4f); b[i].localRotation = Quaternion.Euler(0, 0, i == s ? 3 : 0); }
+                    for (int i = 0; i < b.Count; i++) { float m = Gerak.KeluarKubik((t - i * 0.03f) / 0.16f); var ke = Ui.P(-160 + (166 + i * 5 + (i == s ? 10 : 0)) * m, Y0 - 2 + i * JR); b[i].localPosition = m < 1 ? ke : Vector3.Lerp(b[i].localPosition, ke, 0.4f); b[i].localRotation = Quaternion.Euler(0, 0, i == s ? 3 : 0); }
                     if (Tombol.Batal || Tombol.Menu) { keluar = true; Suara.Efek("batal"); break; } if ((Tombol.Oke || klik) && t > 0.1f) { pilih = true; break; } yield return null;
                 }
                 Tombol.Habiskan(); Object.Destroy(g.gameObject); if (!pilih) break; Suara.Efek("pilih"); l.pot.gameObject.SetActive(false);
-                if (s == 0) { yield return HalHero(l); if (l.id != Simpanan.D.pemimpin) { Object.Destroy(l.g.gameObject); l = BuatLatar(Simpanan.D.pemimpin, true); } }
-                else if (s == 1) yield return HalSuit(l); else if (s == 2) yield return HalItem(l); else if (s == 3) { l.g.gameObject.SetActive(false); bool pindah = false; yield return PetaKapal.Buka(x => pindah = x); if (pindah) { keluar = true; break; } l.g.gameObject.SetActive(true); } else if (s == 4) yield return HalOpsi(l.g); else if (s == 5) { Jelajah.I.CatatPosisi(); Simpanan.Simpan(); Suara.Efek("dapat"); Layar.I.StartCoroutine(PitaNyata("Kesimpen. Aman, gak bakal diunggah Vesper.")); }
-                else { int h = 1; yield return Percakapan.I.Pilih("Yang belum disimpen ilang loh.", new List<string> { "Balik ke judul", "Gak jadi" }, x => h = x, 1, true); if (h == 0) { judul = keluar = true; } }
+                if (s == 0) { bool pindah = false; yield return HalMisi(l, x => pindah = x); if (pindah) { keluar = true; break; } } else if (s == 1) { yield return HalHero(l); if (l.id != Simpanan.D.pemimpin) { Object.Destroy(l.g.gameObject); l = BuatLatar(Simpanan.D.pemimpin, true); } }
+                else if (s == 2) yield return HalSuit(l); else if (s == 3) yield return HalItem(l); else if (s == 5) yield return HalPanduan(l); else if (s == 4) { l.g.gameObject.SetActive(false); bool pindah = false; yield return PetaKapal.Buka(x => pindah = x); if (pindah) { keluar = true; break; } l.g.gameObject.SetActive(true); } else if (s == 6) yield return HalOpsi(l.g); else if (s == 7) { Jelajah.I.CatatPosisi(); Simpanan.Simpan(); Suara.Efek("dapat"); Layar.I.StartCoroutine(PitaNyata("Kesimpen. Aman, gak bakal diunggah Vesper.")); }
+                else { int h = 1; yield return Percakapan.I.Pilih("Yang belum disimpen bakal ilang loh.", new List<string> { "Balik ke judul", "Gak jadi" }, x => h = x, 1, true); if (h == 0) { judul = keluar = true; } }
                 if (l.pot != null) { l.pot.gameObject.SetActive(true); l.t = 0; }
             }
-            yield return Miring(l.g, false); Object.Destroy(l.g.gameObject); Time.timeScale = 1; Naskah.Jalan_ = false; Terbuka = false; if (judul) Permainan.I.KeJudul();
+            CopotSilang(sil); yield return Miring(l.g, false); Object.Destroy(l.g.gameObject); Time.timeScale = 1; Naskah.Jalan_ = false; Terbuka = false; if (judul) Permainan.I.KeJudul();
         }
         static IEnumerator PitaNyata(string s) { int l = Teks.Panjang(s) + 40; var g = Ui.Grup("pita", null, 480, 46); Ui.Gbr_(Gbr.Miring(l, 22, 10, Warna.Tinta, Warna.Hijau, 2), g, 0, 0, 27500); Ui.Tulis(g, s, 24, 7, Warna.Krem, 27501); yield return Gerak.Jalan(0.2f, t => g.localPosition = Ui.P(Mathf.Lerp(480, 240 - l / 2f, Gerak.KeluarBack(t)), 46), true); yield return Gerak.Tunggu(1f, true); Object.Destroy(g.gameObject); }
 
@@ -116,20 +121,75 @@ namespace Fraudster
             Tombol.Habiskan(); Suara.Efek("batal"); Object.Destroy(g.gameObject);
         }
 
-        public static IEnumerator HalOpsi(Transform induk)
+        // daftar misi: yang utama, tiga temen, sama sampingan. Pencet Z buat milih mana yang ditunjuk panah
+        static IEnumerator HalMisi(Latar l, System.Action<bool> pindah = null)
         {
-            var g = Ui.Grup("opsi", induk); Ui.Gbr_(Gbr.Poligon(350, 200, new[] { new Vector2(10, 0), new Vector2(350, 8), new Vector2(338, 200), new Vector2(0, 190) }, Warna.Tinta, Warna.Krem, 2), g, 40, 40, 26100); Teks.Ancaman(g, "OPSI", 60, 26, 26120, 3, Warna.Krem, Warna.Merah, Warna.Emas); int s = 0; string[] o = { "Musik", "Efek suara", "Laju teks", "Laju tarung", "Goyangan layar", "Sensor umpatan", "Layar penuh", "Daftar tombol" }; var tx = new List<Teks>(); for (int i = 0; i < o.Length; i++) tx.Add(Ui.Tulis(g, "", 70, 70 + i * 17, Warna.Krem, 26110)); Ui.Tulis(g, "{k}< >{/} ganti   {k}X{/} balik", 70, 214, Warna.Abu2, 26110); yield return null;
+            int s = 0, lalu = -1; var li = new List<DataMisi>(); System.Action isi = () => { li.Clear(); var u = Misi.Utama; if (u.judul.Length > 0) li.Add(u); if (Misi.MasaBon) foreach (var b in Misi.Bon) { var q = Misi.Orang(b); if (Misi.Beres(b)) q = new DataMisi { id = b, judul = "Ajak " + AturanGame.I.Hero(b).nama, dek = q.dek, x = q.x, gbr = "tokoh/" + b, ket = "Udah ikut. Dia ada di tim lu sekarang.", maju = "BERES" }; else if (q.judul == u.judul) continue; li.Add(q); } var sm = Misi.Samping(); foreach (var q in sm) if (q.maju != "BERES") li.Add(q); foreach (var q in sm) if (q.maju == "BERES") li.Add(q); }; isi(); Transform g = null; var kini = Misi.Kini(); s = Mathf.Max(0, li.FindIndex(q => q.id == kini.id)); yield return null;
             while (true)
             {
-                if (Tombol.Bawah) { s = (s + 1) % o.Length; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + o.Length - 1) % o.Length; Suara.Efek("geser"); } int d = Tombol.Kanan || Tombol.Oke ? 1 : Tombol.Kiri ? -1 : 0; for (int i = 0; i < o.Length; i++) if (Tombol.Di(60, 66 + i * 17, 300, 16)) { s = i; if (Tombol.Klik) d = 1; }
-                if (d != 0)
+                int n = Mathf.Max(1, li.Count); if (Tombol.Bawah) { s = (s + 1) % n; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + n - 1) % n; Suara.Efek("geser"); } bool klik = false; for (int i = 0; i < li.Count; i++) if (Tombol.Di(6, 50 + i * 17, 224, 17)) { s = i; klik = Tombol.Klik; } bool kePeta = Tombol.Peta || Tombol.Klik && Tombol.Di(244, 226, 200, 18) && li.Count > 0 && li[s].dek != null;
+                if (s != lalu)
                 {
-                    if (s == 0) Suara.VolMusik = Putar(Suara.VolMusik, d, 0.1f, 0, 1); else if (s == 1) Suara.VolEfek = Putar(Suara.VolEfek, d, 0.1f, 0, 1); else if (s == 2) Simpanan.LajuTeks = Putar(Simpanan.LajuTeks, d, 0.5f, 0.5f, 3); else if (s == 3) Simpanan.LajuTarung = Putar(Simpanan.LajuTarung, d, 0.25f, 1, 2); else if (s == 4) Simpanan.Goyang = !Simpanan.Goyang; else if (s == 5) Simpanan.Sensor = !Simpanan.Sensor; else if (s == 7) { Tombol.Habiskan(); g.gameObject.SetActive(false); yield return Panduan.Rangkuman("{k}Z{/} balik"); g.gameObject.SetActive(true); } else { bool p = !Screen.fullScreen; Screen.fullScreen = p; } Suara.Efek("klik"); Simpanan.SimpanOpsi();
+                    lalu = s; kini = Misi.Kini(); if (g != null) Object.Destroy(g.gameObject); g = Ui.Grup("misi", l.g); Teks.Ancaman(g, "MISI", 14, 6, 25020, 4, Warna.Krem, l.a.color, Warna.Emas); if (li.Count == 0) Ui.Tulis(g, "Belum ada. Santai dulu.", 20, 80, Warna.Krem, 25020);
+                    for (int i = 0; i < li.Count; i++) { var q = li[i]; bool z = i == s, ok = q.maju == "BERES"; Ui.Gbr_(Gbr.Miring(z ? 222 : 212, 15, 4, z ? Warna.Merah : ok ? Warna.Tinta : q.samping ? Warna.Ungu : Warna.Vio2, z ? Warna.Krem : Warna.Abu, 1), g, 6, 50 + i * 17, 25010); Ui.Tulis(g, (q.id == kini.id && !ok ? "{r}>{/} " : "  ") + q.judul, 14, 54 + i * 17, ok ? Warna.Abu2 : q.samping ? Warna.Krem : Warna.Kuning, 25012); if (q.maju.Length > 0) Ui.Tulis(g, q.maju, 212 - q.maju.Length * 6, 54 + i * 17, ok ? Warna.Hijau : Warna.Toska, 25012); }
+                    if (li.Count > 0)
+                    {
+                        var q = li[s]; Ui.Gbr_(Gbr.Poligon(228, 212, new[] { new Vector2(8, 0), new Vector2(228, 5), new Vector2(220, 212), new Vector2(0, 206) }, Warna.Tinta, Warna.Krem, 2), g, 240, 40, 25014); Misi.Cuplik(g, q, 274, 54, 25015, q.samping ? Warna.Toska : Warna.Emas); string jd = Teks.Bungkus(q.judul, 33); Ui.Tulis(g, jd, 254, 132, Warna.Emas, 25030); int br = jd.Split('\n').Length; Ui.Tulis(g, Teks.Bungkus(q.ket, 34), 254, 134 + br * 11, Warna.Krem, 25030); string ar = q.maju == "BERES" ? "" : Misi.Arah(q); Ui.Tulis(g, "{k}DI MANA{/} " + Misi.Tempat(q) + (ar.Length > 0 ? "\n{b}" + ar + "{/}" : ""), 254, 194, Warna.Krem, 25030);
+                        Ui.Tulis(g, (q.maju == "BERES" ? "" : q.id == kini.id ? "{r}>{/} lagi ditunjuk  " : "{k}Z{/} tunjukin  ") + (q.dek != null ? "{k}M{/} peta" : ""), 254, 232, Warna.Abu2, 25030);
+                    }
                 }
-                for (int i = 0; i < o.Length; i++) { string v = i == 0 ? Balok(Suara.VolMusik) : i == 1 ? Balok(Suara.VolEfek) : i == 2 ? "x" + Simpanan.LajuTeks.ToString("0.0") : i == 3 ? "x" + Simpanan.LajuTarung.ToString("0.00") : i == 4 ? (Simpanan.Goyang ? "nyala" : "mati") : i == 5 ? (Simpanan.Sensor ? "nyala (jadi MEONG)" : "mati") : i == 7 ? "liat" : Screen.fullScreen ? "ya" : "nggak"; tx[i].Isi((i == s ? "{k}> " : "  ") + o[i].PadRight(16) + (i == s ? "{/}" : "") + v, i == s ? Warna.Krem : Warna.Abu2); }
-                if (Tombol.Batal || Tombol.Menu) break; yield return null;
+                Hidup(l); if (Tombol.Batal || Tombol.Menu) break; if (kePeta) { Tombol.Habiskan(); l.g.gameObject.SetActive(false); bool pd = false; yield return PetaKapal.Buka(x => pd = x); if (pd) { if (pindah != null) pindah(true); if (g != null) Object.Destroy(g.gameObject); yield break; } l.g.gameObject.SetActive(true); lalu = -1; }
+                if ((Tombol.Oke || klik) && li.Count > 0) { var q = li[s]; if (q.maju == "BERES") Suara.Efek("batal"); else { Simpanan.D.lacak = q.id == "utama" ? "" : q.id; Jelajah.I.SegarkanTujuan(); Suara.Efek("dapat"); lalu = -1; } Tombol.Habiskan(); } yield return null;
+            }
+            Tombol.Habiskan(); Suara.Efek("batal"); if (g != null) Object.Destroy(g.gameObject);
+        }
+
+        static readonly string[,] panduan =
+        {
+            { "Cara tarung", "Tiap musuh punya {k}kelemahan{/}, ditandain kotak {k}?{/} di bawahnya. Serang pake tipe yang pas sampe {b}Shield{/}-nya abis.\n\nShield abis = {k}BREAK{/}. Musuh gak bisa gerak, damage lu naik gede.\n\nTiap ronde lu dapet 1 {k}Boost{/}. Tumpuk dulu, lepasin pas BREAK." },
+            { "Tebakan Vesper", "Balon ungu itu tebakan Vesper. {k}Jangan pilih yang dia tebak{/}, soalnya damage lu bakal turun.\n\nKalo dia salah tebak, damage lu naik dan {k}Meter Chaos{/} nambah. Udah penuh? Keluar tombol {k}AMUK MASSA{/}.\n\nPengen nyerang tapi ketebak? Pake {k}GERTAK{/}." },
+            { "Cara nipu", "Dengerin omongan orangnya, terus pilih kartu yang pas. Orang panik beda cara nipunya sama orang serakah.\n\nKartu yang sama jangan dipake dua kali berturut-turut, nanti ketauan.\n\nMusuh di jalan juga bisa ditipu dulu sebelum tarung. Kalo kena, lu mulai duluan." },
+            { "Keliling kapal", "Kapalnya 5 lantai. Naik turun pake {k}LIFT{/}. Ke Atap Kapal lewat {k}TANGGA{/} di Kebun.\n\nPeta bisa buat pindah langsung ke tempat yang udah pernah didatengin.\n\nBarang gak guna jangan dilewatin. Ada hadiahnya." },
+            { "Istirahat dan belanja", "{k}Kedai Big Pop{/} di Lt.3 jual es buat nambah HP sama SP. Bisa numpang istirahat gratis di situ, sekalian nyimpen.\n\nMau lawan bos? Mampir ke situ dulu.\n\nDuit kurang? {k}KERJA{/} di kursi cukur Pangkas Silas." },
+            { "Ngikutin misi", "Misi lu ada di kiri atas, lengkap sama arahnya.\n\n{r}!{/} = orang atau tempat yang dituju.\nPanah kuning = lift, tangga, atau arah jalannya.\n\nMau ngerjain yang lain? Buka menu {k}MISI{/}, pilih, terus pencet {k}Z{/}. Panahnya ikut pindah." },
+            { "Daftar tombol", "" },
+        };
+        static IEnumerator HalPanduan(Latar l)
+        {
+            int s = 0, lalu = -1, n = panduan.GetLength(0); Transform g = null; yield return null;
+            while (true)
+            {
+                if (Tombol.Bawah) { s = (s + 1) % n; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + n - 1) % n; Suara.Efek("geser"); } bool klik = false; for (int i = 0; i < n; i++) if (Tombol.Di(6, 60 + i * 24, 180, 22)) { s = i; klik = Tombol.Klik; }
+                if (s != lalu)
+                {
+                    lalu = s; if (g != null) Object.Destroy(g.gameObject); g = Ui.Grup("panduan", l.g); Teks.Ancaman(g, "PANDUAN", 14, 8, 25020, 4, Warna.Krem, l.a.color, Warna.Emas); for (int i = 0; i < n; i++) { bool z = i == s; Ui.Gbr_(Gbr.Miring(z ? 176 : 162, 20, 6, z ? Warna.Merah : Warna.Ungu, z ? Warna.Krem : Warna.Abu, z ? 2 : 1), g, 6 + i * 3, 60 + i * 24, 25010); Ui.Tulis(g, panduan[i, 0], 20 + i * 3, 66 + i * 24, z ? Warna.Krem : Warna.Abu2, 25012); }
+                    Ui.Gbr_(Gbr.Poligon(254, 200, new[] { new Vector2(8, 0), new Vector2(254, 6), new Vector2(246, 200), new Vector2(0, 194) }, Warna.Tinta, Warna.Krem, 2), g, 214, 50, 25014); Ui.Tulis(g, panduan[s, 0].ToUpperInvariant(), 230, 62, Warna.Emas, 25030, panduan[s, 0].Length > 18 ? 1 : 2); Ui.Tulis(g, s == n - 1 ? "Pencet {k}Z{/} buat liat semua tombol." : Teks.Bungkus(panduan[s, 1], 37), 230, 86, Warna.Krem, 25030);
+                }
+                Hidup(l); if (Tombol.Batal || Tombol.Menu) break; if ((Tombol.Oke || klik) && s == n - 1) { Tombol.Habiskan(); yield return Panduan.Rangkuman("{k}Z{/} balik"); } yield return null;
             }
             Tombol.Habiskan(); Suara.Efek("batal"); Object.Destroy(g.gameObject);
+        }
+
+        // menu kecil pas lagi tarung
+        public static IEnumerator Jeda()
+        {
+            float ts = Time.timeScale; Time.timeScale = 0; Suara.Efek("menu"); bool lanjut = false; while (!lanjut) { int h = -1; yield return Percakapan.I.PilihDiMenu("Jeda dulu", new List<string> { "Lanjut tarung", "Opsi", "Cara tarung", "Balik ke judul" }, x => h = x); if (h == 1) yield return HalOpsi(null); else if (h == 2) { var l = BuatLatar(Simpanan.D.pemimpin, false); var sil = PasangSilang(); yield return HalPanduan(l); CopotSilang(sil); Object.Destroy(l.g.gameObject); } else if (h == 3) { int y = 1; yield return Percakapan.I.PilihDiMenu("Yang belum disimpen bakal ilang loh.", new List<string> { "Balik ke judul", "Gak jadi" }, x => y = x); if (y == 0) { Time.timeScale = 1; Permainan.I.KeJudul(); yield break; } } else lanjut = true; } Time.timeScale = ts;
+        }
+
+        public static IEnumerator HalOpsi(Transform induk)
+        {
+            var g = Ui.Grup("opsi", induk); Ui.Gbr_(Gbr.Poligon(350, 200, new[] { new Vector2(10, 0), new Vector2(350, 8), new Vector2(338, 200), new Vector2(0, 190) }, Warna.Tinta, Warna.Krem, 2), g, 40, 40, 26100); Teks.Ancaman(g, "OPSI", 60, 26, 26120, 3, Warna.Krem, Warna.Merah, Warna.Emas); int s = 0; string[] o = { "Musik", "Efek suara", "Laju teks", "Laju tarung", "Goyangan layar", "Sensor umpatan", "Layar penuh", "Daftar tombol", "Penunjuk misi" }; bool sj = Tombol.Silang == 0; var sil = sj ? PasangSilang() : null; var tx = new List<Teks>(); for (int i = 0; i < o.Length; i++) tx.Add(Ui.Tulis(g, "", 70, 66 + i * 16, Warna.Krem, 26110)); Ui.Tulis(g, "{k}< >{/} ganti   {k}X{/} balik", 70, 214, Warna.Abu2, 26110); yield return null;
+            while (true)
+            {
+                if (Tombol.Bawah) { s = (s + 1) % o.Length; Suara.Efek("geser"); } if (Tombol.Atas) { s = (s + o.Length - 1) % o.Length; Suara.Efek("geser"); } int d = Tombol.Kanan || Tombol.Oke ? 1 : Tombol.Kiri ? -1 : 0; for (int i = 0; i < o.Length; i++) if (Tombol.Di(60, 62 + i * 16, 300, 16)) { s = i; if (Tombol.Klik) d = 1; }
+                if (d != 0)
+                {
+                    if (s == 0) Suara.VolMusik = Putar(Suara.VolMusik, d, 0.1f, 0, 1); else if (s == 1) Suara.VolEfek = Putar(Suara.VolEfek, d, 0.1f, 0, 1); else if (s == 2) Simpanan.LajuTeks = Putar(Simpanan.LajuTeks, d, 0.5f, 0.5f, 3); else if (s == 3) Simpanan.LajuTarung = Putar(Simpanan.LajuTarung, d, 0.25f, 1, 2); else if (s == 4) Simpanan.Goyang = !Simpanan.Goyang; else if (s == 5) Simpanan.Sensor = !Simpanan.Sensor; else if (s == 7) { Tombol.Habiskan(); g.gameObject.SetActive(false); yield return Panduan.Rangkuman("{k}Z{/} balik"); g.gameObject.SetActive(true); } else if (s == 8) Misi.Penunjuk = !Misi.Penunjuk; else { bool p = !Screen.fullScreen; Screen.fullScreen = p; } Suara.Efek("klik"); Simpanan.SimpanOpsi();
+                }
+                for (int i = 0; i < o.Length; i++) { string v = i == 0 ? Balok(Suara.VolMusik) : i == 1 ? Balok(Suara.VolEfek) : i == 2 ? "x" + Simpanan.LajuTeks.ToString("0.0") : i == 3 ? "x" + Simpanan.LajuTarung.ToString("0.00") : i == 4 ? (Simpanan.Goyang ? "nyala" : "mati") : i == 5 ? (Simpanan.Sensor ? "nyala (jadi MEONG)" : "mati") : i == 7 ? "liat" : i == 8 ? (Misi.Penunjuk ? "nyala" : "mati") : Screen.fullScreen ? "ya" : "nggak"; tx[i].Isi((i == s ? "{k}> " : "  ") + o[i].PadRight(16) + (i == s ? "{/}" : "") + v, i == s ? Warna.Krem : Warna.Abu2); }
+                if (Tombol.Batal || Tombol.Menu) break; yield return null;
+            }
+            Tombol.Habiskan(); Suara.Efek("batal"); if (sj) CopotSilang(sil); Object.Destroy(g.gameObject);
         }
         static float Putar(float v, int d, float l, float a, float b) { v = Mathf.Round((v + d * l) / l) * l; return v > b + 0.001f ? a : v < a - 0.001f ? b : v; }
         static string Balok(float v) { int n = Mathf.RoundToInt(v * 10); return "[" + new string('#', n) + new string('-', 10 - n) + "]"; }
@@ -142,7 +202,7 @@ namespace Fraudster
         }
         public static IEnumerator LayarSuit(string id, string bagian)
         {
-            var h = AturanGame.I.Hero(id); var f = Suit.Data(id, bagian); int jm = Suit.Jumlah(id); var sj = AturanGame.I.Senjata(id); var l = BuatLatar(id, false, 24000); Suara.Efek("naik_level"); Layar.I.Kilat(Warna.Krem, 0.9f); Boneka(l.g, id, 246, 12, 3f, 24006); Teks.Ancaman(l.g, "SUIT NAIK", 14, 22, 24020, 4, Warna.Krem, h.warna, Warna.Emas); Ui.Tulis(l.g, f.nama.ToUpperInvariant(), 20, 80, Warna.Emas, 24020, f.nama.Length > 16 ? 1 : 2); Ui.Tulis(l.g, Teks.Bungkus(f.ket, 32), 20, 106, Warna.Krem, 24020); Ui.Tulis(l.g, "Bagian {k}" + jm + "{/}/4    ATK dan HP naik", 20, 142, Warna.Krem, 24020); if (jm == 2 || jm == 4) Ui.Tulis(l.g, Teks.Bungkus("{k}" + sj.nama[Suit.Tingkat(jm)] + "{/}: " + sj.keterangan[Suit.Tingkat(jm)], 34), 20, 160, Warna.Krem, 24020); string[] kt = { "ALIBI: Bagian terpasang. Saya makin jujur. Maaf.", "PATCH: Terpasang. Maaf lama. Maaf cepet.", "TONNE: Tambah 3 kilo. Pantes.", "FLARE: Sistem membaik. Regu tetap satu." }; Ui.Tulis(l.g, Teks.Bungkus(kt[System.Array.IndexOf(Simpanan.Urut, id)], 36), 20, 220, Warna.Abu2, 24020); float w = 0;
+            var h = AturanGame.I.Hero(id); var f = Suit.Data(id, bagian); int jm = Suit.Jumlah(id); var sj = AturanGame.I.Senjata(id); var l = BuatLatar(id, false, 24000); Suara.Efek("naik_level"); Layar.I.Kilat(Warna.Krem, 0.9f); Boneka(l.g, id, 246, 12, 3f, 24006); Teks.Ancaman(l.g, "SUIT NAIK", 14, 22, 24020, 4, Warna.Krem, h.warna, Warna.Emas); Ui.Tulis(l.g, f.nama.ToUpperInvariant(), 20, 80, Warna.Emas, 24020, f.nama.Length > 16 ? 1 : 2); Ui.Tulis(l.g, Teks.Bungkus(f.ket, 32), 20, 106, Warna.Krem, 24020); Ui.Tulis(l.g, "Bagian {k}" + jm + "{/}/4    ATK dan HP naik", 20, 142, Warna.Krem, 24020); if (jm == 2 || jm == 4) Ui.Tulis(l.g, Teks.Bungkus("{k}" + sj.nama[Suit.Tingkat(jm)] + "{/}: " + sj.keterangan[Suit.Tingkat(jm)], 34), 20, 160, Warna.Krem, 24020); string[] kt = { "ALIBI: Udah kepasang. Aku jadi makin jujur. Maaf.", "PATCH: Terpasang. Maaf lama. Maaf cepet.", "TONNE: Tambah 3 kilo. Pantes.", "FLARE: Suit makin oke. Regu tetep satu." }; Ui.Tulis(l.g, Teks.Bungkus(kt[System.Array.IndexOf(Simpanan.Urut, id)], 36), 20, 220, Warna.Abu2, 24020); float w = 0;
             while (w < 9f && !((Tombol.Oke || Tombol.Klik) && w > 0.7f)) { w += Time.unscaledDeltaTime; Hidup(l); if (Random.value < 0.2f) { } yield return null; } Tombol.Habiskan(); yield return Miring(l.g, false); Object.Destroy(l.g.gameObject);
         }
         public static IEnumerator LayarDapat(DataBarang b)

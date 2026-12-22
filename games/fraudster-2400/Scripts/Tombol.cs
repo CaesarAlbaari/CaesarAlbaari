@@ -12,7 +12,7 @@ namespace Fraudster
         public static bool Oke, Batal, Menu, Peta, Tambah, Kurang, Atas, Bawah, Kiri, Kanan, Lari, Klik, TahanKlik, TahanOke;
         public static Vector2 Kursor;               // posisi di kanvas 480x270
         public static bool PakaiMouse;
-        static float ulang; static Vector2 arahLama;
+        static float ulang; static Vector2 arahLama; public static int Silang;   // > 0: ada tombol X di sudut kanan atas
 
 #if TIRUAN
         public static readonly System.Collections.Generic.HashSet<string> Palsu = new System.Collections.Generic.HashSet<string>();
@@ -62,7 +62,7 @@ namespace Fraudster
             Kiri = jadi && d2.x < 0; Kanan = jadi && d2.x > 0; Atas = jadi && d2.y > 0; Bawah = jadi && d2.y < 0;
             if (adaKursor)
             {
-                float s = Mathf.Min(Screen.width / 480f, Screen.height / 270f); Kursor = new Vector2((layar.x - Screen.width / 2f) / s + 240f, 135f - (layar.y - Screen.height / 2f) / s);
+                float s = Mathf.Min(Screen.width / 480f, Screen.height / 270f); Kursor = new Vector2((layar.x - Screen.width / 2f) / s + 240f, 135f - (layar.y - Screen.height / 2f) / s); if (Klik && Silang > 0 && Kursor.x > 448 && Kursor.y < 32) { Klik = false; Batal = true; }
             }
         }
         public static bool Di(float x, float y, float w, float h) { return PakaiMouse && Kursor.x >= x && Kursor.y >= y && Kursor.x < x + w && Kursor.y < y + h; }

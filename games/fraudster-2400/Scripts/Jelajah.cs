@@ -8,7 +8,7 @@ namespace Fraudster
     public class Jelajah : MonoBehaviour
     {
         public static Jelajah I; public Aktor Pemain; public Vector3 Pos; public int Lantai = 2; public Dek DekKini; public bool KameraBebas; public bool Jalan_;
-        Transform hud, ajakan; Teks ajakTeks; SpriteRenderer ajakBg; Teks namaDek, tujuanT, kreditT; Transform hudKiri; Dek dekLama; float lindung, debu; Transform seruan; float dekT; public Titik Dekat; public MusuhPeta DekatMusuh; 
+        Transform hud, ajakan; Teks ajakTeks; SpriteRenderer ajakBg; Teks namaDek, tujuanT, kreditT; SpriteRenderer tujuanBg, tujuanGaris; string tujuanLama = ""; float tujuanTik, tujuanTinggi; Transform hudKiri; Dek dekLama; float lindung, debu; Transform seruan; float dekT; public Titik Dekat; public MusuhPeta DekatMusuh; 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset() { I = null; }
         void Awake() { I = this; }
@@ -36,11 +36,25 @@ namespace Fraudster
 
         void BuatHud()
         {
-            hud = Ui.Grup("hud"); hudKiri = Ui.Grup("kiri", hud, 6, 6); Ui.Gbr_(Gbr.Miring(150, 16, 8, Warna.Emas, Warna.Tinta, 1), hudKiri, 0, 0, 15000); namaDek = Ui.Tulis(hudKiri, DekKini.nama.ToUpperInvariant(), 14, 5, Warna.Tinta, 15001); tujuanT = Ui.Tulis(hudKiri, "", 8, 22, Warna.Krem, 15001);
-            Ui.Gbr_(Gbr.Miring(84, 16, -8, Warna.Tinta, Warna.Emas, 1), hud, 384, 6, 15000); kreditT = Ui.Tulis(hud, "", 398, 11, Warna.Kuning, 15001); Ui.Tulis(hud, "{k}C{/} MENU  {k}M{/} PETA", 384, 26, Warna.A(Warna.Krem, 0.8f), 15001);
+            hud = Ui.Grup("hud"); hudKiri = Ui.Grup("kiri", hud, 6, 6); Ui.Gbr_(Gbr.Miring(150, 16, 8, Warna.Emas, Warna.Tinta, 1), hudKiri, 0, 0, 15000); namaDek = Ui.Tulis(hudKiri, DekKini.nama.ToUpperInvariant(), 14, 5, Warna.Tinta, 15001); tujuanBg = Ui.Gbr_(null, hudKiri, 0, 20, 14990); tujuanGaris = Ui.Gbr_(null, hudKiri, 0, 20, 14991); tujuanT = Ui.Tulis(hudKiri, "", 13, 25, Warna.Krem, 15001); tujuanLama = "";
+            Ui.Gbr_(Gbr.Miring(84, 16, -8, Warna.Tinta, Warna.Emas, 1), hud, 322, 6, 15000); kreditT = Ui.Tulis(hud, "", 336, 11, Warna.Kuning, 15001); gearBg = TombolSudut(454, "ui/gear", "C", out gearG); petaBg = TombolSudut(426, "ui/ikon_peta", "M", out petaG);
             ajakan = Ui.Grup("ajakan", hud); ajakBg = Ui.Gbr_(null, ajakan, 0, 0, 15010); ajakTeks = Ui.Tulis(ajakan, "", 10, 5, Warna.Krem, 15011); ajakan.gameObject.SetActive(false);
         }
-        public void SegarkanTujuan() { if (tujuanT == null) return; var t = Simpanan.D.tujuan.Split('|')[0].Trim(); tujuanT.Isi(t.Length == 0 ? "" : Teks.Bungkus("{k}>{/} " + t, 42), Warna.Krem); kreditT.Isi(Simpanan.D.kredit + " KREDIT", Warna.Kuning); }
+        // tombol pengaturan dan peta di sudut layar, bisa diklik atau disentuh
+        SpriteRenderer gearBg, petaBg, gearG, petaG; bool sorotGear, sorotPeta;
+        SpriteRenderer TombolSudut(float x, string g, string tuts, out SpriteRenderer ikon) { var b = Ui.Gbr_(Gbr.Miring(23, 24, 2, Warna.Tinta, Warna.Krem, 1), hud, x - 2, 3, 15000); ikon = Ui.Gbr_(Gbr.Satu(g), hud, x, 4, 15002); Ui.Tulis(hud, tuts, x + 8, 28, Warna.Emas, 15002); return b; }
+        public static bool DiGear { get { return Tombol.Di(452, 0, 28, 38); } }
+        public static bool DiPeta { get { return Tombol.Di(424, 0, 28, 38); } }
+        public float HudBawah { get { return 22 + tujuanTinggi; } }
+        public float HudLebar { get { return tujuanT != null ? tujuanT.lebar + 30 : 0; } }
+        void Sorot() { bool a = DiGear, b = DiPeta; if (a != sorotGear) { sorotGear = a; gearBg.sprite = Gbr.Miring(23, 24, 2, a ? Warna.Merah : Warna.Tinta, a ? Warna.Emas : Warna.Krem, 1); } if (b != sorotPeta) { sorotPeta = b; petaBg.sprite = Gbr.Miring(23, 24, 2, b ? Warna.Merah : Warna.Tinta, b ? Warna.Emas : Warna.Krem, 1); } }
+        void Update() { Misi.Perbarui(Time.unscaledDeltaTime); }
+
+        public void SegarkanTujuan()
+        {
+            if (tujuanT == null) return; kreditT.Isi(Simpanan.D.kredit + " KREDIT", Warna.Kuning); var m = Misi.Kini(); string s = m.judul.Length == 0 ? "" : Teks.Bungkus("{k}" + (m.samping ? "SAMPINGAN" : "MISI") + "{/} " + m.judul, 38) + (m.dek != null ? "\n{b}" + Misi.Arah(m) + "{/}" : m.id == "utama" ? "" : "\n{a}Liat menu MISI{/}"); if (s == tujuanLama) return; tujuanLama = s; tujuanT.Isi(s, Warna.Krem);
+            bool ada = s.Length > 0; tujuanBg.enabled = tujuanGaris.enabled = ada; if (!ada) { tujuanTinggi = 0; return; } int w = Teks.Panjang(s) + 24, h = s.Split('\n').Length * 11 + 8; tujuanTinggi = h; tujuanBg.sprite = Gbr.Miring(w, h, -4, Warna.A(Warna.Tinta, 0.82f), Warna.A(Warna.Tinta, 0.82f), 0); tujuanGaris.sprite = Gbr.Miring(4, h, -4, m.samping ? Warna.Toska : Warna.Merah, Warna.Merah, 0);
+        }
 
         void Ajak(string s, Vector3 dunia)
         {
@@ -53,9 +67,10 @@ namespace Fraudster
             Jalan_ = true;
             while (Jalan_)
             {
-                yield return null; float dt = Time.deltaTime; if (Naskah.Jalan_ || Percakapan.Aktif) continue; Simpanan.D.waktu += dt; lindung -= dt; dekT += dt; SegarkanTujuanKredit();
+                yield return null; float dt = Time.deltaTime; if (Naskah.Jalan_ || Percakapan.Aktif) continue; Simpanan.D.waktu += dt; lindung -= dt; dekT += dt; SegarkanTujuanKredit(); Sorot(); tujuanTik -= dt; if (tujuanTik < 0) { tujuanTik = 0.25f; SegarkanTujuan(); }
+                if (Tombol.Klik && DiGear) Tombol.Menu = true; else if (Tombol.Klik && DiPeta) Tombol.Peta = true; bool diHud = DiGear || DiPeta || Tombol.Di(0, 0, 200, 26 + tujuanTinggi); if (Tombol.Klik && !DiGear && !DiPeta && diHud) { Tombol.Habiskan(); Pemain.jalan = false; Ajak(null, Vector3.zero); yield return MenuUtama.Buka(1); continue; }
                 // gerak
-                var a = Tombol.Arah; if (Tombol.PakaiMouse && Tombol.TahanKlik && Dekat == null) { var q = Suasana.I.KeUi(Pemain.transform.position + Vector3.up); var v = Tombol.Kursor - q; if (v.magnitude > 14) { a = new Vector2(v.x, -v.y * 1.6f).normalized; } }
+                var a = Tombol.Arah; if (Tombol.PakaiMouse && Tombol.TahanKlik && Dekat == null && !diHud) { var q = Suasana.I.KeUi(Pemain.transform.position + Vector3.up); var v = Tombol.Kursor - q; if (v.magnitude > 14) { a = new Vector2(v.x, -v.y * 1.6f).normalized; } }
                 bool gerak = a.sqrMagnitude > 0.02f; Pemain.jalan = gerak; if (!gerak) Pemain.laju = 1f; if (gerak)
                 {
                     float l = Tombol.Lari ? 13f : 8.5f; Pos += new Vector3(a.x, 0, a.y) * l * dt; Pos = Kapal.I.Geser(Pos, Lantai); Pemain.Hadap(a.x, a.y); Pemain.laju = Tombol.Lari ? 1.45f : 1f; Pasang(false);
@@ -77,7 +92,7 @@ namespace Fraudster
 
         void CariDekat()
         {
-            Dekat = null; float m = 99; var p = Pemain.transform.position; foreach (var t in Kapal.I.titik) { if (t.dek.lantaiKe != Lantai || !t.Aktif) continue; float d = Vector3.Distance(new Vector3(p.x, t.pos.y, p.z), t.pos); if (d < t.jangkau && d < m) { m = d; Dekat = t; } }
+            Dekat = null; float m = 99; var p = Pemain.transform.position; foreach (var t in Kapal.I.titik) { if (t.dek.lantaiKe != Lantai || t.jenis == "hias" || !t.Aktif) continue; float d = Vector3.Distance(new Vector3(p.x, t.pos.y, p.z), t.pos); if (d < t.jangkau && d < m) { m = d; Dekat = t; } }
             DekatMusuh = null; if (lindung > 0) return; m = 5.2f; foreach (var q in Kapal.I.musuh) { if (q.dek.lantaiKe != Lantai || !q.aktor.gameObject.activeInHierarchy || AturanGame.I.Tarung(q.tarung).bos) continue; float d = Vector3.Distance(p, q.aktor.transform.position); if (d < m) { m = d; DekatMusuh = q; } } if (DekatMusuh != null && Dekat != null && Vector3.Distance(p, Dekat.pos) < 1.8f) DekatMusuh = null;
         }
         MusuhPeta tarungBaru;
@@ -105,14 +120,14 @@ namespace Fraudster
             switch (t.jenis)
             {
                 case "orang": case "benda": yield return Naskah.I.Jalan(t.naskah); Kapal.I.Segarkan(); SegarkanTujuan(); break;
-                case "barang": { Simpanan.Set("ambil_" + t.id); Simpanan.Beri(t.id, 1); Layar.I.Muncrat(t.pos + Vector3.up, 14, Gbr.WarnaDari("barang/" + t.id, 8), 4f); Kapal.I.Segarkan(); var b = AturanGame.I.Barang(t.id); yield return MenuUtama.LayarDapat(b); if (Naskah.I.Ada("koleksi_" + Simpanan.Koleksi)) yield return Naskah.I.Jalan("koleksi_" + Simpanan.Koleksi); break; }
+                case "barang": { Simpanan.Set("ambil_" + t.id); Simpanan.Beri(t.id, 1); Layar.I.Muncrat(t.pos + Vector3.up, 14, Gbr.WarnaDari("barang/" + t.id, 8), 4f); Kapal.I.Segarkan(); var b = AturanGame.I.Barang(t.id); yield return MenuUtama.LayarDapat(b); if (Naskah.I.Ada("koleksi_" + Simpanan.Koleksi)) yield return Naskah.I.Jalan("koleksi_" + Simpanan.Koleksi); Misi.CekSamping(); break; }
                 case "lift": yield return Lift(t); break;
                 case "tangga": yield return Naik(t.pos.x, t.id == "atas" ? Lantai - 1 : Lantai + 1, 2.2f); break;
             }
         }
         IEnumerator Lift(Titik t)
         {
-            var l = new List<Titik>(); foreach (var q in Kapal.I.titik) if (q.jenis == "lift" && q.id == t.id) l.Add(q); l.Sort((x, y) => x.dek.lantaiKe.CompareTo(y.dek.lantaiKe)); var o = new List<string>(); int kini = 0; for (int i = 0; i < l.Count; i++) { o.Add("Lt." + (5 - l[i].dek.lantaiKe) + "  " + l[i].dek.nama + (l[i] == t ? "  {k}(di sini){/}" : "")); if (l[i] == t) kini = i; }
+            var l = new List<Titik>(); foreach (var q in Kapal.I.titik) if (q.jenis == "lift" && q.id == t.id) l.Add(q); l.Sort((x, y) => x.dek.lantaiKe.CompareTo(y.dek.lantaiKe)); var o = new List<string>(); int kini = 0, mau = Misi.LantaiLift(Misi.Kini()), pas = -1; for (int i = 0; i < l.Count; i++) { o.Add("Lt." + (5 - l[i].dek.lantaiKe) + "  " + l[i].dek.nama + (l[i] == t ? "  {k}(di sini){/}" : l[i].dek.lantaiKe == mau ? "  {r}! misi{/}" : "")); if (l[i] == t) kini = i; if (l[i].dek.lantaiKe == mau) pas = i; } if (pas >= 0) kini = pas;
             int h = -1; yield return Percakapan.I.Pilih("Lift. Bunyinya jangan didengerin.", o, x => h = x, kini, true); if (h < 0 || l[h] == t) yield break; yield return Naik(l[h].pos.x, l[h].dek.lantaiKe, 2.6f);
         }
         // naik turun tanpa loading: kamera ikut nembus lambung kapal

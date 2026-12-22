@@ -62,7 +62,7 @@ namespace Fraudster
                     case "tipu": { bool m = false; yield return Tipu.Main_(a[0], x => m = x); int q = v.IndexOf("=>"); if (m && q >= 0) lompat = v.Substring(q + 2).Trim(); break; }
                     case "gabung": Simpanan.Gabung(a[0]); Simpanan.Set(a[0] + "_gabung"); Kapal.I.Segarkan(); Percakapan.I.Tutup(); yield return MenuUtama.LayarGabung(a[0]); break;
                     case "pamungkas": if (!Simpanan.D.pamungkas.Contains(a[0])) Simpanan.D.pamungkas.Add(a[0]); Percakapan.I.Tutup(); yield return Layar.I.Pita("PAMUNGKAS KEBUKA: " + AturanGame.I.Jurus(AturanGame.I.Hero(a[0]).jurus[3]).nama, AturanGame.I.Hero(a[0]).warna, 1.8f); break;
-                    case "tujuan": Simpanan.D.tujuan = v; Jelajah.I.SegarkanTujuan(); break;
+                    case "tujuan": Misi.Ganti(v); Jelajah.I.SegarkanTujuan(); break;
                     case "bab": { Percakapan.I.Tutup(); var q = v.Split('|'); yield return Layar.I.Bab(q[0].Trim(), q.Length > 1 ? q[1].Trim() : "", q.Length > 2 ? Warna.Hex(q[2].Trim()) : Warna.Merah); break; }
                     case "tarung": { Percakapan.I.Tutup(); bool m = false; yield return LayarTarung.I.Mulai(a[0], x => m = x); if (!m) { while (!m) { bool ulang = false; yield return MenuUtama.LayarKalah(x => ulang = x); if (!ulang) { Permainan.I.KeJudul(); yield break; } Simpanan.Pulih(); yield return LayarTarung.I.Mulai(a[0], x => m = x); } } break; }
                     case "pulih": Simpanan.Pulih(); break;
@@ -85,7 +85,7 @@ namespace Fraudster
                 }
                 if (lompat != null) { if (!bagian.TryGetValue(lompat, out b)) { Debug.LogWarning("Label naskah gak ada: " + lompat); break; } kini = lompat; i = 0; }
             }
-            if (luar) { Percakapan.I.Tutup(); Suara.Bisu(false); foreach (var k in pemain.Values) if (k != null) Destroy(k.gameObject); pemain.Clear(); if (Jelajah.I != null) Jelajah.I.KameraBebas = false; Jalan_ = false; }
+            if (luar) { Percakapan.I.Tutup(); Suara.Bisu(false); foreach (var k in pemain.Values) if (k != null) Destroy(k.gameObject); pemain.Clear(); if (Jelajah.I != null) Jelajah.I.KameraBebas = false; if (Misi.AdaKartu) { yield return Gerak.Tunggu(0.25f, true); yield return Misi.Kartu(); } else Misi.CekSamping(); if (Jelajah.I != null) { Jelajah.I.HudTampil(Permainan.Layar_ == "main" && !LayarTarung.I.Aktif); Jelajah.I.SegarkanTujuan(); } Jalan_ = false; }
         }
 
         static bool Syarat(string s)

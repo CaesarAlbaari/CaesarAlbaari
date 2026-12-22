@@ -13,9 +13,9 @@ namespace Fraudster
         static void B(string k, string nama, string ket, string petunjuk) { info[k] = new Info { nama = nama, ket = ket, petunjuk = petunjuk }; }
         static Suit()
         {
-            ai["silas"] = new Ai { nama = "ALIBI", sifat = "Gak bisa bohong. Kepasang di badan tukang bohong.", kenal = "Halo. Saya ALIBI. Detak jantung Anda naik tiap Anda ngomong. Itu normal?", warna = Warna.Kuning };
+            ai["silas"] = new Ai { nama = "ALIBI", sifat = "Gak bisa bohong. Kepasang di badan tukang bohong.", kenal = "Halo. Aku ALIBI. Jantung kamu ngebut tiap kamu ngomong. Itu normal?", warna = Warna.Kuning };
             ai["kenji"] = new Ai { nama = "PATCH", sifat = "Minta maaf buat semua hal, termasuk cuaca.", kenal = "Maaf ganggu. Maaf udah nyala. Maaf.", warna = Warna.Toska };
-            ai["boris"] = new Ai { nama = "TONNE", sifat = "Nimbang apa aja. Gak pernah basa-basi.", kenal = "TONNE. Berat Anda 104 kilo. Berat hati: 31.", warna = Warna.Emas };
+            ai["boris"] = new Ai { nama = "TONNE", sifat = "Nimbang apa aja. Gak pernah basa-basi.", kenal = "TONNE. Berat kamu 104 kilo. Berat hati: 31.", warna = Warna.Emas };
             ai["nova"] = new Ai { nama = "FLARE", sifat = "Selalu ngitung jumlah anggota regu. Selalu.", kenal = "FLARE aktif. Anggota regu: satu. Harusnya enam.", warna = Warna.Hijau };
             B("silas_kepala", "Topeng Jujur", "Kaca depannya bening. Kata ALIBI, itu disengaja.", "Ada salon yang gak pernah kalah. Bikin dia kalah.");
             B("silas_tangan", "Sarung Tangan Copet", "Jarinya sepuluh. Yang kepake delapan.", "Penjaga malam yakin gak ada maling di kapal ini.");

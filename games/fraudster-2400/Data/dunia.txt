@@ -35,11 +35,11 @@ sekitar 9A8CD8 0.5
 kabut 4A3A8C
 ubin karpet 19 -1.5 7 27.5
 prop patung_vesper 14 19
-prop patung_vesper 31 19
+prop patung_vesper 35.4 20
 prop kapsul 4 20
 prop kapsul 8 20
-prop kapsul 37 20
-prop kapsul 41 20
+prop kapsul 38.6 20
+prop kapsul 42.2 20
 prop tali 16.5 12 tembus=1
 prop tali 28.5 12 tembus=1 balik=1
 prop lampu_ungu 11 9
@@ -58,7 +58,8 @@ orang kenji 39 9 kenji_temu kecuali=kenji_gabung
 musuh pendeta 12 7 jemaat1
 musuh pendeta 33 6 jemaat2
 musuh pendeta_besar 22.5 16 bos_pendeta jika=siap_pendeta&!bab_kenji
-benda - 22.5 24 poster_a jika=!kumis_a label=CORET_KUMIS
+benda props/poster 28.2 23.2 poster_a jika=!kumis_a label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 28.2 23.2 jika=kumis_a skala=0.8
 barang kaos_kaki 43 10
 
 == kebun 60 1
@@ -69,13 +70,13 @@ cuaca serbuk
 surya FFF2C8 1.15
 sekitar 7FB0A0 0.6
 kabut 23507A
-gedung 18 114 84 2.4 3C9A5F 84
-gedung 128 224 84 2.4 3C9A5F 84
-gedung 328 402 84 2.4 3C9A5F 84
-gedung 458 554 84 2.4 3C9A5F 84
+gedung 18 114 84 0.5 3C9A5F 84
+gedung 128 224 84 0.5 3C9A5F 84
+gedung 328 402 84 0.5 3C9A5F 84
+gedung 458 554 84 0.5 3C9A5F 84
 gedung 578 664 128 3 6B3A32 130
 ubin jalan 0 9 45 5
-prop pohon 8 18
+prop pohon 12 19
 prop pohon 34 18
 prop pohon 41 6
 prop semak_biru 5 7
@@ -99,8 +100,9 @@ orang warga_a 28 12 kebun_warga
 benda - 34 16.6 peluk_pohon label=PELUK
 musuh gema 38 13 distrik1
 barang bon 3 14
-barang daster 43.5 17
-benda - 31 24 poster_b jika=!kumis_b label=CORET_KUMIS
+barang daster 44 4
+benda props/poster 31 22.4 poster_b jika=!kumis_b label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 31 22.4 jika=kumis_b skala=0.8
 
 == pangkas 0 2
 nama Pangkas Silas
@@ -122,7 +124,8 @@ sekat 30
 orang kucing 14 11 kucing
 orang warga_b 5 10.6 pelanggan jika=prolog_beres
 benda - 10 21 kaca label=NGACA
-benda - 3.8 24 poster_c jika=!kumis_c label=CORET_KUMIS
+benda props/poster 3.8 23.4 poster_c jika=!kumis_c label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 3.8 23.4 jika=kumis_c skala=0.8
 benda - 19.5 17.6 cukur_kerja jika=prolog_beres label=KERJA
 barang kerupuk 27 6
 
@@ -139,7 +142,7 @@ gedung 284 389 114 3 1F5B4A 114
 gedung 424 568 70 5 6B3A32 92
 gedung 656 806 48 6 4A3A8C 74
 tempel alun 27.5 10 17 17
-prop patung 27.5 18.5
+prop patung 27.5 9 skala=0.8
 prop lampu 17 13
 prop lampu 38 13
 prop lampu 3 13
@@ -160,12 +163,12 @@ prop bangku 12 15.5
 prop bangku 43 5
 prop meja 31.5 14.4
 prop meja 36.2 20
-prop pohon 14 21
-prop pohon 47 9
+prop pohon 12.4 21
+prop pohon 50.5 7
 prop mesin_minum 37.6 23.5
 benda - 37.6 22.4 mesin_minum label=BELI
-prop tong 52 21
-prop tong_merah 53.8 20
+prop tong 5.5 1.6
+prop tong_merah 7.2 1.4
 prop pagar 4 4
 prop pagar 8 4
 kotak peti 57 20 2 2
@@ -181,8 +184,9 @@ orang warga_b 41 15 warga_b hadap=kiri
 orang warga_c 7 9 warga_c
 orang lucien 45.5 18.6 lucien
 orang kucing 21.5 11 kucing
-benda - 27.5 17 monumen label=BACA
-benda - 47 19.5 poster_d jika=!kumis_d label=CORET_KUMIS
+benda - 27.5 7.4 monumen label=BACA
+benda props/poster 52 23 poster_d jika=!kumis_d label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 52 23 jika=kumis_d skala=0.8
 barang sandal 49.5 4
 
 == kedai 90 2
@@ -228,7 +232,8 @@ kotak peti 9 4 2.2 1
 prop bangku 12 20
 
 orang jemaat_b 22 13 gerbang kecuali=dermaga_buka
-benda - 14 24 poster_e jika=!kumis_e label=CORET_KUMIS
+benda props/poster 13 23.2 poster_e jika=!kumis_e label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 13 23.2 jika=kumis_e skala=0.8
 barang gigi 3 20
 
 == bahtera 150 2
@@ -250,7 +255,7 @@ prop kapsul 8 4
 prop kapsul 12 4
 prop kapsul 40 20
 prop kapsul 44 20
-prop patung_vesper 24 18
+prop patung_vesper 22 20
 prop patung_vesper 47 19
 prop patung_vesper 57 19
 prop bak 20 2
@@ -300,7 +305,7 @@ prop tv 6 12
 prop tv 13 17
 prop tv_mati 9.5 16
 prop kulkas 3 18
-prop kulkas_hijau 20 17
+prop kulkas_hijau 35 19
 prop kulkas 26 5
 prop tong 16 6
 prop tong_merah 17.8 7
@@ -320,7 +325,8 @@ musuh gema 6 14.6 distrik1
 benda - 29 23 baliho label=BACA
 benda props/tumpukan 36 13 tumpukan label=GALI
 barang galon 2 8
-benda - 19 24 poster_f jika=!kumis_f label=CORET_KUMIS
+benda props/poster 16.4 23.2 poster_f jika=!kumis_f label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 16.4 23.2 jika=kumis_f skala=0.8
 
 == pasar 60 3
 nama Pasar Grubb
@@ -342,20 +348,20 @@ tempel genangan 47 7 9 4
 prop tenda_hijau 6 13
 prop tenda_kuning 14 14
 prop tenda_merah 20 9.5
-prop tenda_kuning 41 4
+prop tenda_kuning 46 3.4
 prop lampu 10.5 17
 prop lampu 24 16
 prop lampu 39.4 15
 prop lampu 57 16
 prop tong_biru 28 7
 prop tong 29.8 6.4
-kotak peti_scrap 36 5 2.2 2
+kotak peti_scrap 33 2.4 2.2 1
 kotak peti_hijau 3 5 2.4 1
 kotak peti 52 4 2.2 2
 prop papan_pasar 27.5 3
 prop bangku 53 15
 lift 25.5 A
-orang grubb 8.8 13.4 pasar_dagang hadap=kiri
+orang grubb 10.2 12.2 pasar_dagang hadap=kiri
 orang grubb_b 32.5 17 lelang kecuali=bab_boris
 orang boris 38 11 boris_temu kecuali=boris_gabung
 orang grubb 48 18 terminal
@@ -363,7 +369,8 @@ orang warga_c 53 13.8 penumpang hadap=kiri
 musuh satpam 17 6 pasar1
 musuh satpam 43 11 pasar2
 musuh minibus 49 10 bos_minibus jika=siap_minibus&!bab_boris
-benda - 9 23.6 poster_g jika=!kumis_g label=CORET_KUMIS
+benda props/poster 40 23.2 poster_g jika=!kumis_g label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 40 23.2 jika=kumis_g skala=0.8
 
 == pendingin 15 4
 nama Ruang Pendingin
@@ -426,7 +433,8 @@ musuh kipas 12 6 liang1
 musuh kipas 33 5 liang2
 musuh komandan 22.5 16 bos_komandan jika=siap_komandan&!bab_nova
 benda - 22.5 22.6 rencana label=BACA
-benda - 36.4 24 poster_h jika=!kumis_h label=CORET_KUMIS
+benda props/poster 36.4 23.2 poster_h jika=!kumis_h label=CORET_KUMIS skala=0.8
+hias props/poster_kumis 36.4 23.2 jika=kumis_h skala=0.8
 
 == mesin 90 4
 nama Mesin Utama

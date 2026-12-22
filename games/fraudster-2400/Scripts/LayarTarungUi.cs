@@ -19,7 +19,7 @@ namespace Fraudster
         {
             breakN = 0; ui = Ui.Grup("tarung"); Ui.Gbr_(Gbr.Satu("ui/bawah"), ui, 0, 186, 15500);
             urutG = Ui.Grup("urut", ui, 6, 5); Ui.Gbr_(Gbr.Miring(46, 13, 5, Warna.Krem, Warna.Krem, 0), urutG, 0, 0, 15600); Ui.Tulis(urutG, "GILIRAN", 5, 3, Warna.Tinta, 15601);
-            meterG = Ui.Grup("meter", ui, 334, 5); Ui.Gbr_(Gbr.Miring(138, 15, -8, Warna.Tinta, Warna.Krem, 1), meterG, 0, 0, 15600); meterIsi = Ui.Kotak(meterG, 12, 11, 0, 3, Warna.Emas, 15601); meterT = Ui.Tulis(meterG, "METER CHAOS", 14, 2, Warna.Krem, 15602);
+            meterG = Ui.Grup("meter", ui, 334, 5); Ui.Gbr_(Gbr.Miring(138, 15, -8, Warna.Tinta, Warna.Krem, 1), meterG, 0, 0, 15600); meterIsi = Ui.Kotak(meterG, 12, 11, 0, 3, Warna.Emas, 15601); meterT = Ui.Tulis(meterG, "METER CHAOS", 14, 2, Warna.Krem, 15602); Ui.Gbr_(Gbr.Miring(23, 24, 2, Warna.Tinta, Warna.Krem, 1), ui, 452, 23, 15600); Ui.Gbr_(Gbr.Satu("ui/gear"), ui, 454, 24, 15601);
             for (int i = 0; i < M.hero.Count; i++)
             {
                 var h = M.hero[i]; var k = new KartuHero { p = h, g = Ui.Grup("panel", ui, PanelX(i), 290) }; k.panel = Ui.Gbr_(Gbr.Satu("ui/panel_" + h.id), k.g, 0, 0, 15510); k.merah = Ui.Gbr_(Gbr.Poligon(122, 64, new[] { new Vector2(14, 8), new Vector2(116, 2), new Vector2(108, 54), new Vector2(5, 57) }, Color.white, Color.white, 0), k.g, 0, 0, 15511, new Color(0, 0, 0, 0));
@@ -62,7 +62,7 @@ namespace Fraudster
                     string k = Ket(o[s], h) + (o[s] == "SERANG" || o[s] == "SKILL" ? "  {k}Q E{/} Boost" : ""); kb.sprite = Gbr.Miring(Teks.Panjang(k) + 28, 17, 6, Warna.Tinta, h.dh.warna, 1); ket.Isi(k, Warna.Krem);
                 }
                 for (int i = 0; i < b.Count; i++) { float m = Mathf.Clamp01((t - i * 0.02f) / 0.14f), lk = -Mathf.Abs(i - s) * 1f; var ke = Ui.P(x0 + (i == s ? -10 : 4) + i * 3 + 70 * (1 - Gerak.KeluarBack(m)), y0 + i * 16 + (i > s ? 10 : 0)); b[i].localPosition = m < 1 ? ke : Vector3.Lerp(b[i].localPosition, ke, 0.5f); b[i].localRotation = Quaternion.Euler(0, 0, i == s ? 2.5f + Mathf.Sin(t * 4) * 0.8f : lk); }
-                if ((Tombol.Oke || klik) && t > 0.1f) break; yield return null;
+                if ((Tombol.Oke || klik) && t > 0.1f) break; if (Tombol.Menu || Tombol.Klik && Tombol.Di(450, 21, 30, 30)) { Tombol.Habiskan(); g.gameObject.SetActive(false); Mode = "jeda"; yield return MenuUtama.Jeda(); Mode = "menu"; g.gameObject.SetActive(true); Tombol.Habiskan(); } yield return null;
             }
             Mode = ""; Tombol.Habiskan(); Suara.Efek("pilih"); Destroy(g.gameObject); hasil(s);
         }

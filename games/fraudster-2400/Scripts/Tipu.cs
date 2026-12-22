@@ -89,7 +89,7 @@ namespace Fraudster
         static void PitaKecil(Transform g, string s, Color w) { var p = Ui.Grup("pk", g, 150, 132); int l = s.Length * 6 + 24; Ui.Gbr_(Gbr.Miring(l, 16, 6, w, Warna.Tinta, 1), p, 0, 0, 19050); Ui.Tulis(p, s, 14, 5, Warna.Tinta, 19051); Object.Destroy(p.gameObject, 0.8f); }
 
         // versi kilat buat musuh di peta: satu tebakan, tiga kartu. 1 ketipu, -1 ketauan, 0 batal
-        static readonly string[,] cepat = { { "drone", "Kak, tolong tunjukkan antreannya.", "penting" }, { "pendeta", "Kamu kelihatan lelah. Mau brosur?", "sedih" }, { "satpam", "Parkir di sini bayar.", "buru" }, { "gema", "Kompornya... udah mati belum ya...", "akrab" }, { "kipas", "NOMOR BERAPA? JAWAB!", "diam" }, { "toilet", "Nilai dulu sebelum lewat.", "buru" } };
+        static readonly string[,] cepat = { { "drone", "Kak, nomor antreannya mana?", "penting" }, { "pendeta", "Kamu keliatan capek. Mau brosur?", "sedih" }, { "satpam", "Parkir di sini bayar.", "buru" }, { "gema", "Kompornya... udah mati belum ya...", "akrab" }, { "kipas", "NOMOR BERAPA? JAWAB!", "diam" }, { "toilet", "Nilai dulu sebelum lewat.", "buru" } };
         public static IEnumerator Kilat(string musuhId, System.Action<int> hasil)
         {
             string kata = "Siapa di sana?", benar = "penting"; for (int i = 0; i < cepat.GetLength(0); i++) if (cepat[i, 0] == musuhId) { kata = cepat[i, 1]; benar = cepat[i, 2]; }

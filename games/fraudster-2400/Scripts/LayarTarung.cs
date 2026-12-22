@@ -117,7 +117,7 @@ namespace Fraudster
             while (true)
             {
                 // menu perintah
-                var o = new List<string> { "SERANG", "SKILL", "BERTAHAN", "ITEM", "GERTAK" }; if (M.meter >= 100) o.Add("AMUK MASSA"); if (M.resonansiAda && !M.resonansiDipakai) o.Add("OVERDRIVE"); bool rex = Simpanan.Ada("rex_teman"), luc = Simpanan.Ada("lucien_teman"); if (!M.panggilanDipakai && (rex || luc)) o.Add("PANGGIL");
+                var o = new List<string> { "SERANG", "SKILL", "BERTAHAN", "ITEM", "GERTAK" }; if (M.meter >= 100) o.Add("AMUK MASSA"); if (M.resonansiAda && !M.resonansiDipakai) o.Add("OVERDRIVE"); bool rex = Simpanan.Ada("rex_temen"), luc = Simpanan.Ada("lucien_temen"); if (!M.panggilanDipakai && (rex || luc)) o.Add("PANGGIL");
                 Mode = "menu"; int pil = -1; yield return MenuPerintah(h, o, s, x => pil = x); s = pil; string c = o[pil];
                 if (c == "GERTAK") { if (h.gas - GasPilih < 1 && !GertakPilih) { Suara.Efek("batal"); Layar.I.PitaBiar("Boost-nya abis. Gertak butuh 1.", Warna.Koral, 0.7f); } else { GertakPilih = !GertakPilih; Suara.Efek("pilih"); BalonTebak(); } continue; }
                 if (c == "AMUK MASSA") { TutupBalon(); yield return Mainkan(M.Amuk()); if (M.Menang) yield break; BalonTebak(); s = 0; continue; }

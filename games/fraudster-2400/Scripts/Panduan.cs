@@ -53,7 +53,7 @@ namespace Fraudster
             new Langkah { id = "lari", tuts = "Shift|W|A|S|D|atas|kiri|bawah|kanan", judul = "LARI", isi = "Tahan {k}Shift{/} sambil jalan buat lari.", bagus = "Kepake banget pas ditagih utang." },
             new Langkah { id = "oke", tuts = "Z|Enter|Spasi", judul = "NGOBROL / PILIH", isi = "{k}Z{/} buat ngobrol, ngambil barang, dan milih. Enter sama Spasi juga bisa.", bagus = "Ini tombol yang bakal paling sering lu pencet." },
             new Langkah { id = "batal", tuts = "X|Esc|<-", judul = "BATAL / BALIK", isi = "{k}X{/} buat batal atau balik. Esc juga bisa.", bagus = "Sayang di hidup asli gak ada." },
-            new Langkah { id = "menu", tuts = "C|Tab", judul = "MENU", isi = "{k}C{/} buka menu. Isinya hero, suit, item, opsi, sama simpan.", bagus = "Ganti karakter yang jalan juga dari sini." },
+            new Langkah { id = "menu", tuts = "C|Tab", judul = "MENU", isi = "{k}C{/} buka menu. Isinya misi, hero, suit, tas, opsi, sama simpan. Icon gerigi di sudut juga bisa.", bagus = "Kalo bingung disuruh ngapain, liat MISI di situ." },
             new Langkah { id = "peta", tuts = "M", judul = "PETA", isi = "{k}M{/} buka peta. Tempat yang udah didatengin bisa langsung dituju.", bagus = "Gak usah jalan kaki dua kali." },
             new Langkah { id = "boost", tuts = "Q|E", judul = "BOOST", isi = "{k}E{/} nambah Boost, {k}Q{/} ngurangin. Kepake pas tarung, bikin serangan lebih sakit.", bagus = "Tumpuk dulu, lepasin pas musuh BREAK." },
         };

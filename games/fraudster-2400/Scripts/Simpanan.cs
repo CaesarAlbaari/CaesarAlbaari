@@ -7,7 +7,7 @@ namespace Fraudster
     public class DataSimpan
     {
         public List<string> bendera = new List<string>(), anggota = new List<string>(), barangId = new List<string>(), pamungkas = new List<string>(); public List<int> barangN = new List<int>(), hp = new List<int> { -1, -1, -1, -1 }, sp = new List<int> { -1, -1, -1, -1 };
-        public int kredit = 15, level = 1, exp, jujur, galat, menang, es; public string pemimpin = "silas"; public float x, z, waktu; public int lantai; public string tujuan = "";
+        public int kredit = 15, level = 1, exp, jujur, galat, menang, es; public string pemimpin = "silas"; public float x, z, waktu; public int lantai; public string tujuan = "", lacak = ""; public List<string> utas = new List<string>();
     }
 
     public static class Simpanan
@@ -18,11 +18,11 @@ namespace Fraudster
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset() { D = new DataSimpan(); Goyang = PlayerPrefs.GetInt("fr_goyang", 1) == 1; Sensor = PlayerPrefs.GetInt("fr_sensor", 0) == 1; LajuTeks = PlayerPrefs.GetFloat("fr_teks", 1f); LajuTarung = PlayerPrefs.GetFloat("fr_laju", 1f); }
-        public static void SimpanOpsi() { PlayerPrefs.SetInt("fr_goyang", Goyang ? 1 : 0); PlayerPrefs.SetInt("fr_sensor", Sensor ? 1 : 0); PlayerPrefs.SetFloat("fr_teks", LajuTeks); PlayerPrefs.SetFloat("fr_laju", LajuTarung); Suara.SimpanVolume(); }
+        public static void SimpanOpsi() { PlayerPrefs.SetInt("fr_goyang", Goyang ? 1 : 0); PlayerPrefs.SetInt("fr_sensor", Sensor ? 1 : 0); PlayerPrefs.SetInt("fr_tunjuk", Misi.Penunjuk ? 1 : 0); PlayerPrefs.SetFloat("fr_teks", LajuTeks); PlayerPrefs.SetFloat("fr_laju", LajuTarung); Suara.SimpanVolume(); }
 
         public static bool AdaSimpanan { get { return PlayerPrefs.HasKey(Kunci); } }
         public static void Simpan() { PlayerPrefs.SetString(Kunci, JsonUtility.ToJson(D)); PlayerPrefs.Save(); }
-        public static bool Muat() { try { var d = JsonUtility.FromJson<DataSimpan>(PlayerPrefs.GetString(Kunci)); if (d == null || d.anggota.Count == 0) return false; D = d; return true; } catch (System.Exception) { return false; } }
+        public static bool Muat() { try { var d = JsonUtility.FromJson<DataSimpan>(PlayerPrefs.GetString(Kunci)); if (d == null || d.anggota.Count == 0) return false; if (d.utas == null) d.utas = new List<string>(); if (d.lacak == null) d.lacak = ""; for (int i = 0; i < d.bendera.Count; i++) if (d.bendera[i].EndsWith("_teman")) d.bendera[i] = d.bendera[i].Replace("_teman", "_temen"); D = d; return true; } catch (System.Exception) { return false; } }
         public static void Baru() { D = new DataSimpan(); D.anggota.Add("silas"); Beri("es_coklat", 2); }
 
         public static bool Ada(string b) { return D.bendera.Contains(b); }

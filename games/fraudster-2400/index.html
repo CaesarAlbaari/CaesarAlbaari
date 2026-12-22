@@ -13,15 +13,15 @@ canvas{width:100%;height:100%;display:block;touch-action:none;outline:none}
 #mulai span{background:var(--emas);color:var(--tinta);padding:10px 22px;font-weight:700;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
 #mulai small{max-width:44ch;opacity:.8}
 #bar{width:min(320px,70vw);height:10px;background:var(--ungu)}#bar i{display:block;height:100%;width:0;background:var(--emas)}
-#penuh{position:absolute;right:8px;bottom:8px;border:0;background:#1E1430b0;color:var(--krem);font:inherit;font-size:13px;padding:8px 12px;min-height:36px;cursor:pointer;opacity:.0;transition:opacity .2s}#kotak:hover #penuh,#penuh:focus-visible{opacity:.85}
-#sentuh{display:none;position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none}#sentuh.ada{display:block}#sentuh.ada~#kotak #penuh{opacity:.85}
+#penuh{position:absolute;right:8px;bottom:8px;border:0;background:#1E1430b0;color:var(--krem);font:inherit;font-size:13px;padding:8px 12px;min-height:36px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}#penuh.liat{pointer-events:auto}#penuh.liat,#penuh:focus-visible{opacity:.85}
+#sentuh{display:none;position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none}#sentuh.ada{display:block}
 #stik{position:absolute;left:14px;bottom:14px;width:128px;height:128px;border-radius:50%;background:#3b2a5580;border:2px solid #fff6e966;pointer-events:auto;touch-action:none}#stik i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:var(--krem);opacity:.85}
 .t{position:absolute;width:58px;height:58px;border-radius:50%;border:2px solid var(--krem);background:#3b2a55b0;color:var(--krem);font:700 17px ui-monospace,monospace;pointer-events:auto;touch-action:none;padding:0}
 .t.k{width:46px;height:36px;border-radius:8px;font-size:12px}
 @media(orientation:portrait){#wadah{align-items:start;padding-top:12px}}
 </style></head><body>
 <div id="wadah"><div id="kotak"><canvas id="layar" tabindex="0" aria-label="Layar game Fraudster 2400"></canvas><button id="penuh">Layar penuh</button>
-<button id="mulai"><b>FRAUDSTER 2400</b><div id="bar"><i></i></div><span id="ket">Bentar, lagi dimuat</span><small>Keyboard: WASD jalan, Z pilih, X balik, C menu, M peta. Di HP ada tombol di layar.</small></button></div></div>
+<button id="mulai"><b>FRAUDSTER 2400</b><div id="bar"><i></i></div><span id="ket">Bentar, lagi dimuat</span><small>Keyboard: WASD jalan, Z pilih, X balik, C atau icon gerigi buat menu, M peta. Di HP ada tombol di layar.</small></button></div></div>
 <div id="sentuh"><div id="stik"><i></i></div>
 <button class="t" data-k="Z" style="right:20px;bottom:74px;background:#C23A52d0">Z</button><button class="t" data-k="X" style="right:86px;bottom:24px">X</button><button class="t" data-k="LeftShift" style="right:98px;bottom:98px;font-size:12px">Lari</button>
 <button class="t k" data-k="C" style="right:14px;bottom:150px">Menu</button><button class="t k" data-k="M" style="right:68px;bottom:166px">Peta</button><button class="t k" data-k="Q" style="right:176px;bottom:20px">Q</button><button class="t k" data-k="E" style="right:176px;bottom:64px">E</button></div>

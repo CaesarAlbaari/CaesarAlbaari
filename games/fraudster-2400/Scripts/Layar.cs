@@ -93,7 +93,7 @@ namespace Fraudster
         public void PitaBiar(string s, Color w, float d = 1.4f) { StartCoroutine(Pita(s, w, d)); }
 
         // komentar ngambang ala siaran langsung
-        static readonly string[] komen = { "bang itu jemurannya belum diangkat", "yang dari dek bawah absen", "kak spill hairdryernya", "numpang promo, ternak lele nol gravitasi", "min info loker", "silas yang sekarang kok beda ya", "bang di belakang lu", "yang baca ini semoga cicilannya lancar", "VESPER_official: cek DM ya kak", "rex, ibu kamu nyariin", "gue nonton dari kapsul. Tolong.", "ini gratis kan?", "skip iklan gimana caranya", "admin tolong hidupkan kembali suami saya", "gak ngerti tapi gue dukung" };
+        static readonly string[] komen = { "bang itu jemurannya belum diangkat", "yang dari dek bawah absen", "kak spill hairdryernya", "numpang promo, ternak lele nol gravitasi", "min info loker", "silas yang sekarang kok beda ya", "bang di belakang lu", "yang baca ini semoga cicilannya lancar", "VESPER_official: cek DM ya kak", "rex, ibu kamu nyariin", "gue nonton dari kapsul. Tolong.", "ini gratis kan?", "skip iklan gimana caranya", "admin tolong idupin lagi suami aku", "gak ngerti tapi gue dukung" };
         public IEnumerator Komentar(int n)
         {
             for (int i = 0; i < n; i++) { StartCoroutine(SatuKomentar(komen[Random.Range(0, komen.Length)], Random.Range(44, 150))); yield return Gerak.Tunggu(0.16f, true); }

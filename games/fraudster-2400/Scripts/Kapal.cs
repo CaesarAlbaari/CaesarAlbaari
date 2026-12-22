@@ -64,7 +64,7 @@ namespace Fraudster
         void BuatDek(Dek d)
         {
             d.akar = new GameObject("Dek " + d.id); d.akar.transform.SetParent(transform, false); d.akar.transform.localPosition = new Vector3(d.x, d.Y, 0); var a = d.akar.transform; string g = "dek/" + d.id + "_tengah"; float px = d.lebar * 16f;
-            Bangun.Dinding(a, g, 0, px, 0, 180, Dalam);
+            Bangun.Dinding(a, d.baris.Exists(q => q[0] == "gedung") ? "dek/" + d.id + "b_tengah" : g, 0, px, 0, 180, Dalam);
             // langit di belakang jendela
             var tj = Gbr.Tex("dek/" + d.id + "_jauh"); float jw = d.lantaiKe == 9 ? d.lebar * 3.4f : Mathf.Min(tj.width / 16f * 1.7f, d.lebar + 5f), jh = tj.height / 16f * 1.7f;
             Bangun.Taruh("jauh", a, Bangun.Kuad(new Vector3(d.lebar / 2 - jw / 2, -10, Dalam + 14), new Vector3(d.lebar / 2 + jw / 2, -10, Dalam + 14), new Vector3(d.lebar / 2 - jw / 2, jh - 10, Dalam + 14), new Vector3(d.lebar / 2 + jw / 2, jh - 10, Dalam + 14), Vector3.back, 0, 0, 1, 1), Bangun.Bahan("dek/" + d.id + "_jauh", true), false);
@@ -113,6 +113,8 @@ namespace Fraudster
                         float x = F(b[2]), z = F(b[3]); GameObject o = null; if (b[1] != "-") { var r = Bangun.Berdiri(a, b[1], x, 0, z, false, Opsi(b, "skala") != null ? F(Opsi(b, "skala")) : 1f); if (r != null) o = r.gameObject; if (o != null && Opsi(b, "tembus") == null) Halangi(d, x, z, Gbr.Tex(b[1]).width / 16f * .8f, 1f, o); if (o != null) props.Add(o); }
                         titik.Add(new Titik { jenis = "benda", id = b[1], benda = o, naskah = b[4], pos = new Vector3(d.x + x, d.Y, z), jika = Opsi(b, "jika"), kecuali = Opsi(b, "kecuali"), dek = d, label = (Opsi(b, "label") ?? "LIAT").Replace('_', ' ') }); break;
                     }
+                case "hias":     // gambar yang muncul kalo syaratnya kena, gak bisa dipencet
+                    { var r = Bangun.Berdiri(a, b[1], F(b[2]), 0, F(b[3]), false, Opsi(b, "skala") != null ? F(Opsi(b, "skala")) : 1f); if (r == null) break; props.Add(r.gameObject); titik.Add(new Titik { jenis = "hias", id = b[1], benda = r.gameObject, pos = new Vector3(d.x + F(b[2]), d.Y, F(b[3])), jika = Opsi(b, "jika"), kecuali = Opsi(b, "kecuali"), dek = d }); break; }
                 case "barang":   // barang id x z   (koleksi yang bisa dipungut)
                     {
                         var r = Bangun.Berdiri(a, "barang/" + b[1], F(b[2]), 0.25f, F(b[3]), false, 0.8f); Lampu(r.transform, 0, 2.2f, -1.6f, 5f, Warna.Kuning, 5f);

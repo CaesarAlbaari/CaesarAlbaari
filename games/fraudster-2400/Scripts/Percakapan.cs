@@ -48,7 +48,7 @@ namespace Fraudster
                 {
                     pot = Ui.Grup("potret", g, 0, 0); SpriteRenderer a, b; float x, y;
                     if (o.potret) { b = Ui.Gbr_(Gbr.Siluet("ui/potret_" + o.gbr, 144, 0), pot, 4, 4, 18000, o.warna); a = Ui.Gbr_(Gbr.Satu("ui/potret_" + o.gbr), pot, 0, 0, 18001); x = -10; y = 90; }
-                    else { int w, h; var su = Gbr.Orang(o.gbr, false, out w, out h); b = Ui.Gbr_(Gbr.Orang(o.gbr, true, out w, out h), pot, 3, 3, 18000, o.warna); float k = w <= 56 ? 2.6f : 1.6f; a = Ui.Gbr_(su, pot, 0, 0, 18001); a.transform.localScale = b.transform.localScale = new Vector3(k, k, 1); x = 62 - w * k / 2; y = o.gbr == "tokoh/kucing" ? 150 : Mathf.Max(70, 268 - h * k); }
+                    else { int w, h; var su = Gbr.Orang(o.gbr, false, out w, out h); b = Ui.Gbr_(Gbr.Orang(o.gbr, true, out w, out h), pot, 3, 3, 18000, o.warna); bool utuh = o.gbr.StartsWith("musuh/") || o.gbr == "tokoh/kucing"; float k = w <= 56 ? 2.6f : 1.6f; if (utuh) { k = 3; while (k > 0.5f && (h * k > 156 || w * k > 176)) k -= 0.5f; } a = Ui.Gbr_(su, pot, 0, 0, 18001); a.transform.localScale = b.transform.localScale = new Vector3(k, k, 1); x = 62 - w * k / 2; y = utuh ? 205 - h * k : Mathf.Max(70, 268 - h * k); if (utuh && x < 6) x = 6; }
                     var p0 = pot; StartCoroutine(Gerak.Jalan(0.14f, t => { if (p0 != null) p0.localPosition = Ui.P(x - 60 * (1 - Gerak.KeluarKubik(t)), y); }, true));
                 }
             }
