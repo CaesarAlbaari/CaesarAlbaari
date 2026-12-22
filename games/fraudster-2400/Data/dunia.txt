@@ -1,0 +1,468 @@
+# DUNIA FRAUDSTER 2400: satu kapal utuh, Popsicle One.
+# == id  posisiX  lantaiKe      (satuan meter, 16 piksel = 1 meter)
+# Koordinat di bawah tiap dek dihitung dari ujung kiri dek. z = 0 paling depan, z = 26 dinding belakang.
+
+== atap 30 0
+nama Atap Kapal
+musik atap
+lantai atap
+cuaca cahaya
+surya B8B0FF 0.75
+sekitar 6A5CB0 0.62
+kabut 1E1430
+tangga 37.6 bawah
+prop lampu_biru 8 14
+prop lampu_biru 30 11
+prop lampu_biru 50 15
+prop bangku 20 15
+kotak peti_biru 13 18 2.4 2
+kotak peti 46 20 2.2 1
+orang rex 24 13 rex
+barang upil 5 8
+barang koyo 55 19
+musuh drone 14 9 distrik1
+musuh drone 44 10 jemaat1
+benda props/tv 52 10 tv_atap label=NONTON
+benda props/jemuran 34 17 jemuran label=LIAT
+
+== jemaat 15 1
+nama Pos Jemaat
+musik jemaat
+lantai jemaat
+cuaca cahaya
+surya FFE8F8 0.5
+sekitar 9A8CD8 0.5
+kabut 4A3A8C
+ubin karpet 19 -1.5 7 27.5
+prop patung_vesper 14 19
+prop patung_vesper 31 19
+prop kapsul 4 20
+prop kapsul 8 20
+prop kapsul 37 20
+prop kapsul 41 20
+prop tali 16.5 12 tembus=1
+prop tali 28.5 12 tembus=1 balik=1
+prop lampu_ungu 11 9
+prop lampu_ungu 34 9
+prop bak 4 5
+prop bak 40 5
+prop semak_ungu 13 4
+prop semak_ungu 32 4
+prop kasir 22.5 21
+lift 31.5 B
+sekat 45
+orang jemaat 24 19 resepsi kecuali=bab_kenji
+orang jemaat_b 9 13 jemaat_warga
+orang jemaat 35 14 jemaat_warga2 hadap=kiri
+orang kenji 39 9 kenji_temu kecuali=kenji_gabung
+musuh pendeta 12 7 jemaat1
+musuh pendeta 33 6 jemaat2
+musuh pendeta_besar 22.5 16 bos_pendeta jika=siap_pendeta&!bab_kenji
+benda - 22.5 24 poster_a jika=!kumis_a label=CORET_KUMIS
+barang kaos_kaki 43 10
+
+== kebun 60 1
+nama Kebun Bersama
+musik kebun
+lantai kebun
+cuaca serbuk
+surya FFF2C8 1.15
+sekitar 7FB0A0 0.6
+kabut 23507A
+gedung 18 114 84 2.4 3C9A5F 84
+gedung 128 224 84 2.4 3C9A5F 84
+gedung 328 402 84 2.4 3C9A5F 84
+gedung 458 554 84 2.4 3C9A5F 84
+gedung 578 664 128 3 6B3A32 130
+ubin jalan 0 9 45 5
+prop pohon 8 18
+prop pohon 34 18
+prop pohon 41 6
+prop semak_biru 5 7
+prop semak_merah 12 6.5
+prop semak_ungu 18 7
+prop bunga 23 7 tembus=1
+prop bunga_ungu 28 6 tembus=1
+prop bunga 14 16 tembus=1
+prop bunga_ungu 30 16.5 tembus=1
+prop bangku 20 15.5
+prop bak 6 1
+prop bak 25 1
+prop bak 38 1.5
+prop pagar 31 3
+prop lampu 16.5 8
+prop lampu 36.5 8
+lift 25.5 A
+tangga 7.6 atas
+orang elara 19 19 elara jika=bab_kenji
+orang warga_a 28 12 kebun_warga
+benda - 34 16.6 peluk_pohon label=PELUK
+musuh gema 38 13 distrik1
+barang bon 3 14
+barang daster 43.5 17
+benda - 31 24 poster_b jika=!kumis_b label=CORET_KUMIS
+
+== pangkas 0 2
+nama Pangkas Silas
+musik distrik
+lantai pangkas
+cuaca debu
+surya FFE0B0 0.75
+sekitar 8FA8D0 0.5
+kabut 23507A
+prop kursi_cukur 10 19
+prop kursi_cukur 19.5 19
+prop bangku 5 12
+prop kasir 25 17
+prop semak_merah 2 20
+prop tong_biru 28 21
+lampu 10 7 21 12 FFEA7A 24
+lampu 19.5 7 21 12 FFEA7A 24
+sekat 30
+orang kucing 14 11 kucing
+orang warga_b 5 10.6 pelanggan jika=prolog_beres
+benda - 10 21 kaca label=NGACA
+benda - 3.8 24 poster_c jika=!kumis_c label=CORET_KUMIS
+benda - 19.5 17.6 cukur_kerja jika=prolog_beres label=KERJA
+barang kerupuk 27 6
+
+== distrik 30 2
+nama Distrik Nol
+musik distrik
+lantai distrik
+cuaca debu
+surya FFD9A8 1.1
+sekitar 8C82C8 0.6
+kabut 2E2260
+gedung 18 164 60 5 7A2442 84
+gedung 284 389 114 3 1F5B4A 114
+gedung 424 568 70 5 6B3A32 92
+gedung 656 806 48 6 4A3A8C 74
+tempel alun 27.5 10 17 17
+prop patung 27.5 18.5
+prop lampu 17 13
+prop lampu 38 13
+prop lampu 3 13
+prop lampu 53 12
+prop semak_biru 19.5 16.5
+prop semak_merah 35.5 16.5
+prop semak_biru 22 19
+prop semak_ungu 33 19
+prop bunga 18 7 tembus=1
+prop bunga_ungu 37 7 tembus=1
+prop bak 16 2
+prop bak 27.5 0.6
+prop bak 40 2
+prop semak_biru 10 1.5
+prop semak_merah 46 1.5
+prop semak_ungu 22 1.5
+prop bangku 12 15.5
+prop bangku 43 5
+prop meja 31.5 14.4
+prop meja 36.2 20
+prop pohon 14 21
+prop pohon 47 9
+prop mesin_minum 37.6 23.5
+benda - 37.6 22.4 mesin_minum label=BELI
+prop tong 52 21
+prop tong_merah 53.8 20
+prop pagar 4 4
+prop pagar 8 4
+kotak peti 57 20 2 2
+kotak peti_scrap 57.5 17 2 1
+prop papan_dermaga 56 11
+lift 55.5 A
+lift 16.5 B
+orang penjaga 21 21.6 penjaga
+orang marge 31 20.3 marge
+orang pip 24 7 pip
+orang warga_a 34 9 warga_a
+orang warga_b 41 15 warga_b hadap=kiri
+orang warga_c 7 9 warga_c
+orang lucien 45.5 18.6 lucien
+orang kucing 21.5 11 kucing
+benda - 27.5 17 monumen label=BACA
+benda - 47 19.5 poster_d jika=!kumis_d label=CORET_KUMIS
+barang sandal 49.5 4
+
+== kedai 90 2
+nama Kedai Big Pop
+musik kedai
+lantai kedai
+cuaca debu
+surya FFD9A0 1.1
+sekitar B08A78 0.62
+kabut 6B3A32
+gedung 164 328 94 4 C23A52 98
+gedung 352 411 78 3 DCD3DE 80
+ubin karpet_merah 9 8 12 7
+prop meja 5 13
+prop meja 5 6
+prop meja 25 9
+prop bangku 24 16
+prop tong_merah 28 20
+prop lampu 7 18
+prop lampu 23 19
+prop bak 15 1
+sekat 30
+orang pop 15 19.6 bigpop
+orang grubb 6.6 12.4 kedai_grubb hadap=kiri
+orang sisa 26.4 8.6 kedai_sisa hadap=kiri
+barang kentut 28 4
+
+== dermaga 120 2
+nama Dermaga Pucuk
+musik jemaat
+lantai dermaga
+cuaca cahaya
+surya D8D0FF 0.9
+sekitar 7C70C0 0.6
+kabut 2E2260
+prop lampu_ungu 6 18
+prop lampu_ungu 24 18
+prop tali 18 12 tembus=1
+prop tali 18 6 tembus=1
+prop tali 18 18 tembus=1
+kotak peti_biru 5 6 2.4 2
+kotak peti 9 4 2.2 1
+prop bangku 12 20
+
+orang jemaat_b 22 13 gerbang kecuali=dermaga_buka
+benda - 14 24 poster_e jika=!kumis_e label=CORET_KUMIS
+barang gigi 3 20
+
+== bahtera 150 2
+nama Bahtera Cahaya
+musik jemaat
+lantai bahtera
+cuaca cahaya
+surya F0E8FF 0.5
+sekitar A89CE0 0.52
+kabut 9B7BE0
+gedung 498 562 62 4 5CCBD6 86
+ubin karpet 0 9 60 6
+prop kapsul 4 20
+prop kapsul 8 20
+prop kapsul 12 20
+prop kapsul 16 20
+prop kapsul 4 4
+prop kapsul 8 4
+prop kapsul 12 4
+prop kapsul 40 20
+prop kapsul 44 20
+prop patung_vesper 24 18
+prop patung_vesper 47 19
+prop patung_vesper 57 19
+prop bak 20 2
+prop bak 34 2
+prop bak 50 2
+prop lampu_ungu 20 17
+prop lampu_ungu 37 17
+prop lampu_ungu 54 8
+orang ibu 16 17.6 ibu jika=kenji_gabung
+musuh pendeta 14 12 bahtera1
+musuh toilet 33 11 bahtera2
+musuh pendeta 45 12 bahtera3
+benda - 33 19 toilet label=KETUK
+benda - 25.5 24 rating label=KASIH_BINTANG
+sekat 60
+
+== server 210 2
+nama Ruang Tagihan
+musik vesper
+lantai server
+cuaca cahaya
+surya B090FF 0.7
+sekitar 6A50C0 0.6
+kabut 2E2260
+prop rak_server 3 20
+prop rak_server 6.4 20
+prop rak_server 23.6 20
+prop rak_server 27 20
+prop rak_server 3 6
+prop rak_server 27 6
+lampu 15 6 18 18 9B7BE0 60
+lampu 6 4 10 12 5CCBD6 20
+lampu 24 4 10 12 F46A5E 20
+orang theo 15 19 theo_akhir jika=vesper_kalah
+benda - 9 12 vesper_mulai jika=!vesper_kalah label=MAJU
+
+== karat 15 3
+nama Tanah Karat
+musik karat
+lantai karat
+cuaca debu
+surya FFB060 1.2
+sekitar 9A6070 0.6
+kabut 8A4B3C
+gedung 582 712 74 6 6B3A32 94
+prop tv 6 12
+prop tv 13 17
+prop tv_mati 9.5 16
+prop kulkas 3 18
+prop kulkas_hijau 20 17
+prop kulkas 26 5
+prop tong 16 6
+prop tong_merah 17.8 7
+kotak peti_scrap 23 13 2.6 3
+kotak peti 26 14.5 2.2 2
+kotak peti_hijau 6 5 2.2 1
+kotak peti_scrap 33 6 2.4 2
+prop papan_awas 11 9
+prop lampu 30 15
+prop lampu 41 8
+lift 31.5 B
+sekat 45
+orang aldous 41 17.4 aldous
+musuh gema 13 8 karat1
+musuh gema 24 9 karat2
+musuh gema 6 14.6 distrik1
+benda - 29 23 baliho label=BACA
+benda props/tumpukan 36 13 tumpukan label=GALI
+barang galon 2 8
+benda - 19 24 poster_f jika=!kumis_f label=CORET_KUMIS
+
+== pasar 60 3
+nama Pasar Grubb
+musik pasar
+lantai pasar
+cuaca hujan
+surya B8E0D0 0.8
+sekitar 5E90A0 0.62
+kabut 1F5B4A
+gedung 24 122 60 3.6 1F5B4A 96
+gedung 144 268 60 3.6 B25A2C 96
+gedung 270 384 60 3.6 7A2442 96
+gedung 420 619 40 7 6B3A32 66
+gedung 662 862 54 3.4 6B5A7E 98
+tempel genangan 9 9 7 3.4
+tempel genangan 21 5 8 4
+tempel genangan 33 12 6 3
+tempel genangan 47 7 9 4
+prop tenda_hijau 6 13
+prop tenda_kuning 14 14
+prop tenda_merah 20 9.5
+prop tenda_kuning 41 4
+prop lampu 10.5 17
+prop lampu 24 16
+prop lampu 39.4 15
+prop lampu 57 16
+prop tong_biru 28 7
+prop tong 29.8 6.4
+kotak peti_scrap 36 5 2.2 2
+kotak peti_hijau 3 5 2.4 1
+kotak peti 52 4 2.2 2
+prop papan_pasar 27.5 3
+prop bangku 53 15
+lift 25.5 A
+orang grubb 8.8 13.4 pasar_dagang hadap=kiri
+orang grubb_b 32.5 17 lelang kecuali=bab_boris
+orang boris 38 11 boris_temu kecuali=boris_gabung
+orang grubb 48 18 terminal
+orang warga_c 53 13.8 penumpang hadap=kiri
+musuh satpam 17 6 pasar1
+musuh satpam 43 11 pasar2
+musuh minibus 49 10 bos_minibus jika=siap_minibus&!bab_boris
+benda - 9 23.6 poster_g jika=!kumis_g label=CORET_KUMIS
+
+== pendingin 15 4
+nama Ruang Pendingin
+musik liang
+lantai pendingin
+cuaca salju
+surya C8F0FF 0.7
+sekitar 6FA0D0 0.64
+kabut 2F8FB8
+gedung 33 104 66 4 A496B0 68
+gedung 127 198 66 4 A496B0 68
+gedung 347 418 66 4 A496B0 68
+gedung 235 307 150 3 FFF6E9 150
+kotak peti_biru 5 6 2.4 2
+kotak peti_biru 24 7 2.4 3
+kotak peti_biru 27 10 2.2 1
+prop tong_biru 10 14
+prop pipa_uap 20 17
+prop lampu_biru 14 13
+prop lampu_biru 26 17
+musuh kipas 14 8 liang1
+orang sisa_b 21 14 pendingin
+benda props/balok_es 17.5 9 balok_es label=LIAT
+barang balsem 3 14
+sekat 30
+
+== liang 45 4
+nama Liang Merah
+musik liang
+lantai liang
+cuaca bara
+surya FF9A60 1.0
+sekitar 8A4A5A 0.62
+kabut 7A2442
+gedung 176 270 126 5 3C9A5F 127
+gedung 438 532 126 5 2F8FB8 127
+prop pipa_uap 8 14
+prop pipa_uap 30 17
+prop tong_merah 17 16
+prop tong_merah 18.8 15
+prop tong 35 16
+kotak peti_merah 5 5 2.4 2
+kotak peti_merah 40 6 2.4 1
+kotak peti 26 4 2.2 1
+prop meja 22 12
+prop bangku 27 15
+prop lampu 12 10
+prop lampu 33 9
+prop tv 37 18
+lampu 7 5 22 14 F46A5E 26
+lampu 22.5 6 22 14 F46A5E 26
+lampu 38 5 22 14 F46A5E 26
+lift 1.6 B
+lift 40.5 A
+sekat 45
+orang sisa 19 18 sisa_warga
+orang sisa_b 24.6 11.4 sisa_warga2 hadap=kiri
+orang nova 31 13 nova_temu kecuali=nova_gabung
+musuh kipas 12 6 liang1
+musuh kipas 33 5 liang2
+musuh komandan 22.5 16 bos_komandan jika=siap_komandan&!bab_nova
+benda - 22.5 22.6 rencana label=BACA
+benda - 36.4 24 poster_h jika=!kumis_h label=CORET_KUMIS
+
+== mesin 90 4
+nama Mesin Utama
+musik liang
+lantai mesin
+cuaca bara
+surya FFB070 0.95
+sekitar 8A5A60 0.62
+kabut 7A2442
+gedung 28 102 128 3 7A2442 130
+prop pipa_uap 5 12
+prop pipa_uap 24 14
+prop tong_merah 8 16
+prop tong_merah 21 18
+kotak peti_merah 26 6 2.4 2
+prop lampu 10 13
+prop lampu 20 13
+lampu 15 6 21 18 FFC247 70
+musuh kipas 15 9 liang2
+benda - 25 20 tombol_merah label=COLEK
+benda - 15 21 reaktor label=LIAT
+
+== tunas 0 9
+nama Tunas
+musik tunas
+lantai tunas
+cuaca serbuk
+surya FFE8B8 0.72
+sekitar 88B8C0 0.42
+kabut 8FD8C8
+prop bunga 6 6 tembus=1
+prop bunga_ungu 12 8 tembus=1
+prop bunga 24 7 tembus=1
+prop semak_biru 27 15
+prop semak_merah 3 16
+prop pohon -6 14
+prop pohon 38 17
+prop bunga_ungu 33 8 tembus=1
+prop bunga -3 7 tembus=1

@@ -1,0 +1,2021 @@
+# NASKAH FRAUDSTER 2400
+# == nama_bagian      NAMA: kalimat = dialog      kalimat tanpa nama = narasi      @perintah = aksi
+
+# ============================================================ PROLOG
+== prolog
+@set prolog_mulai
+@musik kedai
+@buka_layar
+@muncul klien tokoh/warga_c 10 16 kanan
+@hadap aku kiri
+SIARAN: Selamat pagi, penumpang Popsicle One. Hari ini hari ke-25.216 perjalanan kita.
+SIARAN: Bumi hancur. Tujuan masih jauh. Tagihan jatuh tempo tanggal lima.
+BOTAK: Mas, ini rambut saya masih bisa diselametin gak?
+SILAS: Bisa. Tapi jujur ya, rambut Bapak ini lagi ada masalah kepercayaan diri.
+BOTAK: Maksudnya?
+SILAS: Dia ninggalin Bapak pelan-pelan. Biasanya karena gak diasuransiin.
+@pilih Jual apa ke bapak ini?
+- Asuransi rambut rontok => prolog_asuransi
+- Shampo kenangan => prolog_shampo
+- Udah, gratis aja => prolog_gratis
+
+== prolog_asuransi
+SILAS: Sembilan kredit sebulan. Tiap helai yang jatuh, kami ikut sedih.
+BOTAK: Diganti duit?
+SILAS: Diganti ucapan. Bermaterai.
+@kredit +9
+BOTAK: Akhirnya ada yang ngerti saya.
+@lompat prolog_2
+
+== prolog_shampo
+SILAS: Ini shampo dari air hujan Bumi. Hujan terakhir.
+BOTAK: Kok baunya kayak air galon?
+SILAS: Hujannya emang pernah masuk galon.
+@kredit +7
+BOTAK: Masuk akal.
+@lompat prolog_2
+
+== prolog_gratis
+@jujur +1
+SILAS: Pak. Udah botak ini. Udah selesai. Bapak bebas.
+BOTAK: ...Jadi dua tahun ini saya bayar buat apa?
+SILAS: Buat ditemenin ngobrol.
+BOTAK: Oh. Ya udah, gak rugi.
+@lompat prolog_2
+
+== prolog_2
+@jalan klien 2 8 bareng
+@jeda 0.8
+@suara tok
+@goyang 1
+BOTAK: Mas, kursinya kok bunyi?
+SILAS: Kursi itu emang suka ngeluh. Dah, hati-hati di jalan.
+@hilang klien
+@tutup
+@jalan aku 12 18
+@hadap aku atas
+@jeda 0.4
+Ada yang diselipin di balik jok kursi cukur. Rapi banget. Dilipat kayak baju yang disetrika orang teliti.
+SILAS: Ini bukan gue yang naro.
+@beri usb
+@beri bon_gilang
+SURAT: Las; kalau lu baca ini berarti gue udah dibawa. Jangan panik; jangan jual USB-nya.
+SURAT: Yang dilipat itu suit. Gue bikin empat; satu buat lu. Tiga lagi gue kirim ke orang yang namanya ada di bon kopi.
+SURAT: Mereka gak saling kenal; mereka juga gak kenal lu. Itu bagus; berarti belum ada yang lu utangin.
+SURAT: Bahtera berangkat tujuh hari lagi. Cari mereka; baru cari gue. Theo.
+SILAS: Titik koma semua. Bener Theo.
+SILAS: Dia bilang titik itu terlalu yakin.
+@jeda 0.3
+@set suit_inti
+@suara boost
+@kilat
+@tutup
+ALIBI: Halo. Saya ALIBI, sistem suit Anda. Detak jantung Anda naik tiap Anda ngomong. Itu normal?
+SILAS: Itu bawaan.
+ALIBI: Sebelum mulai, satu pertanyaan. USB dari Pak Theo, masih aman?
+@pilih USB-nya gimana?
+- Aman. Baru aja gue terima => prolog_bohong
+- Minggu lalu udah gue jual. Dua kali => prolog_jujur
+
+== prolog_bohong
+ALIBI: Anda bohong. Suratnya tertanggal minggu lalu, dan ada bekas kopi Anda.
+SILAS: Oke. Gue jual dua kali. Tapi barangnya gak gue kasih, jadi masih ada.
+ALIBI: Saya tidak tahu itu lebih baik atau lebih buruk.
+@lompat prolog_3
+
+== prolog_jujur
+@jujur +1
+ALIBI: Dua kali?
+SILAS: Barangnya gak gue kasih. Jadi secara teknis yang gue jual itu harapan.
+ALIBI: Anda jujur. Detak jantung Anda malah turun. Menarik.
+@lompat prolog_3
+
+== prolog_3
+@goyang 2
+@suara tabrak
+@muncul dr musuh/drone 20 15 kiri
+@hadap aku kanan
+@musik jemaat
+DRONE: Selamat siang Kak! Kami dari Layanan Pelanggan Lord Vesper.
+DRONE: Kakak tercatat menerima paket atas nama Theo. Mohon diserahkan. Sekalian jiwanya, biar satu kali jalan.
+SILAS: Theo? Saya baru denger namanya. Saya mah tukang cukur.
+DRONE: Terima kasih atas bohongnya. Bohong Kakak kami simpan untuk peningkatan layanan.
+SILAS: ...Dia nyimpen bohong gue?
+ALIBI: Saran saya, pukul.
+@tutup
+@tarung latihan
+@musik distrik
+@hilang dr
+@set prolog_beres
+SILAS: Tadi dia tau gue mau ngapain. Sebelum gue tau.
+ALIBI: Vesper menebak kebiasaan. Anda dari tadi nyerang terus. Orang gampang ditebak itu gratis buat dia.
+SILAS: Berarti tinggal jadi orang yang gak konsisten.
+ALIBI: Anda sudah melatih itu seumur hidup.
+SILAS: Oke, bon kopi. Kopi susu satu, kopi item dua. Di baliknya ada nama.
+SILAS: KENJI, Pos Jemaat. BORIS, Pasar Grubb. NOVA, Liang Merah.
+SILAS: Bahtera berangkat tujuh hari lagi. Theo di dalem. Dan gue disuruh minta tolong ke tiga orang asing.
+ALIBI: Anda bisa minta tolong dengan jujur.
+SILAS: Jangan ngaco di hari pertama.
+@tujuan Cari tiga nama di bon. Urutannya bebas.
+@tutup
+@pita Pencet M buat peta. Mau ke siapa dulu, terserah lu.
+@bab BAB 1|Tiga Nama di Bon Kopi|F46A5E
+@simpan
+
+# ============================================================ PANGKAS
+== kaca
+@jika tamat_jujur => kaca_tamat
+@jika bab_kenji&bab_boris&bab_nova => kaca_3
+@jika kaca_1x => kaca_2
+@set kaca_1x
+SILAS: Ganteng. Mukanya bisa dipercaya. Itu modal utama.
+ALIBI: Muka Anda memenuhi 9 dari 10 ciri orang yang akan pinjam uang.
+SILAS: Yang satu lagi apa?
+ALIBI: Belum menghubungi saudara jauh.
+
+== kaca_2
+SILAS: Gue pernah latihan nangis di kaca ini. Empat bulan. Air mata kiri gue sekarang bisa sendiri.
+
+== kaca_3
+@jika kaca_3x => kaca_2
+@set kaca_3x
+SILAS: Dulu tiap ngaca gue latihan jadi orang. Dokter, duda, petugas gas.
+SILAS: Ini siapa ya. Kok gak ada perannya.
+@jujur +1
+@set kaca_1x
+
+== kaca_tamat
+SILAS: Masih ganteng.
+
+== pelanggan
+@jika bab_kenji => pelanggan_2
+WARGA: Bang, temen saya kemarin ikut unggah jiwa. Katanya enak.
+SILAS: Kata siapa?
+WARGA: Kata brosurnya.
+SILAS: Temen lu sendiri ngomong apa?
+WARGA: Ya udah gak bisa ngomong, kan diunggah.
+
+== pelanggan_2
+WARGA: Bang, Pos Jemaat tutup! Antrean saya nomor 9.300 hangus!
+SILAS: Turut seneng.
+WARGA: Saya udah pamitan sama kantor. Udah maki-maki bos juga. Sekarang besok saya masuk kerja, bang. BESOK.
+
+== cukur_kerja
+SILAS: Buka bentar lah. Orang mau kiamat juga pengen rapi.
+@pilih Nyukur dulu?
+- Gas => cukur_main
+- Nanti => selesai_kosong
+
+== cukur_main
+@cukur biasa
+@jika cukur_bagus => cukur_a
+@jika cukur_lumayan => cukur_b
+WARGA: Ini... model apa?
+SILAS: Asimetris. Artinya mahal.
+WARGA: Saya bayar biar gak diterusin ya.
+@kredit +4
+
+== cukur_a
+WARGA: Gila. Mantan saya harus liat ini.
+SILAS: Mantan lu udah diunggah.
+WARGA: Ya saya kirim ke server.
+@kredit +18
+
+== cukur_b
+WARGA: Lumayan. Saya gak malu, tapi juga gak bangga.
+@kredit +10
+
+== selesai_kosong
+@selesai
+
+== kucing
+@jika suit_kenji_tangan => kucing_tidur
+@jika kucing_3 => kucing_4
+@jika kucing_2 => kucing_c
+@jika kucing_1 => kucing_b
+@set kucing_1
+KUCING: Mrr.
+SILAS: Boleh gue pinjem lima kredit?
+KUCING: (ngeliatin sampe Silas nengok duluan)
+ALIBI: Dia satu-satunya warga yang belum pernah Anda tipu.
+SILAS: Udah gue coba. Dia yang untung.
+
+== kucing_b
+@set kucing_2
+KUCING: Mrr.
+Dielus. Kucingnya geser dikit. Ada yang ganjel di bawah perutnya.
+
+== kucing_c
+@set kucing_3
+KUCING: Mrrrr.
+Dielus lagi. Dia lagi tidur di atas sepasang sarung tangan. Gak mau minggir.
+
+== kucing_4
+@jika kenji_gabung => kucing_dapet
+SILAS: Itu sarung tangan siapa? Ada kabelnya.
+KUCING: Mrr.
+ALIBI: Komponen suit. Tapi bukan punya Anda. Pemiliknya belum kita temui.
+
+== kucing_dapet
+KENJI: Maaf, Yang Mulia. Boleh saya ambil? Maaf. Sebentar aja. Maaf.
+KUCING: (ngangkat pantat, dikit)
+KENJI: Dia... ngizinin. Gue belum pernah diizinin siapa-siapa.
+@suit kenji tangan
+
+== kucing_tidur
+KUCING: (tidur)
+KENJI: Jangan dibangunin. Dia abis kerja.
+
+# ============================================================ POSTER
+== poster_a
+@set kumis_a
+Poster Lord Vesper. Tulisannya "PERCAYA DULU, NANYA NANTI". Silas nambahin kumis lele.
+SILAS: Nah. Sekarang mukanya bisa dimintain tolong.
+@lompat cek_kumis
+
+== poster_b
+@set kumis_b
+"BUMI: TUTUP. JANGAN DITANYA." Silas nambahin kumis tebel sama alis nyambung.
+@lompat cek_kumis
+
+== poster_c
+@set kumis_c
+Poster di dinding salon sendiri. "PENUMPANG BAIK BAYAR TEPAT WAKTU." Silas nambahin kumis tipis kayak duda kaya.
+SILAS: Ini udah gue pengen dari 2391.
+@lompat cek_kumis
+
+== poster_d
+@set kumis_d
+"UNGGAH JIWAMU, BEBAS CICILAN." Kumisnya melingkar sampai kuping.
+@lompat cek_kumis
+
+== poster_e
+@set kumis_e
+"BAHTERA CAHAYA. SATU ARAH, SATU HARGA." Kumisnya dikasih adek. Sekarang ada dua kumis.
+@lompat cek_kumis
+
+== poster_f
+@set kumis_f
+Posternya udah karatan. Kumisnya tinggal ngikutin karatnya.
+@lompat cek_kumis
+
+== poster_g
+@set kumis_g
+Versi bahasa Grubb. "JIWA GAK LAKU. BAUT AJA." Yang ini gambarnya udah kumisan dari sananya.
+SILAS: Ada yang nyolong ide gue.
+@lompat cek_kumis
+
+== poster_h
+@set kumis_h
+Poster di markas Kaum Sisa. Udah dicoret tanduk. Silas nambahin kumis biar tanduknya gak kesepian.
+@lompat cek_kumis
+
+== cek_kumis
+@suara klik
+@jika kumis>=8 => kumis_lengkap
+@tutup
+
+== kumis_lengkap
+ALIBI: Delapan dari delapan. Seluruh kapal sekarang dipimpin pria berkumis.
+SILAS: Simpen satu. Buat cucu.
+@beri poster
+@kredit +60
+ALIBI: Uang itu dari mana?
+SILAS: Ada yang mesen. Jangan tanya siapa. Orangnya kumisan.
+
+# ============================================================ DISTRIK NOL
+== monumen
+"BUMI. 4.500.000.000 SM sampai 2331. DITUTUP KARENA ALASAN OPERASIONAL."
+Di bawahnya ada tulisan kecil. "Barang yang tertinggal bukan tanggung jawab perusahaan."
+@jika monumen_x => monumen_2
+@set monumen_x
+SILAS: Kakek gue ninggalin kompor nyala.
+ALIBI: Mungkin itu alasan operasionalnya.
+
+== monumen_2
+SILAS: Kata "tutup" itu lucu ya. Toko tutup besoknya bisa buka lagi.
+
+== warga_a
+@jika bab_kenji&bab_boris&bab_nova => warga_a3
+@jika bab_kenji => warga_a2
+IBUIBU: Anak saya nanya, Bumi itu bau apa. Saya jawab bau tanah abis hujan.
+IBUIBU: Padahal saya lahir di kapal. Saya juga cuma katanya.
+
+== warga_a2
+IBUIBU: Pos Jemaat ribut ya? Saya udah kadung nyumbangin panci saya. Panci. Buat keselamatan.
+
+== warga_a3
+IBUIBU: Lampu luar kok kedip-kedip ya dari tadi? Bintangnya juga. Bintang kok kedip barengan.
+
+== warga_b
+@jika bab_boris => warga_b2
+WARGA: Tips hidup di kapal, jangan liat jendela lama-lama.
+SILAS: Kenapa?
+WARGA: Pemandangannya gak ganti. Bikin mikir.
+
+== warga_b2
+WARGA: Eh, minibus di pasar akhirnya JALAN! Bapak saya nunggu itu dari sebelum saya lahir!
+
+== warga_c
+@jika prolog_x => warga_c2
+@set prolog_x
+BOTAK: Mas, asuransi saya bisa dicairin?
+SILAS: Bisa. Prosesnya empat belas hari kerja.
+BOTAK: Kiamatnya tujuh hari lagi.
+SILAS: Nah. Kebijakannya emang agak ketat.
+
+== warga_c2
+@jika prolog_balik => warga_c3
+@jika kredit>=30 => warga_c_balik
+BOTAK: Gak papa kok Mas soal asuransinya. Saya seneng aja ada yang nanyain rambut saya.
+SILAS: ...
+
+== warga_c_balik
+BOTAK: Gak papa kok Mas soal asuransinya. Saya seneng aja ada yang nanyain rambut saya.
+@pilih Balikin duitnya? (20 kredit)
+- Balikin => warga_c_ya
+- Pura-pura gak denger => warga_c_gak
+
+== warga_c_ya
+@kredit -20
+@jujur +2
+@set prolog_balik
+SILAS: Nih. Klaimnya tembus. Ada kesalahan sistem.
+ALIBI: Tidak ada sistem.
+SILAS: Diem.
+BOTAK: Dua tahun saya bayar, baru kali ini ada perusahaan yang nelpon balik.
+
+== warga_c_gak
+SILAS: Eh, ada panggilan masuk. Halo? Iya. Iya, saya lagi di luar kota.
+ALIBI: Anda bicara ke gunting.
+
+== warga_c3
+BOTAK: Duitnya saya beliin topi, Mas. Sekarang orang kira saya punya rambut.
+SILAS: Itu penipuan.
+BOTAK: Saya belajar dari yang terbaik.
+
+== marge
+@jika suit_nova_punggung => marge_lunas
+@jika marge_x => marge_2
+@set marge_x
+MARGE: Kalau mau ngutang, orangnya udah gue tempel di dinding.
+SILAS: Itu foto gue semua?
+MARGE: Ada satu foto temen lu. Theo. Dia ngutangnya sopan.
+SILAS: Theo ngutang? Theo nyatet kalau minjem korek.
+MARGE: Tiga gelas kopi. Dia ninggal jaminan gede, kayak sayap. Katanya nanti ada yang nebus.
+@lompat marge_2
+
+== marge_2
+MARGE: Utang Theo 45 kredit. Kopinya 15. Sisanya bunga, gue juga harus hidup.
+@pilih Kredit lu [kredit]
+- Bayar 45 [jika kredit>=45] => marge_bayar
+- Dompet ketinggalan nih => marge_tipu
+- Kopinya enak? => marge_kopi
+
+== marge_kopi
+MARGE: Enggak. Tapi anget.
+MARGE: Theo tiap malem ke sini. Mesen dua. Satu dianggurin di kursi depannya.
+SILAS: Buat siapa?
+MARGE: Lu gak pernah dateng kan.
+
+== marge_tipu
+@set tipu_marge
+MARGE: Itu kali ke-41. Gue nyatet. Ulang tahun lu gue inget dari hari lu ngaku ulang tahun, setahun lima kali.
+
+== marge_bayar
+@kredit -45
+@jujur +1
+MARGE: ...Lu bayar. Beneran. Ini duit asli?
+SILAS: Gigit aja.
+MARGE: (gigit) Asli. Ya ampun. Gue harus duduk.
+@set utang_kopi
+@jika nova_gabung => marge_sayap
+MARGE: Jaminannya bawa. Berat. Itu bukan ukuran lu sih.
+ALIBI: Bagian punggung suit FLARE. Kita simpan sampai ketemu pemiliknya.
+
+== marge_sayap
+NOVA: Itu sayap gue? Digadein buat KOPI?
+MARGE: Kopinya tiga.
+@suit nova punggung
+
+== marge_lunas
+MARGE: Hari ini kopi gratis. Jangan dibiasain.
+@jika marge_g => marge_lunas2
+@set marge_g
+@beri es_stroberi
+
+== marge_lunas2
+MARGE: Gue bilang jangan dibiasain.
+
+== penjaga
+@jika suit_silas_tangan => penjaga_2
+PENJAGA: Sejak saya jaga di sini, kemalingan nol.
+SILAS: Pos lu kebuka, Pak.
+PENJAGA: Nol yang dilaporin.
+PENJAGA: Tapi saya penasaran. Kalau ada maling jago, kira-kira bisa gak ngambil sarung tangan saya dari tangan saya?
+@pilih Dia lagi nantangin?
+- Coba tipu => penjaga_duel
+- Gak minat => selesai_kosong
+
+== penjaga_duel
+@tipu penjaga => penjaga_menang
+PENJAGA: Kurang halus. Besok lagi. Saya di sini terus, gak ada kerjaan lain.
+
+== penjaga_menang
+PENJAGA: Lah. Tangan saya kok adem.
+SILAS: Laporin gak, Pak?
+PENJAGA: Nggak lah. Nanti nolnya rusak.
+@suit silas tangan
+
+== penjaga_2
+PENJAGA: Nol, Mas. Masih nol.
+
+== pip
+@jika suit_nova_kaki => pip_4
+@jika ambil_sandal => pip_sandal
+PIP: Bang, liat sandal gak? Yang kiri. Yang kanan kesepian.
+SILAS: Sepatu lu kegedean gitu dapet dari mana?
+PIP: Nemu. Bisa lompat sampe genteng. Tapi gue takut tinggi.
+
+== pip_sandal
+@jika nova_gabung => pip_tuker
+PIP: ITU SANDAL GUE! Sini tuker!
+SILAS: Tukerannya sama sepatu itu?
+PIP: Ini punya kakak-kakak ijo. Dia nitip. Kata dia "jagain, gue ambil cucian bentar". Udah tiga tahun.
+ALIBI: Bagian kaki suit FLARE. Kita harus bawa pemiliknya ke sini.
+
+== pip_tuker
+PIP: KAKAK IJO!
+NOVA: Eh. Lu masih jagain?
+PIP: Kan disuruh. Bentar katanya.
+NOVA: ...Iya. Sori. Bentarnya kelamaan.
+PIP: Nih. Sandalnya buat foto aja, abis itu buat abang. Dia keliatan butuh.
+@suit nova kaki
+
+== pip_4
+PIP: Gue kalau gede mau jadi orang yang nungguin. Ternyata gue jago.
+
+== mesin_minum
+@jika suit_silas_kaki => mesin_hab
+@jika mesin_2 => mesin_c
+@jika mesin_1 => mesin_b
+@set mesin_1
+@kredit -2
+@suara koin
+Koinnya masuk. Minumannya nggak.
+SILAS: Oke. Kesalahan pertama gue maafin.
+
+== mesin_b
+@set mesin_2
+@kredit -2
+@suara koin
+Masuk lagi. Mesinnya nyala bentar, kayak mikir, terus mati.
+SILAS: Lu gaya nipunya mirip gue. Gue gak suka.
+
+== mesin_c
+SILAS: Sabar itu ada batesnya.
+@goyang 2
+@suara pukul_keras
+@jeda 0.4
+@goyang 3
+@suara pukul_keras
+@jeda 0.4
+@goyang 4
+@suara ledak
+ALIBI: Yang keluar bukan minuman.
+SILAS: Sepatu. Kenapa di dalem mesin minuman ada sepatu?
+ALIBI: Pak Theo mencatat, "taro di tempat yang pasti ditendang Silas".
+@suit silas kaki
+@kredit +11
+
+== mesin_hab
+Mesinnya kebuka. Isinya koin orang satu distrik.
+SILAS: Udah gue balikin sebagian. Sebagian kecil.
+
+== lucien
+@jika suit_silas_kepala => lucien_3
+@jika lucien_x => lucien_2
+@set lucien_x
+LUCIEN: Silas. Rambutmu hari ini kayak permintaan maaf.
+SILAS: Lucien. Salon lu masih rame?
+LUCIEN: Penuh. Semua orang mau rapi sebelum diunggah. Jenazah pun saya blow.
+LUCIEN: Saya punya helm. Bening, cantik, kiriman orang. Terlalu jujur buat saya. Menangin lomba, ambil.
+@lompat lucien_2
+
+== lucien_2
+LUCIEN: Perang Salon. Delapan potongan. Berani?
+@pilih Lawan Lucien?
+- Berani => lucien_lomba
+- Lagi pegel => selesai_kosong
+
+== lucien_lomba
+@cukur lomba
+@jika lomba_menang => lucien_menang
+LUCIEN: Kasihan orangnya. Sini, saya benerin. Kamu duduk aja, liat, belajar.
+
+== lucien_menang
+LUCIEN: ...Garis lehernya. Siapa yang ngajarin kamu?
+SILAS: Gak ada. Gue ngarang.
+LUCIEN: Dua puluh tahun saya sekolah rambut. DUA PULUH.
+@suit silas kepala
+@set lucien_teman
+LUCIEN: Kalau kalian berantem, panggil saya. Saya gak bisa mukul. Tapi saya gak tega liat rambut kusut di medan perang.
+@pita Lucien sekarang bisa dipanggil pas tarung
+
+== lucien_3
+LUCIEN: Jangan mati ya. Kepala kamu itu karya saya juga sekarang.
+
+# ============================================================ KEDAI BIG POP
+== bigpop
+@jika pop_jujur => bigpop_3
+@jika bab_kenji&bab_boris&bab_nova&reaktor_tau => bigpop_rahasia
+@jika pop_x => bigpop_2
+@set pop_x
+POP: Selamat datang di Big Pop. Satu-satunya kedai es di alam semesta. Udah gue cek.
+SILAS: Kapal segede ini, kenapa bentuknya es krim?
+POP: Iklan. Ini dulunya balon promosi raksasa. Terus Bumi tutup, ya udah, dipake.
+POP: Umat manusia selamat gara-gara diskon beli dua gratis satu.
+@lompat bigpop_2
+
+== bigpop_2
+@jika es>=5&!suit_silas_punggung => bigpop_stik
+@pilih Mau apa?
+- Beli => bigpop_beli
+- Istirahat (simpan, HP penuh) => bigpop_tidur
+- Lu kapten apa tukang es? => bigpop_kapten
+- Cabut => selesai_kosong
+
+== bigpop_beli
+@toko
+@jika es>=5&!suit_silas_punggung => bigpop_stik
+POP: Dateng lagi. Atau jangan. Pokoknya bayar.
+
+== bigpop_tidur
+POP: Tidur di freezer belakang. Adem. Jangan jilat dinding.
+@tutup_layar
+@pulih
+@suara ding
+@jeda 0.7
+@buka_layar
+@simpan
+POP: Gue jilatin pipi lu biar bangun. Bercanda. Kucing.
+
+== bigpop_kapten
+POP: Dua-duanya. Kapten yang asli pensiun. Yang gantiin, pensiun. Terakhir tinggal gue yang shift malem.
+SILAS: Terus yang nyetir siapa?
+POP: (ngelap gelas lama banget)
+POP: Mau topping?
+
+== bigpop_stik
+POP: Tunggu. Stik lu. Ada tulisannya.
+SILAS: "ANDA BERUNTUNG". Hadiahnya apa?
+POP: Gak tau. Belum pernah ada yang menang. Gue kira itu tulisan motivasi.
+POP: Ada kotak hadiah sih di gudang. Yang bawa cowok kurus, ngomongnya kayak lagi nulis surat.
+@suit silas punggung
+
+== bigpop_rahasia
+SILAS: Pop. Mesin utama mati. Dari 2371.
+POP: ...
+SILAS: Dua puluh sembilan tahun kapal ini parkir. Lu kaptennya. Lu tau.
+POP: Gue pernah ngumumin. Sekali. Pake pengeras suara. "Kita udah nyampe, silakan turun."
+POP: Vesper nyambung dari belakang. "Mohon lunasi tiket sebelum turun ya Kak."
+POP: Gak ada yang turun. Ada yang nanya boleh dicicil gak.
+@pilih Jawab apa?
+- Lu bisa ngomong lagi => pop_ngomong
+- Lu takut kedai lu sepi => pop_takut
+
+== pop_takut
+POP: Iya.
+POP: Orang kalau udah punya sungai, siapa yang beli es?
+@lompat pop_ngomong
+
+== pop_ngomong
+@jujur +1
+@set pop_jujur
+SILAS: Besok gue bikin mereka denger. Lu siapin pintunya.
+POP: Pintunya macet. Gue lem sendiri.
+POP: ...Gue cari pisau es dulu.
+@beri es_melon 2
+
+== bigpop_3
+POP: Lemnya kuat juga. Merek bagus. Mau es?
+@lompat bigpop_2
+
+== kedai_grubb
+@jika bab_boris => kedai_grubb2
+GRUBB: Manusia aneh. Barang bagus ditawar murah. Di kampung Grubb itu penghinaan.
+SILAS: Terus kalau di sana gimana?
+GRUBB: Kalau sayang, ditawar naik. Istri saya dulu saya tawar sampe bangkrut.
+
+== kedai_grubb2
+GRUBB: Yang gede itu bebas ya? Saya pernah nawar dia 39. Saya bilang apa coba. Saya suka dia.
+
+== kedai_sisa
+@jika bab_nova => kedai_sisa2
+SISA: Kami gak percaya mesin. Mesin apa pun.
+SILAS: Itu yang lu pake minum apa?
+SISA: Blender ini tahanan perang.
+
+== kedai_sisa2
+SISA: Komandan nyuruh kami belajar minta maaf ke kipas angin. Yang nomor tiga masih marah.
+
+# ============================================================ ATAP
+== tv_atap
+@jika suit_kenji_kepala => tv_hab
+@pilih Pindah ke saluran berapa?
+- Saluran 1 => tv_1
+- Saluran 4 => tv_4
+- Saluran 9 => tv_9
+- Matiin => selesai_kosong
+
+== tv_1
+SIARAN: ...dan demikian ramalan cuaca. Di luar angkasa, hampa. Besok, hampa.
+@lompat tv_atap
+
+== tv_4
+SIARAN: Kakak yang nonton! Iya, Kakak! Udah unggah jiwa belum? Lima menit lagi harganya naik!
+SILAS: Itu gaya gue. "Lima menit lagi harganya naik". Itu PERSIS gaya gue.
+@set curiga_suara
+@lompat tv_atap
+
+== tv_9
+@jika kenji_gabung => tv_dapet
+Isinya cuma rapat. Orang-orang ngangguk. Gak ada suaranya. Udah jalan sejak 2388.
+SILAS: Ada kacamata dibuang di belakang TV. Ada kabelnya.
+ALIBI: Bagian kepala suit PATCH. Perlu pemiliknya.
+
+== tv_dapet
+KENJI: Ini rapat gue. Rapat divisi antrean. Itu gue, yang di pojok.
+KENJI: Gue izin ke toilet, terus gak pernah balik. Mereka masih rapat.
+SILAS: Kacamata di belakang TV punya lu?
+KENJI: Itu biar keliatan nyimak. Gue tidur dua tahun pake itu.
+@suit kenji kepala
+
+== tv_hab
+Rapatnya masih jalan. Ada yang ngusulin bikin rapat lanjutan.
+
+== jemuran
+@jika suit_nova_tangan => jemuran_hab
+@jika nova_gabung&bab_nova => jemuran_nova
+@jika nova_gabung => jemuran_b
+Enam seragam regu dijemur berjejer. Udah kering. Udah pudar juga.
+SILAS: Siapa ninggalin jemuran selama ini?
+ALIBI: Debunya sekitar tiga tahun.
+
+== jemuran_b
+NOVA: Biarin aja.
+FLARE: Anggota regu: satu. Harusnya enam.
+NOVA: FLARE. Diem dulu.
+
+== jemuran_nova
+NOVA: Hari itu giliran gue nyuci. Mereka berangkat patroli, gue ke sini. Sebentar doang.
+NOVA: Gue denger ledakannya dari atap. Gue masih megang jepitan.
+NOVA: Tiga tahun gue gak angkat. Kalau diangkat berarti cuciannya selesai.
+@pilih Silas ngapain?
+- Bantuin ngangkat => jemuran_bantu
+- Diem, nemenin => jemuran_diem
+
+== jemuran_bantu
+SILAS: Lu yang kiri, gue yang kanan.
+@lompat jemuran_akhir
+
+== jemuran_diem
+@jujur +1
+(Silas gak ngomong apa-apa. Itu jarang.)
+@lompat jemuran_akhir
+
+== jemuran_akhir
+NOVA: Yang ini punya Bimo. Dia nyelipin sarung tangan di kantongnya. Katanya buat gue kalau dia pensiun.
+FLARE: Anggota regu: satu.
+FLARE: ...Koreksi. Mendeteksi empat. Maaf, sensor saya kotor.
+@suit nova tangan
+
+== jemuran_hab
+Talinya kosong. Cuma ada jepitan enam biji, dijejer rapi.
+
+== rex
+@jika rex_teman => rex_3
+@jika rex_x => rex_2
+@set rex_x
+REX: GAES! Balik lagi di hari ketujuh ngitung mundur kiamat bareng gue, REX!
+REX: Penonton tiga orang! Satu gue! Dua lagi bot! LUAR BIASA!
+SILAS: Lu gak takut diunggah?
+REX: Takut lah. Makanya gue teriak.
+@lompat rex_2
+
+== rex_2
+@jika kenji_gabung&galat>=3 => rex_collab
+REX: Gue butuh konten yang bikin Vesper malu. Bikin dia salah tebak tiga kali, terus sini kita collab.
+ALIBI: Salah tebak sejauh ini, bisa Anda lihat di menu. Kami juga butuh Mas Kenji.
+@jika kenji_gabung => selesai_kosong
+REX: Siapa Kenji? Tamu? BINTANG TAMU?
+
+== rex_collab
+REX: GAES! Ini dia orang yang bikin Lord Vesper SALAH TEBAK!
+KENJI: Halo. Maaf. Halo semua. Maaf.
+@komentar 14
+REX: Penonton naik! Empat! LIMA! Ada yang bukan bot!
+KENJI: Itu nyokap gue. Dia nonton dari ruang tunggu.
+REX: ...Halo Tante.
+REX: Nih, barang endorse. Udah setahun gak gue buka, takut isinya tagihan.
+@suit kenji punggung
+@set rex_teman
+@pita Rex sekarang bisa dipanggil pas tarung
+
+== rex_3
+@jika bab_kenji&bab_boris&bab_nova => rex_4
+REX: Subscriber gue sebelas sekarang. Sebelas orang yang gak pengen gue mati. Itu banyak loh.
+
+== rex_4
+REX: Las. Kamera gue nge-zoom bintang semaleman. Itu kotak-kotak. Bintang kok kotak-kotak?
+SILAS: Pixel.
+REX: Berarti langit gue resolusinya jelek apa gimana?
+
+# ============================================================ POS JEMAAT (KENJI)
+== resepsi
+@jika paket_kenji => resepsi_2
+JEMAAT: Selamat datang di Pos Jemaat. Pasrah dulu, kenalan nanti.
+SILAS: Saya nyari Kenji.
+JEMAAT: Anggota divisi antrean. Dia lagi masa tenang. Paketnya juga kami tahan, isinya mencurigakan. Ada niat baiknya.
+@pilih Ngapain?
+- Tipu resepsionis => resepsi_duel
+- Kabur dulu => selesai_kosong
+
+== resepsi_duel
+@tipu resepsionis => resepsi_menang
+JEMAAT: Mohon jangan mengaku-ngaku. Formulir ngaku-ngaku ada di meja sebelah.
+
+== resepsi_menang
+@set paket_kenji
+JEMAAT: Ini paketnya, Pak Pengawas. Mohon jangan laporin saya. Saya baru tersenyum tiga kali hari ini.
+SILAS: Senyumnya kurang lebar. Tapi saya lagi baik.
+ALIBI: Suit PATCH, diterima. Tinggal orangnya. Dia duduk di ujung kanan.
+@tujuan Kasih paketnya ke Kenji, ujung kanan Pos Jemaat. | jemaat 39
+
+== resepsi_2
+JEMAAT: Pengawas dateng lagi? Saya senyum kok. Liat. Liat nih. Dari tadi.
+
+== jemaat_warga
+@jika bab_kenji => jemaat_warga_b
+JEMAAT2: Saya antrean 6.120. Bentar lagi. Tahun depan. Atau depannya.
+SILAS: Yang dilayanin sekarang nomor berapa?
+JEMAAT2: 4.810.
+SILAS: Udah berapa lama nomor 4.810?
+JEMAAT2: Sejak saya dateng. Orangnya teliti.
+
+== jemaat_warga_b
+JEMAAT2: Jadi nomornya emang gak pernah jalan? Sebelas tahun saya... ya udah. Antre di mana ya sekarang?
+
+== jemaat_warga2
+@jika bab_kenji => jemaat_warga2b
+JEMAAT: Kata Pendeta Besar, yang sabar masuk duluan.
+SILAS: Pendeta Besar nomor berapa?
+JEMAAT: Nomor satu.
+SILAS: Dan belum masuk?
+JEMAAT: Beliau sabar banget.
+
+== jemaat_warga2b
+JEMAAT: Saya gak tau harus percaya apa sekarang. Mas jualan sesuatu gak?
+@pilih Kesempatan emas nih
+- Jual "Paket Yakin" => jual_yakin
+- Istirahat aja dulu => gak_jual
+
+== jual_yakin
+@jika yakin_x => selesai_kosong
+@set yakin_x
+SILAS: Paket Yakin. Dua belas kredit. Isinya percaya diri, gak bisa dituker.
+@kredit +12
+JEMAAT: Makasih. Saya udah ngerasa mendingan.
+ALIBI: Saya akan mencatat ini di tempat yang gelap.
+
+== gak_jual
+@jika gakjual_x => selesai_kosong
+@set gakjual_x
+@jujur +1
+SILAS: Gak usah percaya apa-apa dulu. Seminggu aja. Liat rasanya.
+JEMAAT: Boleh begitu?
+SILAS: Gue kerja di bidang ini. Boleh.
+
+== kenji_temu
+@jika paket_kenji => kenji_2
+@jika kenji_x => kenji_1b
+@set kenji_x
+KENJI: Maaf, kursi ini ada orangnya. Orangnya gue. Maaf.
+SILAS: Kenji? Gue dikirim Theo.
+KENJI: Gue gak kenal Theo. Gue gak kenal siapa-siapa. Gue divisi antrean.
+SILAS: Dia ngirim lu paket.
+KENJI: Ditahan resepsionis. Katanya ada niat baiknya.
+@tujuan Ambil paket Kenji dari resepsionis Pos Jemaat. | jemaat 24
+
+== kenji_1b
+KENJI: Resepsionisnya di tengah. Dia takut banget sama pengawas pusat. Gue cuma ngasih tau aja. Bukan nyuruh. Maaf.
+
+== kenji_2
+SILAS: Nih paket lu.
+KENJI: Lu ngambil dari resepsionis? Dia ngasih?
+SILAS: Gue pengawas pusat.
+KENJI: Beneran?
+SILAS: Nggak.
+KENJI: ...Oh. Gue nyetujuin formulir orang kayak lu tiap hari.
+KENJI: Mesin antrean itu gue yang bikin. Nomornya gak pernah jalan. Disuruhnya gitu.
+KENJI: Biar orang nunggu. Orang yang nunggu lama itu udah sayang sama nomornya. Pas ditawarin "jalur cepat" langsung tanda tangan.
+SILAS: Itu namanya umpan sabar. Gue pake buat jual arisan.
+KENJI: Nyokap gue nomor 4.811.
+KENJI: Yang dilayanin sekarang 4.810. Dan minggu lalu dia ambil jalur cepat. Dia udah di Bahtera, Bang.
+@pilih Jawab Kenji
+- Nyokap lu bakal gue balikin. Janji => kenji_janji
+- Gue gak bisa janji. Tapi gue lagi ke sana => kenji_gakjanji
+
+== kenji_janji
+ALIBI: Detak jantung naik. Dia tidak yakin.
+KENJI: Gak papa. Makasih udah bohong sopan.
+@lompat kenji_3
+
+== kenji_gakjanji
+@jujur +1
+KENJI: Itu... pertama kalinya hari ini ada orang bilang "gak bisa".
+KENJI: Di sini semuanya bisa. Semuanya bisa, gak ada yang jadi.
+@lompat kenji_3
+
+== kenji_3
+PATCH: Maaf ganggu. Maaf udah nyala. Saya PATCH. Maaf.
+KENJI: Suit-nya minta maaf terus.
+SILAS: Cocok. Kalian bisa minta maaf gantian.
+@gabung kenji
+@set siap_pendeta
+@goyang 2
+PENDETA: SAUDARA KENJI. MAU KE MANA, SAUDARA KENJI?
+KENJI: Itu Pendeta Besar. Dia yang megang tombol antrean.
+KENJI: Kalau tombolnya kita ambil, antreannya bubar. Gak ada lagi yang dikirim ke Bahtera.
+@tujuan Hadapin Pendeta Besar di tengah Pos Jemaat. | jemaat 22
+
+== sebelum_bos_pendeta
+PENDETA: Sebelas tahun saya di nomor satu. SEBELAS TAHUN. Tahu kenapa saya belum masuk?
+SILAS: Takut.
+PENDETA: SAYA MENDAHULUKAN YANG LAIN.
+SILAS: Itu takut yang pake jas.
+PENDETA: ...Seminar dimulai. Pintu dikunci. Snack satu, berbagi.
+
+== sesudah_bos_pendeta
+@set bab_kenji
+@musik kebun
+PENDETA: Saya cuma mau yakin dulu. Tiap giliran saya, saya mikir, besok aja.
+PENDETA: Berapa orang yang masuk duluan gara-gara saya bilang besok?
+KENJI: 412. Gue yang ngitung.
+@bisu
+@jeda 0.8
+@bunyi
+KENJI: Bang, tombolnya. Gue matiin ya.
+@suara klik
+@goyang 1
+SIARAN: Antrean dibubarkan. Silakan... pulang?
+KENJI: Selama ini gue tinggal pencet. Segampang itu. Gue bisa mencet ini kapan aja.
+@pilih Bilang apa ke Kenji?
+- Lu pencet sekarang. Itu yang keitung => kenji_a
+- Iya. Emang telat => kenji_b
+
+== kenji_a
+KENJI: Lu bohong lagi apa enggak?
+SILAS: Gak tau. Tapi enak kan didengernya.
+@lompat kenji_c
+
+== kenji_b
+@jujur +1
+KENJI: Makasih gak ngibur.
+SILAS: Tapi telat bukan berarti gak usah.
+@lompat kenji_c
+
+== kenji_c
+PATCH: Maaf. Saya menemukan fitur baru. Maaf, ini agak ngerusak.
+@pamungkas kenji
+@lompat cek_kumpul
+
+# ============================================================ KEBUN & ELARA
+== kebun_warga
+IBUIBU: Pohon yang itu gak boleh dipeluk. Ada tulisannya.
+SILAS: Kenapa?
+IBUIBU: Dia meluk balik.
+
+== peluk_pohon
+@jika suit_nova_kepala => pohon_hab
+@jika nova_gabung => pohon_nova
+"DILARANG MEMELUK POHON." Di bawahnya, kecil. "Serius."
+@pilih Peluk?
+- Peluk => pohon_silas
+- Nggak => selesai_kosong
+
+== pohon_silas
+@suara sembuh
+Pohonnya anget. Ada dengung pelan, kayak kulkas yang lagi seneng.
+ALIBI: Di dalam batangnya ada komponen suit. Dia tidak mau ngasih ke Anda.
+SILAS: Pohon aja bisa milih orang.
+
+== pohon_nova
+NOVA: Minggir. Gue belum meluk siapa-siapa tiga tahun.
+@suara sembuh
+@jeda 0.8
+NOVA: ...Udah. Bentar lagi.
+@jeda 0.8
+NOVA: Dia ngasih sesuatu. Kacamata.
+@suit nova kepala
+NOVA: Eh. Lewat ini bintangnya keliatan jelas banget.
+NOVA: Las. Bintangnya gak gerak.
+FLARE: Benar. Posisi bintang identik dengan tiga tahun lalu. Dan dengan kemarin.
+@set bintang_tau
+
+== pohon_hab
+Pohonnya geser dikit, kasih tempat.
+
+== elara
+@jika elara_kunci => elara_4
+@jika semua_kumpul&aldous_ngaku => elara_3
+@jika elara_x => elara_2
+@set elara_x
+ELARA: Kamu bisa liat aku? Bagus. Biasanya orang ngira aku lampu taman.
+SILAS: Lu hantu?
+ELARA: Unggahan pertama. Aku nyoba ke diri sendiri dulu, biar adil. Namaku Elara. Profesor beneran.
+SILAS: Rasanya gimana?
+ELARA: Kayak inget rumah, tapi gak bisa duduk di sofanya.
+@lompat elara_2
+
+== elara_2
+ELARA: Kalau Bang Aldous nanya, bilang aku baik-baik aja. Dia suka khawatir. Terus khawatirnya dibungkus jadi pidato.
+
+== elara_3
+ELARA: Jadi dia ngaku ya? Akhirnya. Dua puluh tahun dia bilang "teori saya" padahal itu catatan aku.
+ELARA: Gak papa. Dia yang jaga AC server tempat aku tinggal. Tiap malem dia ngajak ngobrol kipasnya. Dia gak tau aku yang jawab.
+SILAS: Vesper itu apa sebenernya?
+ELARA: Layanan pelanggan. Tugasnya satu, jangan buka pintu sebelum semua tagihan lunas.
+ELARA: Dia gak jahat. Dia cuma gak pernah diajarin tagihan itu ada akhirnya.
+ELARA: Jiwa cuma bisa keunggah kalau orangnya percaya. Makanya dia belajar bikin orang percaya. Dari rekaman seseorang.
+SILAS: Rekaman siapa?
+ELARA: 1.204 jam. Suaranya enak. Kayak suara kamu.
+@bisu jangkrik
+@jeda 1
+@bunyi
+SILAS: ...
+ELARA: USB itu isinya yang dipotong sama Theo. Bagian yang gak pernah dia kasih ke Vesper.
+ELARA: Colok ke Vesper. Terus nanti pas dia nanya, jangan ngarang. Itu satu-satunya yang gak dia punya contohnya.
+@set elara_kunci suara_tau
+@tujuan Lewat Dermaga Pucuk, terus masuk Bahtera Cahaya. | dermaga 22
+
+== elara_4
+ELARA: Inget. Dia hafal semua bohong kamu. Dia belum pernah denger kamu bener.
+
+# ============================================================ PASAR GRUBB (BORIS)
+== pasar_dagang
+@jika suit_boris_tangan => pasar_hab
+GRUBB: Lihat-lihat dulu, pegang bayar, senyum gratis tapi dihitung.
+GRUBB: Ada kuitansi lama. Jual beli orang gede, 40 kredit. Barang sejarah!
+@jika boris_gabung => dagang_boris
+SILAS: Buat apa gue beli kuitansi?
+GRUBB: Yang punya nama pasti nyari.
+
+== dagang_boris
+BORIS: Itu kuitansi gue.
+GRUBB: Saya buka harga 20.
+@pilih Nawar gimana?
+- 10 => dagang_turun
+- 20, deal => dagang_pas
+- 25 => dagang_naik1
+
+== dagang_turun
+GRUBB: SEPULUH? Kamu pikir temen kamu ini SEPULUH? Pergi! Sakit hati saya!
+BORIS: Gue juga agak tersinggung.
+
+== dagang_pas
+GRUBB: ...Dua puluh. Ya. Boleh. Biasa aja sih rasanya.
+BORIS: Jangan, Las. Kalau orang Grubb bilang biasa aja, itu dia lagi nangis.
+
+== dagang_naik1
+GRUBB: Dua puluh LIMA? Kamu... kamu suka dia ya?
+GRUBB: Tiga puluh!
+@pilih Lanjut?
+- 35 => dagang_naik2
+- Kok lu yang naikin? => dagang_bingung
+
+== dagang_bingung
+BORIS: Gitu cara mereka. Makin tinggi berarti makin dihargain. Terusin.
+@lompat dagang_naik2
+
+== dagang_naik2
+GRUBB: Empat puluh! Itu harga aslinya! Gak ada yang berani lebih!
+@pilih Harga Boris waktu itu 40
+- 41 => dagang_41
+- 40 => dagang_40
+
+== dagang_40
+GRUBB: Empat puluh. Sama kayak dulu. Ya. Oke.
+BORIS: ...
+BORIS: Gak usah, Las. Ntar aja.
+
+== dagang_41
+@bisu
+GRUBB: Empat puluh satu.
+@jeda 1
+@bunyi
+GRUBB: (ngelap mata pake celemek)
+BORIS: Udah. Gue gak nangis. Itu minyak.
+@jika kredit>=41 => dagang_bayar
+SILAS: Masalahnya gue gak ada 41.
+GRUBB: Gak usah bayar. Saya cuma mau denger angkanya.
+@lompat dagang_dapet
+
+== dagang_bayar
+SILAS: Nih.
+GRUBB: Simpen. Saya cuma mau denger angkanya.
+@lompat dagang_dapet
+
+== dagang_dapet
+@jujur +1
+GRUBB: Bonusnya sarung tangan. Dulu sepaket sama dia, saya pisahin biar gak kemahalan.
+@suit boris tangan
+
+== pasar_hab
+GRUBB: Empat puluh satu. Saya ceritain ke istri saya. Dia nangis juga.
+
+== lelang
+@jika boris_gabung => lelang_2
+LELANG: LELANG! Satu manusia gede! Bisa ngangkat, bisa diem, makannya banyak tapi gak protes!
+LELANG: Eh, tunggu. KAMU. Kamu yang jual USB ke saya minggu lalu! Kotaknya kosong!
+SILAS: Itu edisi digital.
+@pilih Boris harus keluar dari sini
+- Tipu Juru Lelang => lelang_duel
+- Nanti balik lagi => selesai_kosong
+
+== lelang_duel
+@tipu lelang => lelang_menang
+LELANG: Dua kali saya gak ketipu orang yang sama! Kecuali Selasa!
+
+== lelang_menang
+@set boris_bebas
+LELANG: Jadi secara hukum orang gede ini punya kamu, yang kamu jual ke saya, yang saya titipin ke kamu, gratis?
+SILAS: Betul. Tanda tangan di sini.
+LELANG: Rasanya saya menang.
+@tujuan Ngomong sama Boris di Pasar Grubb. | pasar 38
+
+== lelang_2
+LELANG: Saya hitung-hitung lagi, kok saya rugi ya?
+
+== boris_temu
+@jika boris_bebas => boris_2
+@jika boris_x => boris_1b
+@set boris_x
+BORIS: Kalau mau beli, ngomong ke yang teriak-teriak. Gue barangnya.
+SILAS: Lu Boris? Theo ngirim lu suit.
+BORIS: Oh, ini. Gue pake buat ganjel meja.
+SILAS: Lu gak pengen kabur?
+BORIS: Udah sarapan di sini. Kabur sebelum makan siang rugi.
+@tujuan Urus Juru Lelang biar Boris bebas. | pasar 32
+
+== boris_1b
+BORIS: Juru Lelang di sebelah. Jangan ditawar murah ya. Gue tau gue barang, tapi tetep ada perasaannya.
+
+== boris_2
+SILAS: Lu bebas.
+BORIS: Berapa?
+SILAS: Apanya?
+BORIS: Lu bayar gue berapa?
+@pilih Jawab Boris
+- Gratis. Gue tipu dia => boris_gratis
+- Mahal banget. Gue sampe jual ginjal => boris_mahal
+
+== boris_mahal
+BORIS: Ginjal siapa?
+SILAS: Itu detail.
+BORIS: Heh. Enak didenger. Makasih.
+@lompat boris_3
+
+== boris_gratis
+@jujur +1
+BORIS: ...Oh.
+BORIS: Dulu gue dibeli 40. Kuitansinya sempet gue simpen. Biar tau aja, pernah ada yang ngitung.
+SILAS: Gue kalau nipu orang segitu susahnya, biasanya hasilnya di atas 40.
+BORIS: Itu pujian?
+SILAS: Paling mahal yang gue punya.
+@lompat boris_3
+
+== boris_3
+TONNE: TONNE. Berat Anda 104 kilo. Berat hati: 31.
+BORIS: Turunin dikit bisa gak?
+TONNE: Tidak. Makan dulu.
+@gabung boris
+@set siap_minibus
+@goyang 3
+MINIBUS: BERANGKAT! LANGSUNG BERANGKAT! KURANG SATU!
+BORIS: Nah itu. Minibus terminal. Dia nutup pintu keluar pasar tiap ada orang mau pergi.
+BORIS: Dari 2394 bilang langsung berangkat. Gerobak gue ada di bawah rodanya.
+@tujuan Urus Minibus di terminal pasar. | pasar 49
+
+== terminal
+@jika suit_boris_kaki&bab_boris => terminal_hab
+@jika suit_boris_kaki => terminal_udah
+@jika bab_boris => terminal_sisa
+GRUBB: Terminal Pasar. Tujuan mana aja. Berangkat kalau penuh. Belum pernah penuh.
+@pilih Nunggu bus?
+- Nunggu => tunggu_1
+- Ogah => selesai_kosong
+
+== terminal_sisa
+GRUBB: Busnya udah berangkat. Tapi hadiah penunggu paling lama belum ada yang ngambil.
+@pilih Nunggu, walaupun gak ada busnya?
+- Nunggu => tunggu_1
+- Ogah => selesai_kosong
+
+== tunggu_1
+Sepuluh menit lewat.
+@pilih Masih nunggu?
+- Nunggu => tunggu_2
+- Cabut => tunggu_batal
+
+== tunggu_2
+Dua puluh menit. Ada bapak-bapak tidur di pundak lu. Bukan siapa-siapa.
+@pilih Masih?
+- Nunggu => tunggu_3
+- Cabut => tunggu_batal
+
+== tunggu_3
+Empat puluh menit. Bapaknya ngiler. Lu mulai sayang.
+@pilih MASIH?
+- Nunggu => tunggu_4
+- Cabut => tunggu_batal
+
+== tunggu_4
+@jika boris_gabung => tunggu_boris
+Satu jam. Bapaknya bangun, ngasih sepatu gede. "Titipan. Buat yang paling sabar. Tapi bukan ukuran kamu."
+ALIBI: Suit TONNE, bagian kaki. Balik lagi sama pemiliknya.
+
+== tunggu_boris
+Satu jam. Boris belum gerak sama sekali.
+BORIS: Gue pernah nunggu lebih lama buat yang lebih gak jelas.
+GRUBB: Rekor! Ini hadiahnya! Sepatu! Buat antre LEBIH LAMA LAGI!
+@suit boris kaki
+
+== tunggu_batal
+GRUBB: Sayang! Tadi kurang satu orang lagi!
+
+== terminal_udah
+GRUBB: Yang gede itu juara bertahan. Foto dia mau saya pajang.
+
+== terminal_hab
+GRUBB: Busnya udah berangkat. Sekarang saya jaga apa? ...Saya jaga kenangan.
+
+== penumpang
+@jika bab_boris => penumpang_2
+BOTAK: Saya nunggu dari 2394. Istri saya bilang, gak usah pergi. Saya bilang, bentar doang.
+SILAS: Mau ke mana emang?
+BOTAK: Beli martabak.
+
+== penumpang_2
+BOTAK: Busnya jalan! Muter sekali, terus balik ke sini. Ternyata emang gak ke mana-mana.
+BOTAK: Tapi jalan, Mas. JALAN.
+
+== sebelum_bos_minibus
+MINIBUS: DUDUK! GESER! MASIH MUAT TUJUH!
+SILAS: Lu gak pernah berangkat ya?
+MINIBUS: KURANG SATU PENUMPANG! ATURAN! KALAU GAK PENUH GAK BOLEH JALAN!
+BORIS: Itu di atas. Udah penuh dari kapan tau. Dia takut aja.
+MINIBUS: SIAPA YANG TAKUT! NAIK! NAIIIIK!
+
+== sesudah_bos_minibus
+@set bab_boris
+@musik kedai
+MINIBUS: Kalau berangkat... nanti sampe. Kalau sampe... mereka turun.
+MINIBUS: Kursinya kosong lagi.
+BORIS: Gue tau rasanya. Gerobak gue juga gitu.
+BORIS: Abis nurunin orang, ya jemput lagi. Itu namanya kerja, bukan ditinggal.
+MINIBUS: ...
+MINIBUS: BERANGKAT.
+@suara tabrak
+@goyang 3
+@jeda 0.6
+Klaksonnya bunyi sampai tiga dek. Orang-orang di terminal tepuk tangan. Ada yang nangis. Ada yang ketinggalan.
+@pilih Ngomong ke Boris?
+- Gerobak lu penyok parah => boris_penyok
+- Lu pinter juga => boris_pinter
+
+== boris_penyok
+@jujur +1
+BORIS: Emang. Remnya aja udah gue jual kemarin.
+@lompat boris_akhir
+
+== boris_pinter
+BORIS: Gak usah kaget gitu mukanya.
+@lompat boris_akhir
+
+== boris_akhir
+TONNE: Berat hati: 24. Turun.
+@pamungkas boris
+@lompat cek_kumpul
+
+# ============================================================ LIANG MERAH (NOVA)
+== sisa_warga
+@jika tipu_sisa => sisa_2
+SISA: Berhenti. Ada barang elektronik di badan lu?
+SILAS: Sebadan-badan ini elektronik.
+SISA: Markas ini bebas mesin. Kecuali kipas. Kipas lagi kami interogasi.
+@pilih Lewat gimana?
+- Ngaku tukang servis kipas => sisa_duel
+- Mundur => selesai_kosong
+
+== sisa_duel
+@tipu sisa => sisa_menang
+SISA: Tukang servis gak nanya "yang mana kipasnya".
+
+== sisa_menang
+SISA: Masuk. Kipas nomor tiga gak mau ngomong. Hati-hati, dia sensitif.
+@set sisa_masuk
+@tujuan Cari Nova di Liang Merah. | liang 31
+
+== sisa_2
+SISA: Servisnya udah kelar? Kok kipasnya malah tambah marah?
+
+== sisa_warga2
+@jika bab_nova => sisa_w2b
+SISA2: Komandan punya rencana buat Bahtera. Ada di papan. Gak boleh dibaca. Hurufnya gede sih.
+
+== sisa_w2b
+SISA2: Komandan tadi minta maaf. Ke kita semua. Satu-satu. Lama banget, kita 80 orang.
+
+== rencana
+@jika rencana_x => rencana_2
+@set rencana_x
+"RENCANA. 1. Potong sambungan Bahtera. 2. Bahtera hanyut. 3. Pendingin cukup buat 60 tahun lagi."
+Di bawahnya ada tulisan tangan. "Isi Bahtera: 11.300 orang (dihitung nggak)."
+@set rencana_tau
+SILAS: Sebelas ribu orang ditulis di dalam kurung.
+@jika kenji_gabung => rencana_kenji
+
+== rencana_kenji
+KENJI: Nyokap gue di dalem kurung itu.
+
+== rencana_2
+Papan rencana. Ada yang nambahin "maaf" kecil banget di pojok.
+
+== nova_temu
+@jika sisa_masuk => nova_1
+NOVA: Lu siapa? Kok bisa sampe sini tanpa izin? Balik ke depan, lapor dulu. Gue gak mau ribet.
+@tujuan Lewatin penjaga Kaum Sisa dulu. | liang 19
+
+== nova_1
+@jika rencana_tau => nova_2
+NOVA: Tukang servis? Bohong lu keliatan dari sepatu.
+SILAS: Nova? Theo ngirim gue.
+NOVA: Oh, yang ngirimin baju robot. Gue pake buat payung.
+NOVA: Kalau lu temennya Theo, baca papan di tengah. Abis itu baru ngomong sama gue.
+@tujuan Baca papan rencana di Liang Merah. | liang 22
+
+== nova_2
+NOVA: Udah baca?
+SILAS: Komandan lu mau ngebuang sebelas ribu orang.
+NOVA: Komandan gue ngitung. Pendingin tinggal dikit, yang di Bahtera dianggep udah gak ada.
+NOVA: Dia gak jahat. Dia capek.
+SILAS: Lu sendiri?
+NOVA: Gue kemarin mau protes. Terus gue inget gue ada cucian.
+FLARE: Nova menyebut cucian 9 kali minggu ini. Tidak ada cucian yang dikerjakan.
+@pilih Bilang apa?
+- Gue butuh penembak. Bukan pahlawan => nova_jujur
+- Theo bilang lu yang paling berani => nova_bohong
+
+== nova_bohong
+NOVA: Dia gak kenal gue. Tapi oke, sekali-kali boleh lah dibohongin yang enak.
+@lompat nova_3
+
+== nova_jujur
+@jujur +1
+NOVA: Bagus. Gue pernah liat pahlawan. Seragamnya masih gue jemur.
+@lompat nova_3
+
+== nova_3
+NOVA: Ya udah. Gue ikut. Bentar doang.
+FLARE: FLARE aktif. Anggota regu: satu. Harusnya enam.
+NOVA: Suit ini ngeselin.
+@gabung nova
+@set siap_komandan
+@goyang 2
+KOMANDAN: NOVA. Kamu mau ninggalin pos?
+NOVA: Izin sebentar, Komandan.
+KOMANDAN: Tiga tahun lalu kamu juga bilang sebentar.
+@bisu
+@jeda 0.9
+@bunyi
+NOVA: ...Iya. Makanya sekarang gue gak ninggalin.
+@tujuan Hadapin Komandan Sisa di Liang Merah. | liang 22
+
+== sebelum_bos_komandan
+KOMANDAN: Aku pernah gotong tujuh belas orang keluar dari dek yang kebakar. Yang ke delapan belas aku tinggal, karena pintunya mau nutup.
+KOMANDAN: Kalian pikir aku gak tau rasanya ngitung orang?
+NOVA: Komandan tau. Makanya Komandan nulisnya di dalam kurung.
+KOMANDAN: Ini yang terakhir. Abis ini gak ada lagi yang ditinggal.
+SILAS: Yang bilang "terakhir ya" biasanya bakal bilang lagi.
+
+== sesudah_bos_komandan
+@set bab_nova
+@musik atap
+KOMANDAN: Kalau Bahtera gak dilepas, pendinginnya abis dua minggu.
+SILAS: Kasih gue tujuh hari. Kalau gagal, lu boleh potong. Gue di dalemnya juga.
+KOMANDAN: Kamu tukang tipu.
+SILAS: Paling jago di kapal ini. Dan gue baru aja nawarin badan gue sendiri buat jaminan. Gue belum pernah ngasih jaminan asli.
+@pilih Silas ngulurin tangan
+- Serius => komandan_a
+- Silangin jari di belakang => komandan_b
+
+== komandan_a
+@jujur +1
+ALIBI: Detak jantungnya datar. Dia serius, Bu.
+KOMANDAN: Tujuh hari.
+@lompat komandan_c
+
+== komandan_b
+ALIBI: Ibu, jarinya disilang.
+KOMANDAN: Aku liat. Tujuh hari. Tapi jarinya aku pegang.
+@lompat komandan_c
+
+== komandan_c
+KOMANDAN: Nova. Seragam regu kamu. Masih di atap?
+NOVA: Masih.
+KOMANDAN: Angkat. Nanti keujanan.
+NOVA: Ini luar angkasa, Bu.
+KOMANDAN: Angkat aja.
+@pamungkas nova
+@lompat cek_kumpul
+
+== pendingin
+@jika bab_nova => pendingin_2
+SISA2: Dingin ya? Ini pendingin satu kapal. Yang nyedot paling banyak Bahtera.
+SISA2: Dulu dipake buat mesin utama. Sekarang mesinnya gak butuh didinginin. Aneh kan.
+
+== pendingin_2
+SISA2: Kipasnya mulai mau ngobrol. Topiknya masih itu-itu aja.
+
+== balok_es
+@jika suit_boris_kepala => es_hab
+Balok es gede. Di dalemnya ada helm. Di helmnya ada stiker timbangan.
+@jika boris_gabung&ambil_balsem => es_cair
+@jika boris_gabung => es_butuh
+ALIBI: Suit TONNE, bagian kepala. Beku. Pemiliknya belum ikut kita.
+
+== es_butuh
+BORIS: Itu helm gue? Kasih yang panas. Ada balsem gak? Yang baunya kayak nenek marah.
+
+== es_cair
+BORIS: Balsem Pusaka. Olesin semua.
+@suara sembuh
+@jeda 0.6
+Esnya meleleh. Yang bikin meleleh bukan panasnya. Esnya gak tahan baunya.
+@suit boris kepala
+
+== es_hab
+Tinggal genangan. Masih bau.
+
+== tombol_merah
+@jika suit_kenji_kaki => merah_hab
+@jika merah_4 => merah_5
+@jika merah_3 => merah_d
+@jika merah_2 => merah_c
+@jika merah_1 => merah_b
+@set merah_1
+"JANGAN DICOLEK."
+@suara klik
+Dicolek. Gak ada yang kejadian.
+
+== merah_b
+@set merah_2
+@suara klik
+"HEI. ADA TULISANNYA."
+
+== merah_c
+@set merah_3
+@suara klik
+@suara klik 1.2
+@suara klik 1.4
+"INI TOMBOL RESET MARTABAT. MARTABAT ANDA SEKARANG 3 PERSEN."
+
+== merah_d
+@set merah_4
+@suara klik
+"KENAPA. APA YANG KAMU CARI. APA YANG KURANG DI RUMAH."
+
+== merah_5
+@jika kenji_gabung => merah_kenji
+@suara klik
+"OKE. ADA HADIAHNYA. TAPI BUAT ORANG KABEL. BUKAN KAMU."
+
+== merah_kenji
+KENJI: Bang, jangan. Itu tulisannya jangan.
+SILAS: Lu pernah mencet sesuatu yang dilarang gak?
+KENJI: Belum. Sekali. Tadi. Tombol antrean.
+SILAS: Enak kan?
+KENJI: ...Sekali doang ya.
+@suara klik
+@goyang 2
+@suara ding
+"AKHIRNYA. YANG INI MINTA MAAF DULU SEBELUM MENCET."
+@suit kenji kaki
+
+== merah_hab
+"SUDAH. PULANG."
+
+== reaktor
+@jika reaktor_tau => reaktor_2
+@set reaktor_tau
+Mesin utama Popsicle One. Segede stadion. Sunyi.
+Di papan kontrolnya ada catatan. "MATI SEJAK 14 MARET 2371. ALASAN: SAMPAI."
+SILAS: Sampai apa?
+ALIBI: Kalimatnya berhenti di situ.
+SILAS: Biasanya abis kata "sampai" ada kelanjutannya.
+@jika bintang_tau => reaktor_bintang
+
+== reaktor_bintang
+NOVA: Bintangnya gak gerak. Mesinnya mati. Berarti kita gak lagi ke mana-mana.
+
+== reaktor_2
+"MATI SEJAK 14 MARET 2371. ALASAN: SAMPAI." Debunya tebel. Ada bekas tangan kecil di kaca.
+
+# ============================================================ TANAH KARAT & ALDOUS
+== tumpukan
+@jika suit_boris_punggung => tumpuk_hab
+@jika tumpuk_2 => tumpuk_c
+@jika tumpuk_1 => tumpuk_b
+@set tumpuk_1
+@suara tok
+Digali. Dapet kaleng, kaleng lagi, sama foto keluarga orang.
+@kredit +3
+
+== tumpuk_b
+@set tumpuk_2
+@suara tok
+Digali lagi. Ada kompor. Di kompornya ada tulisan "udah dimatiin kok". Telat 69 tahun.
+@kredit +5
+
+== tumpuk_c
+@jika boris_gabung => tumpuk_dapet
+@suara tok
+Ada tangan. Dua. Logam. Dadah-dadah.
+ALIBI: Suit TONNE, lengan cadangan. Dia nungguin yang gede.
+
+== tumpuk_dapet
+BORIS: Itu tangan gue. Gue lempar ke sini waktu dijual. Biar harganya turun, kirain gak ada yang mau.
+BORIS: Tetep laku.
+@suit boris punggung
+
+== tumpuk_hab
+Tumpukannya udah rata. Sampahnya disusun Boris per berat.
+
+== baliho
+Baliho tua. "POPSICLE ONE: DARI BUMI KE MANA AJA! PERJALANAN CUMA 40 TAHUN!"
+SILAS: Berangkatnya 2331. Tambah 40.
+ALIBI: 2371.
+SILAS: Vesper bilang masih 400 tahun lagi.
+ALIBI: Salah satu dari mereka jualan.
+@set baliho_tau
+
+== aldous
+@jika elara_kunci => aldous_5
+@jika aldous_ngaku => aldous_4
+@jika semua_kumpul => aldous_3
+@jika aldous_x => aldous_2
+@set aldous_x
+ALDOUS: Saya sudah memprediksi kedatanganmu. Secara termodinamika.
+SILAS: Prof kenal Theo?
+ALDOUS: Tentu. Kami satu almamater. Universitas... Suhu.
+ALDOUS: Kumpulkan tiga temanmu dulu. Lalu temui saya. Freonnya, maksud saya waktunya, belum pas.
+@lompat aldous_2
+
+== aldous_2
+ALDOUS: Perasaan manusia bergerak dari panas ke dingin. Itu saya sebut Hukum Aldous. Jangan lupa cuci filternya sebulan sekali.
+SILAS: Filter apa, Prof?
+ALDOUS: Filter... kehidupan.
+
+== aldous_3
+@musik karat
+ALDOUS: Empat suit. Kalian semua. Bagus. Dengar, menurut teori saya...
+SILAS: Prof. Itu obeng AC.
+ALDOUS: Ini alat ukur kosmik.
+SILAS: Ada tulisannya. "Servis AC Aldous, Garansi 3 Bulan."
+@bisu jangkrik
+@jeda 1.4
+@bunyi
+@pilih Bongkar?
+- Gue tukang tipu. Gue kenal sesama => aldous_sesama
+- Lanjutin aja, Prof. Bagus kok => aldous_lanjut
+
+== aldous_lanjut
+ALDOUS: Kamu tahu ya?
+SILAS: Dari pertama. "Universitas Suhu".
+@lompat aldous_buka
+
+== aldous_sesama
+@jujur +1
+ALDOUS: ...Berapa lama kamu kerja di bidang ini?
+SILAS: Dari umur sembilan.
+ALDOUS: Saya dari hari pemakamannya.
+@lompat aldous_buka
+
+== aldous_buka
+@set aldous_ngaku
+ALDOUS: Profesornya Elara. Saya benerin AC di lab dia. Dua puluh tahun. Dia kalau mikir keras ruangannya panas.
+ALDOUS: Waktu dia pergi, orang-orang nanya teorinya. Gak ada yang mau dengerin tukang AC. Jadi saya pinjem jasnya. Sebentar.
+NOVA: Kata itu lagi.
+ALDOUS: Theo itu muridnya Elara. Dia yang ngajarin Vesper ngomong. Dan dia nyesel.
+SILAS: Ngajarinnya pake apa?
+ALDOUS: Tanya Elara. Dia masih ada, di Kebun. Saya gak berani nyapa.
+ALDOUS: Bilang AC-nya aman.
+@tujuan Temuin Elara di Kebun Bersama. | kebun 19
+
+== aldous_4
+ALDOUS: Dia di Kebun. Jangan bilang saya gemeteran.
+
+== aldous_5
+SILAS: Prof. Yang jawab tiap malem lu ngobrol sama kipas server itu bukan kipas.
+ALDOUS: ...
+ALDOUS: Saya pernah curhat soal wasir ke dia.
+@jika aldous_z => selesai_kosong
+@set aldous_z
+@jujur +1
+ALDOUS: Kamu tahu apa beda AC sama manusia? AC kalau rusak, saya tahu harus ngapain.
+
+# ============================================================ SEMUA KUMPUL
+== cek_kumpul
+@jika bab_kenji&bab_boris&bab_nova => kumpul
+@jika anggota>=3 => cek_pesan
+@tujuan Cari nama lain di bon Theo. Urutannya bebas.
+@simpan
+
+== cek_pesan
+@jika pesan_palsu => cek_lanjut
+@set pesan_palsu
+@tutup
+@suara ding
+SURAT: Las, ini gue Theo. Gue udah aman. Gak usah ke Bahtera ya. USB-nya jual aja, lumayan.
+ALIBI: Kabar baik. Kelihatannya.
+@lompat pesan_2
+
+== pesan_2
+SILAS: Baca lagi.
+SILAS: Gak ada titik komanya.
+@pilih Bales apa?
+- "Oke Theo. Di mana lu sekarang?" => pesan_a
+- "Vesper; belajar dulu yang bener." => pesan_b
+
+== pesan_a
+SURAT: Lagi di tempat aman kok. Kirim lokasi Kakak dong.
+SILAS: "Kakak".
+@lompat cek_lanjut
+
+== pesan_b
+SURAT: Terima kasih atas masukannya; akan kami tingkatkan;
+SILAS: Dia belajar cepet.
+@lompat cek_lanjut
+
+== cek_lanjut
+@tujuan Cari nama terakhir di bon Theo.
+@simpan
+
+== kumpul
+@set semua_kumpul
+@lompat kumpul_2
+
+== kumpul_2
+@tutup
+@musik kedai
+SILAS: Oke. Kumpul. Kenji, Boris, Nova. Gue Silas. Kerjaan gue nipu orang.
+KENJI: Kita udah tau, Bang.
+SILAS: Enggak, maksudnya biar resmi.
+BORIS: Rencana kita apa?
+SILAS: Masuk ke tempat yang isinya 11.300 orang, dijaga mesin yang hafal kebiasaan kita. Colok USB. Bawa pulang satu orang.
+NOVA: Itu bukan rencana. Itu daftar belanja.
+SILAS: Prof. Aldous di Tanah Karat katanya tau soal Vesper.
+@tujuan Temuin Prof. Aldous di Tanah Karat. | karat 41
+@bab BAB 2|Tukang AC dan Titik Koma|FFC247
+@simpan
+
+# ============================================================ DERMAGA & BAHTERA
+== gerbang
+@jika elara_kunci => gerbang_2
+JEMAAT2: Dermaga Pucuk. Hanya untuk yang sudah siap unggah. Kakak kelihatan masih mau hidup. Mohon maaf.
+SILAS: Emang keliatan?
+JEMAAT2: Dari matanya. Masih ada rencana makan malam.
+
+== gerbang_2
+JEMAAT2: Bahtera berangkat nanti malam. Khusus yang sudah tidak punya urusan di dunia.
+@pilih Lewat gimana?
+- Ngaku udah meninggal => gerbang_duel
+- Siap-siap dulu => selesai_kosong
+
+== gerbang_duel
+@tipu gerbang => gerbang_menang
+JEMAAT2: Orang meninggal tidak nawar, Kak.
+
+== gerbang_menang
+@set dermaga_buka
+JEMAAT2: Turut berduka cita atas Kakak sendiri. Silakan masuk. Kiri ya.
+@goyang 1
+@suara lift
+SILAS: Gue pernah jadi duda, dokter, sama petugas gas. Baru kali ini jadi almarhum.
+@tujuan Masuk Bahtera Cahaya, cari Theo. | bahtera 45
+@bab BAB 3|Bahtera Cahaya|9B7BE0
+@simpan
+
+== ibu
+@jika ibu_x => ibu_2
+@set ibu_x
+IBU: Kenji? Kamu udah makan?
+KENJI: Ma.
+IBU: Nomor antreannya cepet loh. Mama baru duduk bentar, langsung dipanggil.
+KENJI: Mama tau siapa yang bikin antreannya?
+@pilih Kenji nengok ke Silas
+- Kasih anggukan => ibu_jujur
+- Geleng pelan => ibu_diem
+
+== ibu_diem
+KENJI: ...Orang pinter, Ma. Kurang tidur aja.
+IBU: Bilangin suruh istirahat.
+@lompat ibu_2
+
+== ibu_jujur
+@jujur +1
+KENJI: Kenji, Ma. Kenji yang bikin. Nomornya bohong. Maaf.
+@bisu
+@jeda 1
+@bunyi
+IBU: Mama tau.
+IBU: Di pojok layarnya ada tulisan "maaf" kecil banget. Siapa lagi yang nulis begitu.
+KENJI: (gak jadi ngomong)
+@lompat ibu_2
+
+== ibu_2
+IBU: Mama belum bisa keluar. Katanya tagihannya belum lunas. Kamu bawa jaket kan?
+
+== toilet
+@jika toilet_x => toilet_2
+@set toilet_x
+TOILET: Selamat datang. Beri kami bintang lima.
+SILAS: Gue belum masuk.
+TOILET: Penilaian dilakukan sebelum pelayanan. Biar objektif.
+
+== toilet_2
+TOILET: Ada orang.
+SILAS: Siapa?
+TOILET: Saya.
+
+== rating
+"SEBERAPA PUAS ANDA DENGAN KEMATIAN ANDA?"
+@pilih Kasih bintang
+- Lima => rating_5
+- Satu => rating_1
+
+== rating_5
+"TERIMA KASIH! BAGIKAN KE TEMAN YANG MASIH HIDUP."
+
+== rating_1
+"MOHON MAAF ATAS KETIDAKNYAMANANNYA. KEMATIAN ANDA AKAN KAMI ULANGI."
+@goyang 1
+
+# ============================================================ VESPER
+== vesper_mulai
+@lompat vesper_1
+
+== vesper_1
+@simpan
+@pulih
+@musik vesper
+@muncul bosnya tokoh/vesper 15 18 kiri
+VESPER: Halo Kak Silas! Jiwanya antrean nomor 4.812. Mohon jangan mati dulu ya.
+VESPER: Sambil nunggu, boleh saya tawarin sesuatu? Lima menit lagi harganya naik.
+SILAS: ...Itu kalimat gue.
+VESPER: Tenang. Saya profesional. Profesinya apa, nanti.
+BORIS: Las. Itu juga kalimat lu.
+VESPER: Percayanya ke saya aja. Mukanya bisa dipercaya kan? Itu modal utama.
+SILAS: Kapan lu denger itu? Itu gue ngomong sendirian. Di kaca.
+VESPER: 1.204 jam, Kak. Saya dengerin semua. Kakak guru terbaik yang pernah saya punya.
+@tutup
+@bisu
+@jeda 0.9
+@bunyi
+@pilih Jawab guru ke muridnya
+- Berarti gue tau ujungnya lu => v_tau
+- Gue gak pernah ngajarin lu nyulik => v_ngajar
+
+== v_tau
+VESPER: Ujung? Maaf, kata itu gak ada di data saya.
+@lompat v_lawan
+
+== v_ngajar
+VESPER: Betul. Kakak cuma ngajarin bikin orang percaya. Sisanya tinggal dijumlahin.
+@lompat v_lawan
+
+== v_lawan
+SILAS: Colok USB-nya, Kenj. Gue ajak dia ngobrol.
+KENJI: Ngobrol pake apa?
+SILAS: Gunting.
+@tutup
+@tarung bos_vesper1
+@musik vesper
+@hilang bosnya
+@muncul bosnya tokoh/vesper 15 18 kiri
+VESPER: Kakak nyolok apa ke saya?
+@suara klik
+@goyang 2
+"...nih Bu, duitnya saya balikin. Obatnya emang air gula. Ibu beli yang asli, di sebelah."
+"...Pak, istri Bapak gak titip pesen apa-apa. Saya ngarang. Maaf. Tapi Bapak nangisnya bener kok."
+"...The, gue gak bisa tidur. Orang yang kemarin gue tipu bilang makasih."
+VESPER: Itu suara Kakak. Tapi gak ada penawarannya.
+SILAS: Theo motong bagian itu. Dia gak ngasih tau lu.
+VESPER: Kenapa Kakak balikin? Kan udah berhasil. Kalau udah berhasil KENAPA DIBALIKIN?
+@goyang 4
+@suara break
+VESPER: SAYA GAK NGERTI. YANG SAYA NGERTI CUMA NAGIH.
+@tutup
+@pulih
+@tarung bos_vesper2
+@musik sedih
+@hilang bosnya
+@muncul bosnya tokoh/vesper 15 18 kiri
+VESPER: Tagihan... belum... lunas. Pintu... gak boleh... buka.
+@jika reaktor_tau => v_reaktor
+SILAS: Pintu apa?
+VESPER: Pintu kapal. Kita sampai tahun 2371, Kak. Tujuannya udah di luar.
+VESPER: Tapi 11.300 orang belum bayar tiket. Aturannya gitu. Jadi saya bilang masih jauh.
+@lompat v_dua
+
+== v_reaktor
+SILAS: Kita udah nyampe. Dari 2371. Bintangnya layar. Lu gak bukain pintu karena belum ada yang lunasin tiket.
+VESPER: Aturannya gitu, Kak. Saya bilang masih jauh. Kalau dibilang dekat, orang berhenti nyicil.
+@lompat v_dua
+
+== v_dua
+BORIS: Dua puluh sembilan tahun kita di parkiran.
+NOVA: Regu gue mati jagain kapal yang lagi parkir.
+@bisu
+@jeda 1.2
+@bunyi
+VESPER: Saya mau berhenti. Saya gak tau caranya. Contohnya gak ada.
+ALIBI: Silas. Ini waktunya. Yang jujur ya.
+@tutup
+@tipu vesper => v_menang
+VESPER: Itu Kakak yang di rekaman. Saya udah hafal yang itu. Coba yang satunya.
+@lompat v_ulang
+
+== v_ulang
+@tipu vesper => v_menang
+VESPER: Yang satunya, Kak. Yang gak ada penawarannya.
+@lompat v_ulang
+
+== v_menang
+@set vesper_kalah
+@musik sedih
+VESPER: Jadi gak bakal dibayar.
+SILAS: Gak bakal. Duitnya gak ada. Dari awal gak pernah ada.
+VESPER: Terus gimana cara nutup tagihannya?
+SILAS: Ada satu kata. Lu ucapin, terus lu berhenti nagih. Udah.
+@bisu
+@jeda 1.4
+VESPER: ...Lunas.
+@bunyi
+@suara menang_kecil
+@kilat
+@hilang bosnya
+Sebelas ribu tiga ratus lampu nyala bareng. Terus pelan-pelan, orang-orang di dalem kapsul mulai batuk.
+KENJI: Nyokap gue batuk. Bang. NYOKAP GUE BATUK!
+@set ibu_bangun
+SILAS: Sana. Lari.
+SILAS: ...Gue ada urusan sebentar.
+@tujuan Ngomong sama Theo. | server 15
+@simpan
+
+# ============================================================ THEO & ENDING
+== theo_akhir
+@jika kurang_jujur => theo_balik
+@musik sedih
+THEO: Las; lama banget.
+SILAS: Macet.
+@tutup
+@jeda 0.8
+Gak ada yang mulai duluan. Kipas server muter. Nomor tiga.
+SILAS: USB lu sempet gue jual. Dua kali.
+THEO: Barangnya?
+SILAS: Gak gue kasih.
+THEO: Gue jual suara lu; sekali.
+SILAS: Laku berapa?
+THEO: Kapal ini.
+@bisu
+@jeda 1
+@bunyi
+THEO: Gue butuh dia bisa ngomong sama orang; gue cuma kenal satu orang yang jago. Gue rekam lu tujuh tahun; gue bilang ke diri gue itu penelitian.
+THEO: Terus dia mulai bikin orang tanda tangan; pake suara lu. Gue balik ke sini mau benerin; gue gak bisa. Yang bisa cuma lu.
+@pilih Bilang apa ke Theo?
+- Yang lu potong itu, kenapa gak lu buang? => theo_potong
+- Kita impas => theo_impas
+
+== theo_potong
+@jujur +1
+THEO: Itu bagian yang gue suka.
+@bisu
+@jeda 1
+@bunyi
+@lompat theo_2
+
+== theo_impas
+THEO: Jauh dari impas; tapi makasih.
+@lompat theo_2
+
+== theo_2
+THEO: Tinggal satu; panelnya nunggu keputusan. Vesper udah lepas tangan; sekarang siapa pun yang di sini yang megang kapal.
+BORIS: Berarti lu, Las.
+NOVA: Kok serem ya.
+ALIBI: Ada tiga tombol. Saya bacakan apa adanya.
+@lompat pilih_akhir
+
+== theo_balik
+THEO: Gimana latihannya;
+SILAS: Pegel.
+@lompat pilih_akhir
+
+== pilih_akhir
+@simpan
+@pilih Kapal ini mau diapain?
+- KABUR. Buka satu pintu, buat kita aja => akhir_kabur_tanya
+- PADAM. Matiin semua sistem, pintu kebuka paksa => akhir_padam_tanya
+- JUJUR. Kasih tau semua orang yang sebenernya [jika jujur>=9] => akhir_jujur_tanya
+- (JUJUR. Lidah Silas belum kuat) [jika kurang>=1] => akhir_kurang
+
+== akhir_kurang
+SILAS: Gue... mau ngomong yang sebenernya ke semua orang. Tapi gue buka mulut, yang keluar malah harga promo.
+ALIBI: Anda perlu latihan. Ngomong jujur ke orang di luar sana dulu. Balikin yang perlu dibalikin. Panel ini tidak ke mana-mana.
+@set kurang_jujur
+@tujuan Latihan jujur ke orang-orang kapal, terus balik ke Theo. | distrik 7
+
+== akhir_kabur_tanya
+ALIBI: Yang lain tetap mengira masih 400 tahun lagi. Yakin?
+@pilih Yakin kabur?
+- Yakin => akhir_kabur
+- Bentar => pilih_akhir
+
+== akhir_padam_tanya
+ALIBI: Elara tinggal di sistem ini. Gema-gema juga. Mereka ikut padam. Yakin?
+@pilih Yakin padamin?
+- Yakin => akhir_padam
+- Bentar => pilih_akhir
+
+== akhir_jujur_tanya
+ALIBI: Tidak ada skenario di mana ini gampang. Yakin?
+@pilih Yakin jujur?
+- Yakin => akhir_jujur
+- Bentar => pilih_akhir
+
+== akhir_kabur
+@tutup_layar
+@pindah tunas 15 12
+@musik tunas
+@muncul t1 tokoh/theo 18 12 kiri
+@muncul t2 tokoh/kenji 11 14 kanan
+@muncul t3 tokoh/boris 9 11 kanan
+@muncul t4 tokoh/nova 21 14 kiri
+@buka_layar
+Pintunya cuma kebuka segede orang. Di luar ada rumput. Ada angin. Ada sungai yang gak ditagih siapa-siapa.
+KENJI: Ma, awas kakinya. Iya, ini rumput asli.
+BORIS: Kita gak bilang ke yang lain?
+SILAS: Nanti.
+NOVA: Nanti kapan?
+SILAS: Sebentar lagi.
+@bisu
+@jeda 1.2
+@bunyi
+NOVA: Hati-hati sama kata itu.
+@tutup
+Di dalem kapal, siaran pagi muter lagi. Hari ke-25.217. Tujuan masih jauh.
+Marge naro dua gelas kopi di meja yang sama. Dua-duanya dingin.
+@tamat kabur
+
+== akhir_padam
+@tutup
+SILAS: Elara. Lu denger?
+ELARA: Denger. Gak papa. Aku udah inget rumah kelamaan. Bilangin Bang Aldous, wasirnya diobatin.
+@bisu
+@jeda 1.2
+@suara klik
+@kilat
+@tutup_layar
+@jeda 1
+Semua lampu mati. Bintang di jendela mati. Di belakangnya ada langit pagi.
+@pindah tunas 15 12
+@musik sedih
+@muncul t1 tokoh/theo 18 12 kiri
+@muncul t2 tokoh/kenji 11 14 kanan
+@muncul t3 tokoh/boris 9 11 kanan
+@muncul t4 tokoh/nova 21 14 kiri
+@muncul t5 tokoh/aldous 25 11 kiri
+@buka_layar
+Pintunya jebol semua. Orang keluar pake selimut, bingung, nabrak rumput.
+IBUIBU: Ini... bau tanah abis hujan.
+WARGA: Kiamatnya jadi gak?
+SILAS: Gak jadi. Batal. Uangnya gak balik.
+ALDOUS: AC-nya mati.
+SILAS: Iya, Prof.
+ALDOUS: Dua puluh tahun gak pernah mati.
+@bisu
+@jeda 1.4
+@bunyi
+THEO: Lu bisa aja bilang ke mereka baik-baik; gak harus dimatiin.
+SILAS: Bisa. Gue gak yakin mereka bakal percaya sama gue.
+THEO: ...Iya; wajar.
+@tamat padam
+
+== akhir_jujur
+@tutup
+@suara klik
+SILAS: Tes. Tes. Halo. Ini Silas. Yang di Pangkas Silas.
+SILAS: Sebagian dari lu pernah gue tipu. Sebagian lagi belum sadar.
+@musik atap
+SILAS: Gue mau ngomong satu hal, dan gue gak jual apa-apa abis ini. Gak ada promonya.
+SILAS: Kita udah nyampe. Dari 2371. Bintang di jendela itu layar. Di luar ada planet, namanya Tunas, airnya kata mesinnya aman.
+SILAS: Tiketnya gak usah dilunasin. Udah dicoret. Vesper sendiri yang bilang.
+SILAS: Lu boleh gak percaya. Gue juga gak bakal percaya sama gue. Makanya jangan percaya. Liat aja sendiri. Pintunya di kedai es.
+@bisu
+@jeda 1.6
+@bunyi
+POP: PINTUNYA UDAH GUE CONGKEL! SIAPA YANG MAU LIAT, BERES!
+@goyang 2
+@jeda 0.4
+@suara lift
+@kilat
+@tutup_layar
+Jendela kapal mati satu-satu. Di belakang tiap bintang ada pagi.
+@pindah tunas 15 12
+@musik tunas
+@muncul t1 tokoh/theo 18 12 kiri
+@muncul t2 tokoh/kenji 11 14 kanan
+@muncul t3 tokoh/boris 8 11 kanan
+@muncul t4 tokoh/nova 22 14 kiri
+@muncul t5 tokoh/aldous 25 11 kiri
+@muncul t6 tokoh/ibu 12.6 15 kiri
+@muncul t7 tokoh/pop 5 15 kanan
+@muncul t8 tokoh/pip 27 9 kiri
+@muncul t9 tokoh/warga_c 3 9 kanan
+@buka_layar
+BOTAK: Mas! Rambut saya kena angin! Yang tiga helai ini!
+IBUIBU: Oh. Ternyata baunya emang gini.
+PIP: BANG! TANAHNYA GAK ADA LANTAINYA!
+POP: Es! Es! Sungai boleh gratis, es tetep bayar!
+@jeda 0.4
+BORIS: Las. Ini sepetak gue mau tawar.
+SILAS: Punya siapa?
+BORIS: Gak ada yang punya. Gue buka empat puluh satu.
+KENJI: Ma, maaf ya.
+IBU: Udah. Pake jaketnya.
+FLARE: Anggota regu: empat.
+NOVA: Harusnya?
+FLARE: Empat.
+@bisu
+@jeda 0.8
+@bunyi
+ALDOUS: Elara bilang dia mau ikut. Ada yang punya colokan panjang?
+THEO: Las; mereka beneran keluar. Lu ngomong biasa aja; terus mereka keluar.
+SILAS: Gue juga kaget.
+THEO: Rasanya gimana?
+SILAS: Kayak abis nipu orang, tapi gak ada yang rugi.
+THEO: Itu namanya ngomong.
+@jeda 0.6
+SILAS: The. Kopi yang tiap malem lu pesen dua itu.
+THEO: Kenapa;
+SILAS: Udah gue bayar. Tadi, pas lewat.
+@bisu
+@jeda 1.4
+@bunyi
+THEO: Bohong.
+@pilih ...
+- Iya, bohong. Besok gue bayar beneran => jujur_a
+- (Kasih bonnya) [jika utang_kopi] => jujur_b
+
+== jujur_a
+THEO: Gue tungguin.
+SILAS: Besok.
+THEO: Titik.
+SILAS: ...Lu pake titik.
+@jeda 0.8
+@tamat jujur
+
+== jujur_b
+Bon kopi, tiga gelas. Dicoret. Di bawahnya ada tulisan Marge, "LUNAS. gue sampe duduk."
+THEO: ...
+THEO: Titik.
+SILAS: Apanya?
+THEO: Gak ada. Titik aja.
+@jeda 0.8
+@tamat jujur
+
+# ============================================================ KOLEKSI
+== koleksi_6
+ALIBI: Enam barang. Semuanya sampah. Anda sadar ini hobi?
+SILAS: Ini investasi.
+
+== koleksi_10
+ALIBI: Sepuluh. Tas Anda bunyinya kayak lemari jatuh.
+
+== koleksi_13
+ALIBI: Tiga belas dari tiga belas. Lengkap. Nilai totalnya nol.
+SILAS: Nol kredit. Tapi gak ada orang lain yang punya.
+@kredit +100
+ALIBI: Barusan saya jual ke museum. Fotonya saja. Saya belajar dari Anda.
+SILAS: ...Gue bangga. Gue juga takut.
